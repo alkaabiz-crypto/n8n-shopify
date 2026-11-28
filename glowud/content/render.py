@@ -249,7 +249,7 @@ def render_video(code, imgdir, outdir):
 def feed_image(p, imgdir, outdir):
     """1080x1350 Instagram feed post and 1080x1920 story for one product."""
     prod = specs.PRODUCTS[p]
-    first = "Q0" if p == "R" else f"{p}0"
+    first = {"R": "Q1", "Q": "Q3", "Z": "Z1"}.get(p, f"{p}0")
     img = load(first, imgdir)
     os.makedirs(os.path.join(outdir, "images"), exist_ok=True)
     for kind, (w, h) in {"feed": (1080, 1350), "story": (1080, 1920)}.items():

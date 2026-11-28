@@ -1,0 +1,41 @@
+name: Glowud orders
+
+# Every 15 minutes: send confirmed or paid Glowud orders to Dropify Gulf.
+# Scheduled runs work only once this file is on the default branch.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: glowud-orders
+  cancel-in-progress: false
+
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: ${{ vars.GLOWUD_ORDERS_ENABLED == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: glowud/orders
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          cd glowud/orders
+          npm init -y > /dev/null
+          npm install --silent playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Forward orders
+        env:
+          SHOPIFY_STORE: ${{ vars.SHOPIFY_STORE }}
+          SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
+          DROPIFY_EMAIL: ${{ secrets.DROPIFY_EMAIL }}
+          DROPIFY_PASSWORD: ${{ secrets.DROPIFY_PASSWORD }}
+        run: node glowud/orders/forward.mjs
