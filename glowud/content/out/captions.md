@@ -40,10 +40,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-K1.mp4`
 
-غيمة صغيرة لسيارتك. رذاذ معطر، إضاءة ملونة، وتتحرك مع الصوت.
+غيمة صغيرة لسيارتك. رذاذ معطر، إضاءة ملونة، وتشتغل بروحها أول ما تركب.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A little cloud for your dashboard. Scented mist, colour light, and it moves with your music.
+A little cloud for your car. Scented mist, colour light, and it starts by itself when you get in.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #اكسسوارات_سيارات #معطر_سيارة #caraccessories #carsoftiktok #Glowud
@@ -362,10 +362,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-K1.mp4`
 
-غيمة صغيرة لسيارتك. رذاذ معطر، إضاءة ملونة، وتتحرك مع الصوت.
+غيمة صغيرة لسيارتك. رذاذ معطر، إضاءة ملونة، وتشتغل بروحها أول ما تركب.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A little cloud for your dashboard. Scented mist, colour light, and it moves with your music.
+A little cloud for your car. Scented mist, colour light, and it starts by itself when you get in.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #اكسسوارات_سيارات #معطر_سيارة #caraccessories #carsoftiktok #Glowud
