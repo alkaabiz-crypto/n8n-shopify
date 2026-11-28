@@ -1,0 +1,56 @@
+name: Glowud content
+
+# Renders Glowud TikTok/Reels videos and Instagram images from the product
+# photos on the Shopify CDN, then commits them to the branch that triggered it.
+on:
+  push:
+    branches:
+      - 'claude/**'
+    paths:
+      - 'glowud/content/**'
+      - '.github/workflows/glowud-content.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: glowud-content-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+          pip install --quiet "pillow==11.3.0"
+          python -c "from PIL import features; assert features.check('raqm'), 'no raqm'"
+
+      - name: Download product photos
+        run: |
+          mkdir -p /tmp/photos
+          cd glowud/content
+          python - <<'EOF'
+          import specs, urllib.request
+          for files in specs.IMG.values():
+              for f in files:
+                  urllib.request.urlretrieve(specs.CDN + f, '/tmp/photos/' + f)
+                  print('ok', f)
+          EOF
+
+      - name: Render
+        run: python glowud/content/render.py /tmp/photos glowud/content/out
+
+      - name: Commit output
+        run: |
+          git config user.name "glowud-bot"
+          git config user.email "glowud-bot@users.noreply.github.com"
+          git add glowud/content/out
+          git commit -m "chore(glowud): render social content" || echo "no changes"
+          git push
