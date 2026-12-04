@@ -30,6 +30,7 @@ const ITEMS = {
   styler: { id: 4651, cost: 36 }, curler: { id: 4522, cost: 50 }, charger: { id: 2987, cost: 87 },
   fm: { id: 4518, cost: 14 }, hepu: { id: 4193, cost: 33 },
   matrix: { id: 4137, cost: 87 }, doorlamp: { id: 4092, cost: 14 },
+  fireplace: { id: 3966, cost: 40 }, band: { id: 3879, cost: 72 }, magholder: { id: 2947, cost: 31 },
 };
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
@@ -48,6 +49,7 @@ const PRODUCTS = {
   '5-in-1-hot-air-styler': ['styler'], 'automatic-curling-wand': ['curler'], 'magnetic-charging-station': ['charger'],
   'bluetooth-car-fm-transmitter': ['fm'], 'hepu-vacuum-suction-phone-holder': ['hepu'],
   'led-matrix-panel': ['matrix'], 'car-door-welcome-light': ['doorlamp'],
+  'portable-fireplace-heater': ['fireplace'], 'smart-bracelet-fitness-tracker': ['band'], 'foldable-magnetic-car-phone-holder': ['magholder'],
 };
 
 const args = new Set(process.argv.slice(2));
