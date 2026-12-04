@@ -4,10 +4,10 @@
 
 File: `videos/glowud-J1.mp4`
 
-عطر يطفو في الهوا. كل نفخة تطلع حلقة ناعمة مثل قنديل البحر، تحت إضاءة دافية.
+رذاذ معطّر يطلع على شكل حلقات ناعمة مثل قنديل البحر، مع إضاءة دافئة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Scent that floats. Every puff rises in a soft ring, like a jellyfish, under a warm glow.
+Scented mist that rises in soft rings, like a jellyfish, with a warm glow.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #فواحة #معطر_جو #jellyfishdiffuser #Glowud #UAE #Glowud
@@ -16,7 +16,7 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-G1.mp4`
 
-خلّ سما الليل في غرفتك. 12 قرص من القمر إلى درب التبانة على سقف بيتك.
+حوّل سقف غرفتك إلى مجرّة. 12 قرص من القمر إلى درب التبانة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
 Bring the night sky home. 12 discs, from the Moon to the Milky Way, on your own ceiling.
@@ -28,7 +28,7 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-G1.mp4`
 
-خلّ سما الليل في غرفتك. 12 قرص من القمر إلى درب التبانة على سقف بيتك.
+حوّل سقف غرفتك إلى مجرّة. 12 قرص من القمر إلى درب التبانة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
 Bring the night sky home. 12 discs, from the Moon to the Milky Way, on your own ceiling.
@@ -40,10 +40,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-K1.mp4`
 
-غيمة صغيرة لسيارتك. رذاذ معطر، إضاءة ملونة، وتشتغل بروحها أول ما تركب.
+غيمة صغيرة لسيارتك: رذاذ معطّر وإضاءة ملونة لمشاوير أهدأ.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A little cloud for your car. Scented mist, colour light, and it starts by itself when you get in.
+A little cloud for your car: scented mist and soft colour light for calmer drives.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #اكسسوارات_سيارات #معطر_سيارة #caraccessories #carsoftiktok #Glowud
@@ -86,10 +86,10 @@ Happy Eid Al Etihad, UAE. From all of us at Glowud.
 
 File: `videos/glowud-J3.mp4`
 
-لا تنتظر 3 أسابيع ولا تحتاج بطاقة. اطلب اليوم وادفع للمندوب لما يوصلك.
+من مخزون داخل الإمارات، بدون بطاقة. اطلب اليوم وادفع عند الاستلام خلال 1-3 أيام.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-No 3-week wait and no card needed. Order today, pay the courier when it arrives.
+Shipped from UAE stock, no card needed. Order today and pay cash on delivery in 1-3 days.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #الدفع_عند_الاستلام #تسوق_اونلاين #فواحة #UAEshopping #Glowud
@@ -98,10 +98,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-J3.mp4`
 
-لا تنتظر 3 أسابيع ولا تحتاج بطاقة. اطلب اليوم وادفع للمندوب لما يوصلك.
+من مخزون داخل الإمارات، بدون بطاقة. اطلب اليوم وادفع عند الاستلام خلال 1-3 أيام.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-No 3-week wait and no card needed. Order today, pay the courier when it arrives.
+Shipped from UAE stock, no card needed. Order today and pay cash on delivery in 1-3 days.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #الدفع_عند_الاستلام #تسوق_اونلاين #فواحة #UAEshopping #Glowud
@@ -122,10 +122,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-G2.mp4`
 
-وقت النوم كان معركة. الحين يختارون كوكب، والجهاز يطفي بروحه.
+روتين نوم أهدأ للأطفال: اختر كوكب، طفّ الإضاءة، والجهاز يطفي تلقائياً.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Bedtime used to be a fight. Now they pick a planet, and the projector switches itself off.
+A calmer bedtime routine: pick a planet, turn off the lights, and the projector switches off by itself.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #امهات_الامارات #غرف_اطفال #bedtimeroutine #momlife #Glowud
@@ -134,10 +134,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-G2.mp4`
 
-وقت النوم كان معركة. الحين يختارون كوكب، والجهاز يطفي بروحه.
+روتين نوم أهدأ للأطفال: اختر كوكب، طفّ الإضاءة، والجهاز يطفي تلقائياً.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Bedtime used to be a fight. Now they pick a planet, and the projector switches itself off.
+A calmer bedtime routine: pick a planet, turn off the lights, and the projector switches off by itself.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #امهات_الامارات #غرف_اطفال #bedtimeroutine #momlife #Glowud
@@ -146,10 +146,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-K2.mp4`
 
-كل واحد يركب معي يسأل شو هالريحة. الجواب صغير وينحط في مكان الكوب.
+ريحة منعشة في كل مشوار، بجهاز صغير يناسب حامل الأكواب.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Every passenger asks what that smell is. The answer fits in your cup holder.
+A fresh scent on every drive, from a small diffuser that fits your cup holder.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #معطر_سيارة #سيارات #cardiffuser #Dubai #Glowud
@@ -230,10 +230,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-J1.mp4`
 
-عطر يطفو في الهوا. كل نفخة تطلع حلقة ناعمة مثل قنديل البحر، تحت إضاءة دافية.
+رذاذ معطّر يطلع على شكل حلقات ناعمة مثل قنديل البحر، مع إضاءة دافئة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Scent that floats. Every puff rises in a soft ring, like a jellyfish, under a warm glow.
+Scented mist that rises in soft rings, like a jellyfish, with a warm glow.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #فواحة #معطر_جو #jellyfishdiffuser #Glowud #UAE #Glowud
@@ -242,10 +242,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-J1.mp4`
 
-عطر يطفو في الهوا. كل نفخة تطلع حلقة ناعمة مثل قنديل البحر، تحت إضاءة دافية.
+رذاذ معطّر يطلع على شكل حلقات ناعمة مثل قنديل البحر، مع إضاءة دافئة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Scent that floats. Every puff rises in a soft ring, like a jellyfish, under a warm glow.
+Scented mist that rises in soft rings, like a jellyfish, with a warm glow.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #فواحة #معطر_جو #jellyfishdiffuser #Glowud #UAE #Glowud
@@ -266,10 +266,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-R1.mp4`
 
-هدية للبيت وهدية لكل يوم. سماعة القرآن مع خاتم الذكر بـ 199 درهم، وفّر 39 درهم، والتوصيل مجاني خلال 1-3 أيام.
+طقم هدية رمضان لوالديك. سماعة القرآن مع خاتم الذكر بـ 199 درهم، وفّر 39 درهم، والتوصيل مجاني خلال 1-3 أيام.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-One gift for the home, one for every day. Quran Speaker plus Zikr Ring, AED 199, save AED 39, free delivery in 1-3 days.
+A Ramadan gift set for your parents. Quran Speaker plus Zikr Ring, AED 199, save AED 39, free delivery in 1-3 days.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #هدايا_رمضان #هدية_للوالدين #سماعة_قرآن #ramadangift #Glowud
@@ -278,10 +278,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-R1.mp4`
 
-هدية للبيت وهدية لكل يوم. سماعة القرآن مع خاتم الذكر بـ 199 درهم، وفّر 39 درهم، والتوصيل مجاني خلال 1-3 أيام.
+طقم هدية رمضان لوالديك. سماعة القرآن مع خاتم الذكر بـ 199 درهم، وفّر 39 درهم، والتوصيل مجاني خلال 1-3 أيام.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-One gift for the home, one for every day. Quran Speaker plus Zikr Ring, AED 199, save AED 39, free delivery in 1-3 days.
+A Ramadan gift set for your parents. Quran Speaker plus Zikr Ring, AED 199, save AED 39, free delivery in 1-3 days.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #هدايا_رمضان #هدية_للوالدين #سماعة_قرآن #ramadangift #Glowud
@@ -302,10 +302,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-Q2.mp4`
 
-القرآن معك في المطبخ وانت تجهز الفطور، بدون تلفون ولا أسلاك.
+القرآن معك في المطبخ وأنت تجهّز الفطور، بصوت واضح وبدون تلفون.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Quran in the kitchen while you prepare iftar, with no phone and no cables on the floor.
+Quran in the kitchen while you prepare iftar, with clear sound and no phone needed.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #سماعة_قرآن #رمضان_كريم #مطبخ #Glowud #Glowud
@@ -314,10 +314,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-Q2.mp4`
 
-القرآن معك في المطبخ وانت تجهز الفطور، بدون تلفون ولا أسلاك.
+القرآن معك في المطبخ وأنت تجهّز الفطور، بصوت واضح وبدون تلفون.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Quran in the kitchen while you prepare iftar, with no phone and no cables on the floor.
+Quran in the kitchen while you prepare iftar, with clear sound and no phone needed.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #سماعة_قرآن #رمضان_كريم #مطبخ #Glowud #Glowud
@@ -338,7 +338,7 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-G1.mp4`
 
-خلّ سما الليل في غرفتك. 12 قرص من القمر إلى درب التبانة على سقف بيتك.
+حوّل سقف غرفتك إلى مجرّة. 12 قرص من القمر إلى درب التبانة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
 Bring the night sky home. 12 discs, from the Moon to the Milky Way, on your own ceiling.
@@ -350,7 +350,7 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-G1.mp4`
 
-خلّ سما الليل في غرفتك. 12 قرص من القمر إلى درب التبانة على سقف بيتك.
+حوّل سقف غرفتك إلى مجرّة. 12 قرص من القمر إلى درب التبانة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
 Bring the night sky home. 12 discs, from the Moon to the Milky Way, on your own ceiling.
@@ -362,10 +362,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-K1.mp4`
 
-غيمة صغيرة لسيارتك. رذاذ معطر، إضاءة ملونة، وتشتغل بروحها أول ما تركب.
+غيمة صغيرة لسيارتك: رذاذ معطّر وإضاءة ملونة لمشاوير أهدأ.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A little cloud for your car. Scented mist, colour light, and it starts by itself when you get in.
+A little cloud for your car: scented mist and soft colour light for calmer drives.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #اكسسوارات_سيارات #معطر_سيارة #caraccessories #carsoftiktok #Glowud
@@ -398,10 +398,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-G2.mp4`
 
-وقت النوم كان معركة. الحين يختارون كوكب، والجهاز يطفي بروحه.
+روتين نوم أهدأ للأطفال: اختر كوكب، طفّ الإضاءة، والجهاز يطفي تلقائياً.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Bedtime used to be a fight. Now they pick a planet, and the projector switches itself off.
+A calmer bedtime routine: pick a planet, turn off the lights, and the projector switches off by itself.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #امهات_الامارات #غرف_اطفال #bedtimeroutine #momlife #Glowud
@@ -434,10 +434,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-J3.mp4`
 
-لا تنتظر 3 أسابيع ولا تحتاج بطاقة. اطلب اليوم وادفع للمندوب لما يوصلك.
+من مخزون داخل الإمارات، بدون بطاقة. اطلب اليوم وادفع عند الاستلام خلال 1-3 أيام.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-No 3-week wait and no card needed. Order today, pay the courier when it arrives.
+Shipped from UAE stock, no card needed. Order today and pay cash on delivery in 1-3 days.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #الدفع_عند_الاستلام #تسوق_اونلاين #فواحة #UAEshopping #Glowud
@@ -470,10 +470,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-K2.mp4`
 
-كل واحد يركب معي يسأل شو هالريحة. الجواب صغير وينحط في مكان الكوب.
+ريحة منعشة في كل مشوار، بجهاز صغير يناسب حامل الأكواب.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Every passenger asks what that smell is. The answer fits in your cup holder.
+A fresh scent on every drive, from a small diffuser that fits your cup holder.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #معطر_سيارة #سيارات #cardiffuser #Dubai #Glowud
@@ -482,10 +482,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-R1.mp4`
 
-هدية للبيت وهدية لكل يوم. سماعة القرآن مع خاتم الذكر بـ 199 درهم، وفّر 39 درهم، والتوصيل مجاني خلال 1-3 أيام.
+طقم هدية رمضان لوالديك. سماعة القرآن مع خاتم الذكر بـ 199 درهم، وفّر 39 درهم، والتوصيل مجاني خلال 1-3 أيام.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-One gift for the home, one for every day. Quran Speaker plus Zikr Ring, AED 199, save AED 39, free delivery in 1-3 days.
+A Ramadan gift set for your parents. Quran Speaker plus Zikr Ring, AED 199, save AED 39, free delivery in 1-3 days.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #هدايا_رمضان #هدية_للوالدين #سماعة_قرآن #ramadangift #Glowud
@@ -494,10 +494,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-R1.mp4`
 
-هدية للبيت وهدية لكل يوم. سماعة القرآن مع خاتم الذكر بـ 199 درهم، وفّر 39 درهم، والتوصيل مجاني خلال 1-3 أيام.
+طقم هدية رمضان لوالديك. سماعة القرآن مع خاتم الذكر بـ 199 درهم، وفّر 39 درهم، والتوصيل مجاني خلال 1-3 أيام.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-One gift for the home, one for every day. Quran Speaker plus Zikr Ring, AED 199, save AED 39, free delivery in 1-3 days.
+A Ramadan gift set for your parents. Quran Speaker plus Zikr Ring, AED 199, save AED 39, free delivery in 1-3 days.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #هدايا_رمضان #هدية_للوالدين #سماعة_قرآن #ramadangift #Glowud
@@ -518,10 +518,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-M1.mp4`
 
-أبوي يستخدمها كل ليلة. وسادة مساج تدلّك الرقبة والكتف والظهر مع حرارة مريحة، وتطفي بروحها بعد 20 دقيقة.
+استرخِ بعد يوم طويل. وسادة مساج تدلّك الرقبة والكتف والظهر مع حرارة مريحة، وتطفي بروحها بعد 20 دقيقة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-My dad uses it every night. A massage pillow that kneads the neck, shoulders and back with soothing heat, and turns itself off after 20 minutes.
+Relax after a long day. A massage pillow that kneads the neck, shoulders and back with soothing heat, and turns itself off after 20 minutes.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #مساج #هدية_للوالدين #هدايا #massage #Glowud
@@ -530,10 +530,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-M1.mp4`
 
-أبوي يستخدمها كل ليلة. وسادة مساج تدلّك الرقبة والكتف والظهر مع حرارة مريحة، وتطفي بروحها بعد 20 دقيقة.
+استرخِ بعد يوم طويل. وسادة مساج تدلّك الرقبة والكتف والظهر مع حرارة مريحة، وتطفي بروحها بعد 20 دقيقة.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-My dad uses it every night. A massage pillow that kneads the neck, shoulders and back with soothing heat, and turns itself off after 20 minutes.
+Relax after a long day. A massage pillow that kneads the neck, shoulders and back with soothing heat, and turns itself off after 20 minutes.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #مساج #هدية_للوالدين #هدايا #massage #Glowud
@@ -554,10 +554,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-P1.mp4`
 
-هدية يستخدمها الوالدين كل يوم: وسادة مساج حرارية مع مسبحة رقمية بـ 199 درهم. وفّر 29 درهم والتوصيل مجاني.
+هدية مميزة لوالديك: وسادة مساج حرارية مع مسبحة رقمية بـ 199 درهم. وفّر 29 درهم والتوصيل مجاني.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A gift parents use every day: heated massage pillow plus digital tasbeeh for AED 199. Save AED 29, with free delivery.
+A thoughtful gift for your parents: heated massage pillow plus digital tasbeeh for AED 199. Save AED 29, with free delivery.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #هدية_للوالدين #هدايا_رمضان #مساج #giftforparents #Glowud
@@ -566,10 +566,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-P1.mp4`
 
-هدية يستخدمها الوالدين كل يوم: وسادة مساج حرارية مع مسبحة رقمية بـ 199 درهم. وفّر 29 درهم والتوصيل مجاني.
+هدية مميزة لوالديك: وسادة مساج حرارية مع مسبحة رقمية بـ 199 درهم. وفّر 29 درهم والتوصيل مجاني.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A gift parents use every day: heated massage pillow plus digital tasbeeh for AED 199. Save AED 29, with free delivery.
+A thoughtful gift for your parents: heated massage pillow plus digital tasbeeh for AED 199. Save AED 29, with free delivery.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #هدية_للوالدين #هدايا_رمضان #مساج #giftforparents #Glowud
@@ -590,10 +590,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-V1.mp4`
 
-مزهرية تتنفس. وردة وحدة، رذاذ بارد ناعم، وإضاءة هادية. حلوة جنب السرير أو في المجلس.
+مزهرية تطلق رذاذ بارد ناعم مع إضاءة هادئة. مثالية جنب السرير أو في المجلس.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A vase that breathes. One flower, a soft cool mist and a calm glow. Lovely by the bed or in the majlis.
+A vase that releases a soft cool mist with a calm glow. Perfect by the bed or in the majlis.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #ديكور #ديكورات_منزلية #مرطب_جو #homedecor #humidifier #Glowud
@@ -602,10 +602,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-V1.mp4`
 
-مزهرية تتنفس. وردة وحدة، رذاذ بارد ناعم، وإضاءة هادية. حلوة جنب السرير أو في المجلس.
+مزهرية تطلق رذاذ بارد ناعم مع إضاءة هادئة. مثالية جنب السرير أو في المجلس.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A vase that breathes. One flower, a soft cool mist and a calm glow. Lovely by the bed or in the majlis.
+A vase that releases a soft cool mist with a calm glow. Perfect by the bed or in the majlis.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #ديكور #ديكورات_منزلية #مرطب_جو #homedecor #humidifier #Glowud
@@ -614,7 +614,7 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-B2.mp4`
 
-رايح عرس أو عزيمة؟ حط قطعة بخور في المبخرة وانت في الطريق، ووصل وريحتك عود.
+رايح عرس أو عزيمة؟ حط قطعة بخور في المبخرة وأنت في الطريق، ووصل وريحتك عود.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
 Off to a wedding or a dinner? Add a piece of bakhoor on the way, and arrive smelling of oud.
@@ -650,10 +650,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-S2.mp4`
 
-كل واحد يركب معي يطلع تلفونه ويصور السقف. 149 درهم وتنحط في مكان الكوب.
+حوّل سقف سيارتك إلى سماء نجوم بسبعة ألوان مع ريحة منعشة. 149 درهم ويناسب حامل الأكواب.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Everyone who gets in pulls out their phone to film the roof. AED 149, and it fits the cup holder.
+Turn your car roof into a starry sky in seven colours, with a fresh scent. AED 149, and it fits your cup holder.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #سيارات #معطر_سيارة #starlight #carinterior #Glowud
@@ -662,25 +662,25 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-M2.mp4`
 
-ظهرك يعورك من الدوام؟ ثبّت الوسادة على كرسي المكتب أو مقعد السيارة وارتاح.
+ظهرك تعبان بعد الدوام؟ ثبّت الوسادة على كرسي المكتب أو مقعد السيارة وارتاح.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Back sore from the office? Strap the pillow to your office chair or car seat and relax.
+Tired back after work? Strap the pillow to your office chair or car seat and relax.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
-#مساج #الم_الظهر #دوام #backpain #Glowud
+#مساج #استرخاء #دوام #relax #Glowud
 
 ## 2026-12-18 21:30 · instagram · M2
 
 File: `videos/glowud-M2.mp4`
 
-ظهرك يعورك من الدوام؟ ثبّت الوسادة على كرسي المكتب أو مقعد السيارة وارتاح.
+ظهرك تعبان بعد الدوام؟ ثبّت الوسادة على كرسي المكتب أو مقعد السيارة وارتاح.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-Back sore from the office? Strap the pillow to your office chair or car seat and relax.
+Tired back after work? Strap the pillow to your office chair or car seat and relax.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
-#مساج #الم_الظهر #دوام #backpain #Glowud
+#مساج #استرخاء #دوام #relax #Glowud
 
 ## 2026-12-19 12:00 · tiktok · V2
 
@@ -734,10 +734,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-P1.mp4`
 
-هدية يستخدمها الوالدين كل يوم: وسادة مساج حرارية مع مسبحة رقمية بـ 199 درهم. وفّر 29 درهم والتوصيل مجاني.
+هدية مميزة لوالديك: وسادة مساج حرارية مع مسبحة رقمية بـ 199 درهم. وفّر 29 درهم والتوصيل مجاني.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A gift parents use every day: heated massage pillow plus digital tasbeeh for AED 199. Save AED 29, with free delivery.
+A thoughtful gift for your parents: heated massage pillow plus digital tasbeeh for AED 199. Save AED 29, with free delivery.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #هدية_للوالدين #هدايا_رمضان #مساج #giftforparents #Glowud
@@ -746,10 +746,10 @@ Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 File: `videos/glowud-P1.mp4`
 
-هدية يستخدمها الوالدين كل يوم: وسادة مساج حرارية مع مسبحة رقمية بـ 199 درهم. وفّر 29 درهم والتوصيل مجاني.
+هدية مميزة لوالديك: وسادة مساج حرارية مع مسبحة رقمية بـ 199 درهم. وفّر 29 درهم والتوصيل مجاني.
 توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام. الرابط في البايو.
 
-A gift parents use every day: heated massage pillow plus digital tasbeeh for AED 199. Save AED 29, with free delivery.
+A thoughtful gift for your parents: heated massage pillow plus digital tasbeeh for AED 199. Save AED 29, with free delivery.
 Delivered in 1-3 days across the UAE. Pay cash on delivery. Link in bio.
 
 #هدية_للوالدين #هدايا_رمضان #مساج #giftforparents #Glowud
