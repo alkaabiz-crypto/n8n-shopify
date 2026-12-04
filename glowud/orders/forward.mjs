@@ -40,6 +40,8 @@ const PRODUCTS = {
   'starry-sky-car-diffuser': ['starcar'],
   'digital-tasbeeh-beads': ['tasbeeh'],
   'heated-neck-back-massager': ['massager'],
+  'car-scent-set': ['starcar', 'bakhoor'],
+  'parents-gift-set': ['massager', 'tasbeeh'],
 };
 
 const args = new Set(process.argv.slice(2));
