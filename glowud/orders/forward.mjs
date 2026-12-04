@@ -37,12 +37,9 @@ const ITEMS = {
   seatorg: { id: 4099, cost: 15 }, heliperfume: { id: 2450, cost: 21 },
 };
 const PRODUCTS = {
-  'jellyfish-aroma-diffuser': ['jelly'],
   'cloud-mist-car-diffuser': ['cloud'],
-  'galaxy-planetarium-projector': ['galaxy'],
   'smart-quran-speaker': ['quran'],
   'smart-zikr-ring': ['zikr'],
-  'ramadan-home-set': ['quran', 'zikr'],
   'car-bakhoor-burner': ['bakhoor'],
   'flower-vase-humidifier': ['vase'],
   'starry-sky-car-diffuser': ['starcar'],
