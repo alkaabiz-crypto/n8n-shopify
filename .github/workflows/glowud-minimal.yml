@@ -24,13 +24,16 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Install tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libraqm0 libfribidi0 libharfbuzz0b
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet "pillow==11.3.0" numpy spandrel "rembg==2.0.67" onnxruntime
+          pip install --quiet "pillow==11.3.0" numpy spandrel "rembg[cpu]"
           curl -sSL -o /tmp/RealESRGAN_x2plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
 
       - name: Download product photos
