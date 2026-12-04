@@ -27,6 +27,7 @@ const ITEMS = {
   starcar: { id: 4220, cost: 54 },
   tasbeeh: { id: 2672, cost: 16 },
   massager: { id: 4755, cost: 52 },
+  styler: { id: 4651, cost: 36 }, curler: { id: 4522, cost: 50 }, charger: { id: 2987, cost: 87 },
 };
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
@@ -42,6 +43,7 @@ const PRODUCTS = {
   'heated-neck-back-massager': ['massager'],
   'car-scent-set': ['starcar', 'bakhoor'],
   'parents-gift-set': ['massager', 'tasbeeh'],
+  '5-in-1-hot-air-styler': ['styler'], 'automatic-curling-wand': ['curler'], 'magnetic-charging-station': ['charger'],
 };
 
 const args = new Set(process.argv.slice(2));

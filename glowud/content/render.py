@@ -9,7 +9,7 @@ import os
 import subprocess
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, features
 
 import specs
 
@@ -22,7 +22,7 @@ W, H, FPS = 1080, 1920, 30
 INK = (28, 26, 36)
 GOLD = (200, 151, 62)
 SAND = (244, 236, 225)
-HOOK_S, BEAT_S, END_S, XF = 2.6, 2.4, 2.8, 0.35
+HOOK_S, BEAT_S, END_S, XF = 2.4, 2.1, 2.6, 0.3
 
 if not features.check("raqm"):
     sys.exit("Pillow has no raqm support: Arabic text would render broken")
@@ -63,7 +63,7 @@ def text_block(en, ar, y, en_size=68, ar_size=64, color=(255, 255, 255), box=Tru
     """Return an RGBA layer with centred English and Arabic lines from y."""
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    maxw = W - 160
+    maxw = W - 110
     rows = []
     if ar:
         ar = ar.replace("1-3", "1 إلى 3")
@@ -85,6 +85,15 @@ def text_block(en, ar, y, en_size=68, ar_size=64, color=(255, 255, 255), box=Tru
         d.rounded_rectangle(
             [(W - widest) / 2 - pad, y - pad, (W + widest) / 2 + pad, y + total + pad],
             radius=36, fill=(20, 18, 26, 190))
+    if not box and rows:
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sh)
+        sy = y
+        for (line, f, rtl), (bb, kw) in zip(rows, heights):
+            sd.text(((W - (bb[2] - bb[0])) / 2 - bb[0], sy - bb[1] + 4), line, font=f, fill=(0, 0, 0, 200), **kw)
+            sy += bb[3] - bb[1] + gap
+        layer = Image.alpha_composite(layer, sh.filter(ImageFilter.GaussianBlur(10)))
+        d = ImageDraw.Draw(layer)
     cy = y
     for (line, f, rtl), (bb, kw) in zip(rows, heights):
         w = bb[2] - bb[0]
@@ -106,36 +115,107 @@ def load(code, imgdir):
     return Image.open(os.path.join(imgdir, specs.IMG[p][i])).convert("RGB")
 
 
-class Scene:
-    """One photo with a slow push-in, a blurred backdrop and a text layer."""
+CARD, CARD_Y, RADIUS = 920, 560, 52
 
-    def __init__(self, img, text_layer, dur, zoom_dir):
+
+def backdrop(img):
+    """Brand gradient with a soft glow tinted by the photo's own colour."""
+    tint = img.resize((1, 1), Image.LANCZOS).getpixel((0, 0))
+    top, bot = (24, 22, 32), (12, 11, 16)
+    grad = Image.linear_gradient("L").resize((W, H))
+    bg = Image.composite(Image.new("RGB", (W, H), bot), Image.new("RGB", (W, H), top), grad)
+    glow = Image.new("RGB", (W, H), (0, 0, 0))
+    gc = tuple(int(0.55 * a + 0.45 * b) for a, b in zip(tint, GOLD))
+    ImageDraw.Draw(glow).ellipse([60, CARD_Y - 140, W - 60, CARD_Y + CARD + 140], fill=gc)
+    glow = glow.filter(ImageFilter.GaussianBlur(170))
+    return Image.blend(bg, ImageChops.add(bg, glow), 0.55)
+
+
+def grade(img):
+    img = ImageEnhance.Contrast(img).enhance(1.06)
+    img = ImageEnhance.Color(img).enhance(1.08)
+    return ImageEnhance.Sharpness(img).enhance(1.15)
+
+
+_MASK = None
+
+
+def card_mask():
+    global _MASK
+    if _MASK is None:
+        m = Image.new("L", (CARD * 2, CARD * 2), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, CARD * 2 - 1, CARD * 2 - 1], radius=RADIUS * 2, fill=255)
+        _MASK = m.resize((CARD, CARD), Image.LANCZOS)
+    return _MASK
+
+
+def shadow_layer():
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle(
+        [(W - CARD) // 2, CARD_Y + 28, (W + CARD) // 2, CARD_Y + CARD + 40], radius=RADIUS, fill=(0, 0, 0, 170))
+    return sh.filter(ImageFilter.GaussianBlur(38))
+
+
+class Scene:
+    """One photo on a rounded card with a slow push-in, over the brand backdrop."""
+
+    def __init__(self, img, text_layer, dur, zoom_dir, chip=None):
         self.dur = dur
-        self.bg = cover(img, W, H).filter(ImageFilter.GaussianBlur(40))
-        self.bg = Image.blend(self.bg, Image.new("RGB", (W, H), INK), 0.55)
-        self.src = img.resize((1300, int(1300 * img.height / img.width)), Image.LANCZOS)
+        img = grade(img)
+        base = backdrop(img)
+        sh = shadow_layer()
+        base.paste(sh, (0, 0), sh)
+        if chip is not None:
+            base.paste(chip, (0, 0), chip)
+        self.base = base
+        side = int(CARD * 1.12)
+        self.src = cover(img, side, side)
         self.text = text_layer
         self.zoom_dir = zoom_dir
 
     def frame(self, t):
         k = t / self.dur
-        z = 1.0 + 0.09 * (k if self.zoom_dir > 0 else 1 - k)
-        fw = int(W * z)
-        fg = self.src.resize((fw, int(fw * self.src.height / self.src.width)), Image.BILINEAR)
-        box = 1080
-        cx, cy = (fg.width - box) // 2, max(0, (fg.height - box) // 2)
-        fg = fg.crop((cx, cy, cx + box, cy + min(box, fg.height)))
-        out = self.bg.copy()
-        out.paste(fg, (0, (H - fg.height) // 2 + 40))
+        e = k * k * (3 - 2 * k)
+        z = 1.12 - 0.12 * (1 - e if self.zoom_dir > 0 else e)
+        side = int(CARD * z)
+        fg = self.src.resize((side, side), Image.BILINEAR) if side != self.src.width else self.src
+        o = (side - CARD) // 2
+        fg = fg.crop((o, o, o + CARD, o + CARD))
+        out = self.base.copy()
+        out.paste(fg, ((W - CARD) // 2, CARD_Y), card_mask())
         if self.text:
-            a = min(1.0, t / 0.35)
+            a = min(1.0, t / 0.4)
+            ease = 1 - (1 - a) ** 3
+            tl = self.text
             if a < 1:
                 tl = self.text.copy()
-                tl.putalpha(tl.getchannel("A").point(lambda v: int(v * a)))
-                out.paste(tl, (0, 0), tl)
-            else:
-                out.paste(self.text, (0, 0), self.text)
+                tl.putalpha(tl.getchannel("A").point(lambda v: int(v * ease)))
+            out.paste(tl, (0, int(36 * (1 - ease))), tl)
         return out
+
+
+def price_chip(spec):
+    p = specs.PRODUCTS[spec["p"]]
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    fe, fa = F_EN(40), F_AR(40)
+    en = f"AED {p['price']}"
+    ar = "الدفع عند الاستلام"
+    we = d.textlength(en, font=fe)
+    wa = d.textlength(ar, font=fa, direction="rtl", language="ar")
+    gap, pad = 34, 40
+    total = we + wa + gap * 2 + 6 + pad * 2
+    x0, y0 = (W - total) / 2, CARD_Y + CARD + 64
+    d.rounded_rectangle([x0, y0, x0 + total, y0 + 84], radius=42, fill=(255, 255, 255, 22), outline=GOLD + (150,), width=2)
+    d.text((x0 + pad, y0 + 42), en, font=fe, fill=GOLD, anchor="lm")
+    d.ellipse([x0 + pad + we + gap - 3, y0 + 39, x0 + pad + we + gap + 3, y0 + 45], fill=SAND)
+    d.text((x0 + total - pad, y0 + 44), ar, font=fa, fill=SAND, anchor="rm", direction="rtl", language="ar")
+    return layer
+
+
+def headline(en, ar, size=1.0):
+    """Hook and beat text in the top safe zone, no box."""
+    return text_block(en, ar, 190, int(66 * size), int(72 * size), SAND, box=False)[0]
 
 
 def end_card(spec):
@@ -174,28 +254,28 @@ def big_number(n):
 
 def build_scenes(spec, imgdir):
     imgs = [load(c, imgdir) for c in spec["imgs"]]
+    chip = None if spec.get("greeting") else price_chip(spec)
     scenes = []
-    hook_layer, _ = text_block(spec["hook"][0], spec["hook"][1], 210, 74, 72)
+    hook_layer = headline(spec["hook"][0], spec["hook"][1], 1.08)
     if spec.get("big"):
         nb = big_number(spec["big"])
         nb.paste(hook_layer, (0, 0), hook_layer)
         hook_layer = nb
-    scenes.append(Scene(imgs[0], hook_layer, HOOK_S, 1))
+    scenes.append(Scene(imgs[0], hook_layer, HOOK_S, 1, chip))
     for i, (en, ar) in enumerate(spec["beats"]):
-        layer, _ = text_block(en, ar, 1500, 60, 62)
-        scenes.append(Scene(imgs[(i + 1) % len(imgs)], layer, BEAT_S, -1 if i % 2 else 1))
+        scenes.append(Scene(imgs[(i + 1) % len(imgs)], headline(en, ar), BEAT_S, -1 if i % 2 else 1, chip))
     return scenes
 
 
 def music_args(dur, on):
     if not on:
         return ["-f", "lavfi", "-t", f"{dur}", "-i", "anullsrc=r=44100:cl=stereo"]
-    # Soft synth pad (A minor add9) so the video is never silent; swap for a
-    # trending Commercial Music Library sound inside TikTok when posting by hand.
-    expr = ("0.05*sin(2*PI*220*t)+0.04*sin(2*PI*261.63*t)+0.035*sin(2*PI*329.63*t)"
-            "+0.03*sin(2*PI*493.88*t)+0.02*sin(2*PI*110*t)")
-    expr = f"({expr})*(0.75+0.25*sin(2*PI*0.25*t))"
-    return ["-f", "lavfi", "-t", f"{dur}", "-i", f"aevalsrc='{expr}|{expr}':s=44100"]
+    # Warm major-key piano loop from music/gen.py (the old minor drone sounded eerie).
+    wav = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music", "warm.wav")
+    if not os.path.exists(wav):
+        gen = os.path.join(os.path.dirname(wav), "gen.py")
+        subprocess.run([sys.executable, gen, wav, "40"], check=True)
+    return ["-t", f"{dur}", "-i", wav]
 
 
 def render_video(code, imgdir, outdir):
@@ -205,7 +285,7 @@ def render_video(code, imgdir, outdir):
     total = sum(s.dur for s in scenes) + END_S
     path = os.path.join(outdir, "videos", f"glowud-{code}.mp4")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    afade = f"afade=t=in:d=0.6,afade=t=out:st={total - 1.2:.2f}:d=1.2"
+    afade = f"volume=0.8,afade=t=in:d=0.5,afade=t=out:st={total - 1.5:.2f}:d=1.5"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"] + music_args(total, spec["music"]) + [
            "-af", afade, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
@@ -333,12 +413,17 @@ def main():
     for p in specs.PRODUCTS:
         feed_image(p, imgdir, outdir)
     posts(outdir)
-    for c in codes:
-        # Videos already in out/ are kept; delete one to render it again.
-        if os.path.exists(os.path.join(outdir, "videos", f"glowud-{c}.mp4")):
-            continue
-        print("rendering", c, flush=True)
-        render_video(c, imgdir, outdir)
+    todo = [c for c in codes if not os.path.exists(os.path.join(outdir, "videos", f"glowud-{c}.mp4"))]
+    # Videos already in out/ are kept; delete one to render it again.
+    import multiprocessing
+    music_args(1, True)  # make the shared wav once, before the workers start
+    with multiprocessing.Pool(max(1, os.cpu_count() or 1)) as pool:
+        pool.starmap(render_one, [(c, imgdir, outdir) for c in todo])
+
+
+def render_one(code, imgdir, outdir):
+    print("rendering", code, flush=True)
+    render_video(code, imgdir, outdir)
 
 
 if __name__ == "__main__":
