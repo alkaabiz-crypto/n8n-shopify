@@ -17,3 +17,5 @@ The workflow `.github/workflows/glowud-orders.yml` runs it every 10 minutes from
 - `dropify-error` and `dropify-skip`: the order was not sent. Send it by hand, then remove both tags to let the sender retry.
 
 A push to the Glowud branch only checks the Dropify and Shopify sign-in.
+
+Gift sets (car-scent-set, parents-gift-set) become 2 Dropify orders each. The second order gets its break-even price.

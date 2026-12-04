@@ -83,7 +83,7 @@ async function dropifyLogin() {
     dropify_login_nonce: nonce,
     _wp_http_referer: '/seller-login/',
     log: (process.env.DROPIFY_EMAIL ?? '').trim(),
-    pwd: process.env.DROPIFY_PASSWORD ?? '',
+    pwd: (process.env.DROPIFY_PASSWORD ?? '').replace(/[\r\n]+$/, '').trim(),
     rememberme: 'forever',
     dropify_login_seller: '',
   });
@@ -95,7 +95,10 @@ async function dropifyLogin() {
   if (![...jar.keys()].some((k) => k.startsWith('wordpress_logged_in'))) {
     const html = await res.text();
     const hint = html.match(/(incorrect|invalid|not registered|wrong|error)[^<]{0,80}/i)?.[0] ?? 'no message';
-    throw new Error(`Dropify sign-in failed (form nonce found: ${Boolean(nonce)}, page says: ${hint}).`);
+    const raw = process.env.DROPIFY_PASSWORD ?? '';
+    // Hints only, never the values: the logs are public.
+    const notes = `email looks valid: ${/^\S+@\S+\.\S+$/.test(body.get('log'))}, spaces removed from password: ${raw !== body.get('pwd')}`;
+    throw new Error(`Dropify sign-in failed (form nonce found: ${Boolean(nonce)}, ${notes}, page says: ${hint.trim()}).`);
   }
 }
 
