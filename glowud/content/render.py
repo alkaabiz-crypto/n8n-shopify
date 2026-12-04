@@ -1,0 +1,342 @@
+"""Render Glowud TikTok/Reels videos and Instagram images from product photos.
+
+Usage: python render.py <images_dir> <out_dir> [codes...]
+Each frame is drawn with Pillow (with libraqm for Arabic shaping) and piped to ffmpeg.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
+
+import specs
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+FONTS = os.path.join(ROOT, "fonts")
+LOGO = os.path.join(ROOT, "brand", "glowud-logo-light.png")
+
+W, H, FPS = 1080, 1920, 30
+INK = (28, 26, 36)
+GOLD = (200, 151, 62)
+SAND = (244, 236, 225)
+HOOK_S, BEAT_S, END_S, XF = 2.6, 2.4, 2.8, 0.35
+
+if not features.check("raqm"):
+    sys.exit("Pillow has no raqm support: Arabic text would render broken")
+
+
+def font(name, size, weight=None):
+    f = ImageFont.truetype(os.path.join(FONTS, name), size, layout_engine=ImageFont.Layout.RAQM)
+    if weight:
+        try:
+            f.set_variation_by_axes([weight])
+        except OSError:
+            pass
+    return f
+
+
+F_EN = lambda s: font("Jost[wght].ttf", s, 600)
+F_SERIF = lambda s: font("Cormorant[wght].ttf", s, 700)
+F_AR = lambda s: font("Tajawal-Bold.ttf", s)
+
+
+def wrap(draw, text, f, maxw, rtl=False):
+    words = text.split(" ")
+    lines, cur = [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        kw = {"direction": "rtl", "language": "ar"} if rtl else {}
+        if draw.textlength(t, font=f, **kw) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def text_block(en, ar, y, en_size=68, ar_size=64, color=(255, 255, 255), box=True):
+    """Return an RGBA layer with centred English and Arabic lines from y."""
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    maxw = W - 160
+    rows = []
+    if ar:
+        ar = ar.replace("1-3", "1 إلى 3")
+        fa = F_AR(ar_size)
+        rows += [(l, fa, True) for l in wrap(d, ar, fa, maxw, True)]
+    if en:
+        fe = F_EN(en_size)
+        rows += [(l, fe, False) for l in wrap(d, en, fe, maxw)]
+    heights = []
+    for line, f, rtl in rows:
+        kw = {"direction": "rtl", "language": "ar"} if rtl else {}
+        bb = d.textbbox((0, 0), line, font=f, **kw)
+        heights.append((bb, kw))
+    gap = 18
+    total = sum(bb[3] - bb[1] for bb, _ in heights) + gap * (len(rows) - 1)
+    if box and rows:
+        widest = max(bb[2] - bb[0] for bb, _ in heights)
+        pad = 34
+        d.rounded_rectangle(
+            [(W - widest) / 2 - pad, y - pad, (W + widest) / 2 + pad, y + total + pad],
+            radius=36, fill=(20, 18, 26, 190))
+    cy = y
+    for (line, f, rtl), (bb, kw) in zip(rows, heights):
+        w = bb[2] - bb[0]
+        c = GOLD if rtl else color
+        d.text(((W - w) / 2 - bb[0], cy - bb[1]), line, font=f, fill=c, **kw)
+        cy += bb[3] - bb[1] + gap
+    return layer, total
+
+
+def cover(img, w, h):
+    s = max(w / img.width, h / img.height)
+    im = img.resize((math.ceil(img.width * s), math.ceil(img.height * s)), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
+
+def load(code, imgdir):
+    p, i = code[0], int(code[1:])
+    return Image.open(os.path.join(imgdir, specs.IMG[p][i])).convert("RGB")
+
+
+class Scene:
+    """One photo with a slow push-in, a blurred backdrop and a text layer."""
+
+    def __init__(self, img, text_layer, dur, zoom_dir):
+        self.dur = dur
+        self.bg = cover(img, W, H).filter(ImageFilter.GaussianBlur(40))
+        self.bg = Image.blend(self.bg, Image.new("RGB", (W, H), INK), 0.55)
+        self.src = img.resize((1300, int(1300 * img.height / img.width)), Image.LANCZOS)
+        self.text = text_layer
+        self.zoom_dir = zoom_dir
+
+    def frame(self, t):
+        k = t / self.dur
+        z = 1.0 + 0.09 * (k if self.zoom_dir > 0 else 1 - k)
+        fw = int(W * z)
+        fg = self.src.resize((fw, int(fw * self.src.height / self.src.width)), Image.BILINEAR)
+        box = 1080
+        cx, cy = (fg.width - box) // 2, max(0, (fg.height - box) // 2)
+        fg = fg.crop((cx, cy, cx + box, cy + min(box, fg.height)))
+        out = self.bg.copy()
+        out.paste(fg, (0, (H - fg.height) // 2 + 40))
+        if self.text:
+            a = min(1.0, t / 0.35)
+            if a < 1:
+                tl = self.text.copy()
+                tl.putalpha(tl.getchannel("A").point(lambda v: int(v * a)))
+                out.paste(tl, (0, 0), tl)
+            else:
+                out.paste(self.text, (0, 0), self.text)
+        return out
+
+
+def end_card(spec):
+    p = specs.PRODUCTS[spec["p"]]
+    img = Image.new("RGB", (W, H), INK)
+    glow = Image.new("RGB", (W, H), INK)
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([140, 420, 940, 1220], fill=(90, 66, 34))
+    img = Image.blend(img, glow.filter(ImageFilter.GaussianBlur(160)), 0.9)
+    logo = Image.open(LOGO).convert("RGBA")
+    logo = logo.crop(logo.getbbox())
+    lw = 760
+    logo = logo.resize((lw, int(lw * logo.height / logo.width)), Image.LANCZOS)
+    img.paste(logo, ((W - lw) // 2, 520), logo)
+    if spec.get("greeting"):
+        layer, _ = text_block("glowud.ae", "عطر ونور لبيتك", 880, 56, 64, SAND, box=False)
+        img.paste(layer, (0, 0), layer)
+        return img
+    layer, h1 = text_block(f"{p['en']} · AED {p['price']}", f"{p['ar']} · {p['price']} درهم", 820, 52, 58, SAND, box=False)
+    img.paste(layer, (0, 0), layer)
+    layer, _ = text_block("Delivered in 1-3 days · Pay cash on delivery", "توصيل 1-3 أيام · دفع عند الاستلام", 820 + h1 + 120, 44, 54)
+    img.paste(layer, (0, 0), layer)
+    layer, _ = text_block("Link in bio", "الرابط في البايو", 1500, 48, 52, SAND, box=False)
+    img.paste(layer, (0, 0), layer)
+    return img
+
+
+def big_number(n):
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    f = F_SERIF(420)
+    bb = d.textbbox((0, 0), n, font=f)
+    d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], 660 - bb[1]), n, font=f, fill=GOLD + (235,))
+    return layer
+
+
+def build_scenes(spec, imgdir):
+    imgs = [load(c, imgdir) for c in spec["imgs"]]
+    scenes = []
+    hook_layer, _ = text_block(spec["hook"][0], spec["hook"][1], 210, 74, 72)
+    if spec.get("big"):
+        nb = big_number(spec["big"])
+        nb.paste(hook_layer, (0, 0), hook_layer)
+        hook_layer = nb
+    scenes.append(Scene(imgs[0], hook_layer, HOOK_S, 1))
+    for i, (en, ar) in enumerate(spec["beats"]):
+        layer, _ = text_block(en, ar, 1500, 60, 62)
+        scenes.append(Scene(imgs[(i + 1) % len(imgs)], layer, BEAT_S, -1 if i % 2 else 1))
+    return scenes
+
+
+def music_args(dur, on):
+    if not on:
+        return ["-f", "lavfi", "-t", f"{dur}", "-i", "anullsrc=r=44100:cl=stereo"]
+    # Soft synth pad (A minor add9) so the video is never silent; swap for a
+    # trending Commercial Music Library sound inside TikTok when posting by hand.
+    expr = ("0.05*sin(2*PI*220*t)+0.04*sin(2*PI*261.63*t)+0.035*sin(2*PI*329.63*t)"
+            "+0.03*sin(2*PI*493.88*t)+0.02*sin(2*PI*110*t)")
+    expr = f"({expr})*(0.75+0.25*sin(2*PI*0.25*t))"
+    return ["-f", "lavfi", "-t", f"{dur}", "-i", f"aevalsrc='{expr}|{expr}':s=44100"]
+
+
+def render_video(code, imgdir, outdir):
+    spec = specs.VIDEOS[code]
+    scenes = build_scenes(spec, imgdir)
+    end = end_card(spec)
+    total = sum(s.dur for s in scenes) + END_S
+    path = os.path.join(outdir, "videos", f"glowud-{code}.mp4")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    afade = f"afade=t=in:d=0.6,afade=t=out:st={total - 1.2:.2f}:d=1.2"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"] + music_args(total, spec["music"]) + [
+           "-af", afade, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", path]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    timeline = []
+    t0 = 0
+    for s in scenes:
+        timeline.append((t0, s))
+        t0 += s.dur
+    nframes = int(total * FPS)
+    prev = None
+    thumb = None
+    for n in range(nframes):
+        t = n / FPS
+        if t >= t0:
+            fr = end
+            if t - t0 < XF and prev is not None:
+                fr = Image.blend(prev, end, (t - t0) / XF)
+        else:
+            idx = max(i for i, (st, _) in enumerate(timeline) if st <= t)
+            st, s = timeline[idx]
+            fr = s.frame(t - st)
+            if idx > 0 and t - st < XF:
+                pst, ps = timeline[idx - 1]
+                fr = Image.blend(ps.frame(t - pst), fr, (t - st) / XF)
+            if t0 - t <= 1 / FPS * 1.5:
+                prev = fr
+        if n == int(1.2 * FPS):
+            thumb = fr.copy()
+        proc.stdin.write(fr.tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"ffmpeg failed for {code}")
+    cov = os.path.join(outdir, "covers", f"glowud-{code}.jpg")
+    os.makedirs(os.path.dirname(cov), exist_ok=True)
+    thumb.save(cov, quality=88)
+    return path
+
+
+def feed_image(p, imgdir, outdir):
+    """1080x1350 Instagram feed post and 1080x1920 story for one product."""
+    prod = specs.PRODUCTS[p]
+    first = {"R": "Q1", "Q": "Q3", "Z": "Z1"}.get(p, f"{p}0")
+    img = load(first, imgdir)
+    os.makedirs(os.path.join(outdir, "images"), exist_ok=True)
+    for kind, (w, h) in {"feed": (1080, 1350), "story": (1080, 1920)}.items():
+        canvas = Image.new("RGB", (w, h), INK)
+        photo = cover(img, w, w)
+        canvas.paste(photo, (0, 0))
+        fade = Image.new("L", (1, 256))
+        for y in range(256):
+            fade.putpixel((0, y), int(255 * max(0, (y - 90) / 166)))
+        fade = fade.resize((w, int(w * 0.45)))
+        canvas.paste(Image.new("RGB", fade.size, INK), (0, w - fade.size[1]), fade)
+        d = ImageDraw.Draw(canvas)
+        base = w + (40 if kind == "feed" else 120)
+        global H
+        oldH, H = H, h
+        layer, th = text_block(prod["en"], prod["ar"], base - 200, 60, 64, SAND, box=False)
+        canvas.paste(layer, (0, 0), layer)
+        price = f"AED {prod['price']}   "
+        fp = F_EN(58)
+        fw = F_EN(42)
+        pw = d.textlength(price, font=fp)
+        ww = d.textlength(f"AED {prod['was']}", font=fw)
+        x = (w - pw - ww) / 2
+        py = base - 200 + th + 40
+        d.text((x, py), price, font=fp, fill=GOLD)
+        d.text((x + pw, py + 12), f"AED {prod['was']}", font=fw, fill=(170, 160, 150))
+        d.line([x + pw, py + 40, x + pw + ww, py + 40], fill=(170, 160, 150), width=3)
+        layer, _ = text_block("1-3 day delivery · Cash on delivery", "توصيل 1-3 أيام · الدفع عند الاستلام", py + 120, 40, 46)
+        canvas.paste(layer, (0, 0), layer)
+        H = oldH
+        canvas.save(os.path.join(outdir, "images", f"glowud-{kind}-{prod['handle']}.jpg"), quality=90)
+
+
+def contact_sheet(imgdir, outdir):
+    files = [(p, i, f) for p, fs in specs.IMG.items() for i, f in enumerate(fs)]
+    tw = 270
+    cols = 6
+    rows = math.ceil(len(files) / cols)
+    sheet = Image.new("RGB", (tw * cols, (tw + 40) * rows), (255, 255, 255))
+    d = ImageDraw.Draw(sheet)
+    for n, (p, i, f) in enumerate(files):
+        im = Image.open(os.path.join(imgdir, f)).convert("RGB")
+        im.thumbnail((tw, tw))
+        x, y = (n % cols) * tw, (n // cols) * (tw + 40)
+        sheet.paste(im, (x, y))
+        d.text((x + 6, y + tw + 6), f"{p}{i}", fill=(0, 0, 0), font=F_EN(26))
+    sheet.save(os.path.join(outdir, "source-photos.jpg"), quality=80)
+
+
+def posts(outdir):
+    rows = []
+    for date, t1, v1, t2, v2 in specs.CALENDAR:
+        for platform, time, code in (("tiktok", t1, v1), ("tiktok", t2, v2), ("instagram", t2, v2)):
+            if platform == "instagram":
+                hh, mm = map(int, time.split(":"))
+                mm += 30
+                hh, mm = hh + mm // 60, mm % 60
+                time = f"{hh:02d}:{mm:02d}"
+            ar, en, tags = specs.CAPTIONS[code]
+            if code == "G1E":
+                cap = f"{ar}\n\n{en}\n\n{tags}"
+            else:
+                cap = f"{ar}\n{specs.CTA_AR}\n\n{en}\n{specs.CTA_EN}\n\n{tags} #Glowud"
+            rows.append({"date": date, "time_uae": time, "platform": platform,
+                         "video": f"videos/glowud-{code}.mp4", "cover": f"covers/glowud-{code}.jpg",
+                         "code": code, "caption": cap})
+    with open(os.path.join(outdir, "posts.json"), "w") as fh:
+        json.dump(rows, fh, ensure_ascii=False, indent=1)
+    with open(os.path.join(outdir, "captions.md"), "w") as fh:
+        fh.write("# Glowud posting calendar, 30 Nov - 13 Dec 2026 (UAE time)\n\n")
+        for r in rows:
+            fh.write(f"## {r['date']} {r['time_uae']} · {r['platform']} · {r['code']}\n\n")
+            fh.write(f"File: `{r['video']}`\n\n{r['caption']}\n\n")
+
+
+def main():
+    imgdir, outdir = sys.argv[1], sys.argv[2]
+    codes = sys.argv[3:] or list(specs.VIDEOS)
+    os.makedirs(outdir, exist_ok=True)
+    contact_sheet(imgdir, outdir)
+    for p in specs.PRODUCTS:
+        feed_image(p, imgdir, outdir)
+    posts(outdir)
+    for c in codes:
+        print("rendering", c, flush=True)
+        render_video(c, imgdir, outdir)
+
+
+if __name__ == "__main__":
+    main()

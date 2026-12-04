@@ -1,0 +1,48 @@
+name: Glowud orders
+
+# Every 10 minutes: send new Glowud cash-on-delivery orders to Dropify Gulf.
+# Scheduled runs work only when this file is on the default branch.
+# A push to the Glowud branch only checks that Dropify answers.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show the orders, send nothing
+        type: boolean
+        default: false
+  push:
+    branches: [claude/project-thread-nq8loi]
+    paths: [glowud/orders/**, .github/workflows/glowud-orders.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: glowud-orders
+  cancel-in-progress: false
+
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SHOPIFY_STORE: glowud.myshopify.com
+      SHOPIFY_CLIENT_ID: d199bdb9503b53f2be6522cd6c99170c # public app ID, not a secret
+      SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+      DROPIFY_EMAIL: ${{ secrets.DROPIFY_EMAIL }}
+      DROPIFY_PASSWORD: ${{ secrets.DROPIFY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: glowud/orders
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Dropify
+        if: github.event_name == 'push'
+        run: node glowud/orders/forward.mjs --probe
+      - name: Send orders
+        if: github.event_name != 'push' && env.SHOPIFY_CLIENT_SECRET != ''
+        run: node glowud/orders/forward.mjs ${{ inputs.dry_run && '--dry' || '' }}
