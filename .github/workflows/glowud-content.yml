@@ -37,8 +37,8 @@ jobs:
           mkdir -p /tmp/photos
           cd glowud/content
           python - <<'EOF'
-          import specs, urllib.request
-          for files in specs.IMG.values():
+          import specs, carousels, urllib.request
+          for files in list(specs.IMG.values()) + [c['imgs'] for c in carousels.CAROUSELS.values()]:
               for f in files:
                   urllib.request.urlretrieve(specs.CDN + f, '/tmp/photos/' + f)
                   print('ok', f)

@@ -12,6 +12,7 @@ import sys
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, features
 
 import specs
+import carousels
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -363,6 +364,106 @@ def feed_image(p, imgdir, outdir):
         canvas.save(os.path.join(outdir, "images", f"glowud-{kind}-{prod['handle']}.jpg"), quality=90)
 
 
+def carousel(key, imgdir, outdir):
+    """Four 1080x1350 slides: hook, two features, price card."""
+    global H
+    spec = carousels.CAROUSELS[key]
+    folder = os.path.join(outdir, "carousels", key)
+    if os.path.exists(os.path.join(folder, "4.jpg")):
+        return
+    os.makedirs(folder, exist_ok=True)
+    cw, ch, card, cy = 1080, 1350, 860, 330
+    oldH, H = H, ch
+    try:
+        imgs = [grade(Image.open(os.path.join(imgdir, f)).convert("RGB")) for f in spec["imgs"]]
+
+        def base(img):
+            tint = img.resize((1, 1), Image.LANCZOS).getpixel((0, 0))
+            grad = Image.linear_gradient("L").resize((cw, ch))
+            bg = Image.composite(Image.new("RGB", (cw, ch), (12, 11, 16)), Image.new("RGB", (cw, ch), (26, 24, 34)), grad)
+            glow = Image.new("RGB", (cw, ch), (0, 0, 0))
+            gc = tuple(int(0.55 * a + 0.45 * b) for a, b in zip(tint, GOLD))
+            ImageDraw.Draw(glow).ellipse([80, cy - 120, cw - 80, cy + card + 120], fill=gc)
+            return Image.blend(bg, ImageChops.add(bg, glow.filter(ImageFilter.GaussianBlur(160))), 0.5)
+
+        def photo_slide(img, en, ar):
+            nonlocal card, cy
+            layer, th = text_block(en, ar, 92, 50, 60, SAND, box=False)
+            cy = max(330, 92 + th + 56)
+            card = min(860, ch - cy - 150)
+            out = base(img)
+            sh = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+            x0 = (cw - card) // 2
+            ImageDraw.Draw(sh).rounded_rectangle([x0, cy + 26, x0 + card, cy + card + 36], radius=48, fill=(0, 0, 0, 170))
+            sh = sh.filter(ImageFilter.GaussianBlur(34))
+            out.paste(sh, (0, 0), sh)
+            m = Image.new("L", (card * 2, card * 2), 0)
+            ImageDraw.Draw(m).rounded_rectangle([0, 0, card * 2 - 1, card * 2 - 1], radius=96, fill=255)
+            out.paste(cover(img, card, card), (x0, cy), m.resize((card, card), Image.LANCZOS))
+            out.paste(layer, (0, 0), layer)
+            return out
+
+        def chip(out, en, ar):
+            d = ImageDraw.Draw(out, "RGBA")
+            fe, fa = F_EN(36), F_AR(36)
+            we = d.textlength(en, font=fe)
+            wa = d.textlength(ar, font=fa, direction="rtl", language="ar")
+            gap, pad = 30, 36
+            total = we + wa + gap * 2 + 6 + pad * 2
+            x0, y0 = (cw - total) / 2, cy + card + 44
+            d.rounded_rectangle([x0, y0, x0 + total, y0 + 76], radius=38, fill=(255, 255, 255, 22), outline=GOLD + (150,), width=2)
+            d.text((x0 + pad, y0 + 38), en, font=fe, fill=GOLD, anchor="lm")
+            d.ellipse([x0 + pad + we + gap - 3, y0 + 35, x0 + pad + we + gap + 3, y0 + 41], fill=SAND)
+            d.text((x0 + total - pad, y0 + 40), ar, font=fa, fill=SAND, anchor="rm", direction="rtl", language="ar")
+
+        s1 = photo_slide(imgs[0], *spec["hook"])
+        chip(s1, f"AED {spec['price']}", "الدفع عند الاستلام")
+        s1.save(os.path.join(folder, "1.jpg"), quality=92)
+        for n, (en, ar) in enumerate(spec["lines"]):
+            s = photo_slide(imgs[(n + 1) % len(imgs)], en, ar)
+            chip(s, "1-3 day delivery", "توصيل 1 إلى 3 أيام")
+            s.save(os.path.join(folder, f"{n + 2}.jpg"), quality=92)
+        end = base(imgs[0])
+        logo = Image.open(LOGO).convert("RGBA")
+        logo = logo.crop(logo.getbbox())
+        lw = 560
+        logo = logo.resize((lw, int(lw * logo.height / logo.width)), Image.LANCZOS)
+        end.paste(logo, ((cw - lw) // 2, 250), logo)
+        layer, h1 = text_block(spec["en"], spec["ar"], 520, 52, 58, SAND, box=False)
+        end.paste(layer, (0, 0), layer)
+        d = ImageDraw.Draw(end)
+        fp, fw = F_EN(76), F_EN(44)
+        price, was = f"AED {spec['price']}", f"AED {spec['was']}"
+        pw, ww = d.textlength(price, font=fp), d.textlength(was, font=fw)
+        x = (cw - pw - 30 - ww) / 2
+        py = 520 + h1 + 70
+        d.text((x, py), price, font=fp, fill=GOLD)
+        d.text((x + pw + 30, py + 22), was, font=fw, fill=(160, 152, 144))
+        d.line([x + pw + 30, py + 50, x + pw + 30 + ww, py + 50], fill=(160, 152, 144), width=3)
+        layer, _ = text_block("Delivered in 1-3 days · Pay cash on delivery", "توصيل خلال 1-3 أيام · الدفع عند الاستلام", py + 170, 38, 46)
+        end.paste(layer, (0, 0), layer)
+        layer, _ = text_block("Link in bio", "الرابط في البايو", 1170, 40, 46, SAND, box=False)
+        end.paste(layer, (0, 0), layer)
+        end.save(os.path.join(folder, "4.jpg"), quality=92)
+    finally:
+        H = oldH
+
+
+def carousel_sheet(imgdir, outdir):
+    files = [(k, i, f) for k, c in carousels.CAROUSELS.items() for i, f in enumerate(c["imgs"])]
+    tw, cols = 270, 6
+    rows = math.ceil(len(files) / cols)
+    sheet = Image.new("RGB", (tw * cols, (tw + 40) * rows), (255, 255, 255))
+    d = ImageDraw.Draw(sheet)
+    for n, (k, i, f) in enumerate(files):
+        im = Image.open(os.path.join(imgdir, f)).convert("RGB")
+        im.thumbnail((tw, tw))
+        x, y = (n % cols) * tw, (n // cols) * (tw + 40)
+        sheet.paste(im, (x, y))
+        d.text((x + 6, y + tw + 8), f"{k} {i}", fill=(0, 0, 0), font=F_EN(22))
+    sheet.save(os.path.join(outdir, "carousel-photos.jpg"), quality=80)
+
+
 def contact_sheet(imgdir, outdir):
     files = [(p, i, f) for p, fs in specs.IMG.items() for i, f in enumerate(fs)]
     tw = 270
@@ -413,6 +514,9 @@ def main():
     for p in specs.PRODUCTS:
         feed_image(p, imgdir, outdir)
     posts(outdir)
+    carousel_sheet(imgdir, outdir)
+    for k in carousels.CAROUSELS:
+        carousel(k, imgdir, outdir)
     todo = [c for c in codes if not os.path.exists(os.path.join(outdir, "videos", f"glowud-{c}.mp4"))]
     # Videos already in out/ are kept; delete one to render it again.
     import multiprocessing
