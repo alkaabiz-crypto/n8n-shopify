@@ -249,7 +249,7 @@ def render_video(code, imgdir, outdir):
 def feed_image(p, imgdir, outdir):
     """1080x1350 Instagram feed post and 1080x1920 story for one product."""
     prod = specs.PRODUCTS[p]
-    first = {"R": "Q1", "Q": "Q3", "Z": "Z1"}.get(p, f"{p}0")
+    first = {"R": "Q1", "Q": "Q3", "Z": "Z1", "C": "S0", "P": "M0"}.get(p, f"{p}0")
     img = load(first, imgdir)
     os.makedirs(os.path.join(outdir, "images"), exist_ok=True)
     for kind, (w, h) in {"feed": (1080, 1350), "story": (1080, 1920)}.items():
@@ -319,7 +319,7 @@ def posts(outdir):
     with open(os.path.join(outdir, "posts.json"), "w") as fh:
         json.dump(rows, fh, ensure_ascii=False, indent=1)
     with open(os.path.join(outdir, "captions.md"), "w") as fh:
-        fh.write("# Glowud posting calendar, 30 Nov - 13 Dec 2026 (UAE time)\n\n")
+        fh.write(f"# Glowud posting calendar, {specs.CALENDAR[0][0]} to {specs.CALENDAR[-1][0]} (UAE time)\n\n")
         for r in rows:
             fh.write(f"## {r['date']} {r['time_uae']} · {r['platform']} · {r['code']}\n\n")
             fh.write(f"File: `{r['video']}`\n\n{r['caption']}\n\n")
@@ -334,6 +334,9 @@ def main():
         feed_image(p, imgdir, outdir)
     posts(outdir)
     for c in codes:
+        # Videos already in out/ are kept; delete one to render it again.
+        if os.path.exists(os.path.join(outdir, "videos", f"glowud-{c}.mp4")):
+            continue
         print("rendering", c, flush=True)
         render_video(c, imgdir, outdir)
 
