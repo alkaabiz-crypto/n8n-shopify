@@ -22,6 +22,11 @@ const ITEMS = {
   galaxy: { id: 2692, slug: 'planetarium-projector-night-light', cost: 72 },
   quran: { id: 2564, slug: 'smart-quran-speaker-sq-669', cost: 57 },
   zikr: { id: 2608, slug: 'smart-zikar-digital-counter', cost: 39 },
+  bakhoor: { id: 4164, cost: 23 },
+  vase: { id: 4585, cost: 37 },
+  starcar: { id: 4220, cost: 54 },
+  tasbeeh: { id: 2672, cost: 16 },
+  massager: { id: 4755, cost: 52 },
 };
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
@@ -30,6 +35,11 @@ const PRODUCTS = {
   'smart-quran-speaker': ['quran'],
   'smart-zikr-ring': ['zikr'],
   'ramadan-home-set': ['quran', 'zikr'],
+  'car-bakhoor-burner': ['bakhoor'],
+  'flower-vase-humidifier': ['vase'],
+  'starry-sky-car-diffuser': ['starcar'],
+  'digital-tasbeeh-beads': ['tasbeeh'],
+  'heated-neck-back-massager': ['massager'],
 };
 
 const args = new Set(process.argv.slice(2));
@@ -63,23 +73,27 @@ async function dropifyFetch(path, init = {}) {
   return res;
 }
 
+// Sign in through the seller login form, the same way the website does.
 async function dropifyLogin() {
-  jar.set('wordpress_test_cookie', 'WP%20Cookie%20check');
+  const page = await (await dropifyFetch('/seller-login/')).text();
+  const nonce = page.match(/name="dropify_login_nonce"\s+value="([^"]+)"/)?.[1] ?? '';
   const body = new URLSearchParams({
-    log: process.env.DROPIFY_EMAIL ?? '',
+    dropify_login_nonce: nonce,
+    _wp_http_referer: '/seller-login/',
+    log: (process.env.DROPIFY_EMAIL ?? '').trim(),
     pwd: process.env.DROPIFY_PASSWORD ?? '',
     rememberme: 'forever',
-    'wp-submit': 'Log In',
-    redirect_to: `${DROPIFY}/seller-dashboard/`,
-    testcookie: '1',
+    dropify_login_seller: '',
   });
-  await dropifyFetch('/wp-login.php', {
+  const res = await dropifyFetch('/seller-login/', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Referer: `${DROPIFY}/seller-login/` },
     body,
   });
   if (![...jar.keys()].some((k) => k.startsWith('wordpress_logged_in'))) {
-    throw new Error('Dropify sign-in failed. Check DROPIFY_EMAIL and DROPIFY_PASSWORD.');
+    const html = await res.text();
+    const hint = html.match(/(incorrect|invalid|not registered|wrong|error)[^<]{0,80}/i)?.[0] ?? 'no message';
+    throw new Error(`Dropify sign-in failed (form nonce found: ${Boolean(nonce)}, page says: ${hint}).`);
   }
 }
 
@@ -211,6 +225,15 @@ if (args.has('--probe')) {
   const res = await dropifyFetch(`/product/${ITEMS.jelly.slug}/`);
   const html = await res.text();
   console.log(`Dropify status ${res.status}, product page found: ${html.includes('data-product-id')}`);
+  if (process.env.DROPIFY_PASSWORD) {
+    await dropifyLogin();
+    const cfg = await buyNowConfig();
+    console.log(`Dropify sign-in OK, order form ready: ${Boolean(cfg.nonce)}`);
+  }
+  if (process.env.SHOPIFY_CLIENT_SECRET) {
+    await token();
+    console.log('Shopify sign-in OK');
+  }
   process.exit(res.ok ? 0 : 1);
 }
 
@@ -218,7 +241,7 @@ const orders = (await readyOrders()).map((o) => ({ id: o.id, ...toDropify(o) }))
 console.log(`${orders.length} order(s) to send`);
 if (args.has('--dry')) {
   for (const o of orders) {
-    const lines = o.parts.map((p) => `${p.item.slug} x${p.quantity} @ ${p.price}`).join(' + ');
+    const lines = o.parts.map((p) => `${p.key} x${p.quantity} @ ${p.price}`).join(' + ');
     console.log(`${o.ref}: cod=${o.cod} total=${o.total} -> ${lines}`);
   }
   process.exit(0);
