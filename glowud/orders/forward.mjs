@@ -38,7 +38,6 @@ const ITEMS = {
 };
 const PRODUCTS = {
   'cloud-mist-car-diffuser': ['cloud'],
-  'smart-quran-speaker': ['quran'],
   'smart-zikr-ring': ['zikr'],
   'car-bakhoor-burner': ['bakhoor'],
   'flower-vase-humidifier': ['vase'],
