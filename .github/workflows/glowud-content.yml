@@ -53,4 +53,5 @@ jobs:
           git config user.email "glowud-bot@users.noreply.github.com"
           git add glowud/content/out
           git commit -m "chore(glowud): render social content" || echo "no changes"
+          git pull --rebase --autostash || true
           git push
