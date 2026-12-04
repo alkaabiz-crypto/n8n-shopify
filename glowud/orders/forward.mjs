@@ -119,10 +119,30 @@ async function createDropifyOrder(cfg, o, part) {
 }
 
 // ---------------------------------------------------------------- Shopify
+// The Dev Dashboard app gives a client ID and secret. They are exchanged for a
+// short-lived Admin API token on each run (client credentials grant).
+let shopifyToken = process.env.SHOPIFY_TOKEN;
+async function token() {
+  if (shopifyToken) return shopifyToken;
+  const res = await fetch(`https://${STORE}/admin/oauth/access_token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'client_credentials',
+      client_id: process.env.SHOPIFY_CLIENT_ID ?? '',
+      client_secret: process.env.SHOPIFY_CLIENT_SECRET ?? '',
+    }),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!json.access_token) throw new Error(`Shopify sign-in failed (${res.status}). Check the client ID and secret.`);
+  shopifyToken = json.access_token;
+  return shopifyToken;
+}
+
 async function gql(query, variables = {}) {
   const res = await fetch(API, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': process.env.SHOPIFY_TOKEN },
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': await token() },
     body: JSON.stringify({ query, variables }),
   });
   const json = await res.json();
@@ -190,7 +210,7 @@ async function addTags(id, tags) {
 if (args.has('--probe')) {
   const res = await dropifyFetch(`/product/${ITEMS.jelly.slug}/`);
   const html = await res.text();
-  console.log(`Dropify status ${res.status}, Buy Now settings found: ${/dropifyBuyNow\s*=/.test(html)}`);
+  console.log(`Dropify status ${res.status}, product page found: ${html.includes('data-product-id')}`);
   process.exit(res.ok ? 0 : 1);
 }
 

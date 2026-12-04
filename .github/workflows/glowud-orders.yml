@@ -29,7 +29,8 @@ jobs:
     timeout-minutes: 10
     env:
       SHOPIFY_STORE: glowud.myshopify.com
-      SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
+      SHOPIFY_CLIENT_ID: d199bdb9503b53f2be6522cd6c99170c # public app ID, not a secret
+      SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
       DROPIFY_EMAIL: ${{ secrets.DROPIFY_EMAIL }}
       DROPIFY_PASSWORD: ${{ secrets.DROPIFY_PASSWORD }}
     steps:
@@ -43,5 +44,5 @@ jobs:
         if: github.event_name == 'push'
         run: node glowud/orders/forward.mjs --probe
       - name: Send orders
-        if: github.event_name != 'push' && env.SHOPIFY_TOKEN != ''
+        if: github.event_name != 'push' && env.SHOPIFY_CLIENT_SECRET != ''
         run: node glowud/orders/forward.mjs ${{ inputs.dry_run && '--dry' || '' }}
