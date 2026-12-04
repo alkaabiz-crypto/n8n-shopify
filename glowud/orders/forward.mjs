@@ -70,7 +70,7 @@ async function dropifyLogin() {
   const body = new URLSearchParams({
     dropify_login_nonce: nonce,
     _wp_http_referer: '/seller-login/',
-    log: process.env.DROPIFY_EMAIL ?? '',
+    log: (process.env.DROPIFY_EMAIL ?? '').trim(),
     pwd: process.env.DROPIFY_PASSWORD ?? '',
     rememberme: 'forever',
     dropify_login_seller: '',
