@@ -31,6 +31,10 @@ const ITEMS = {
   fm: { id: 4518, cost: 14 }, hepu: { id: 4193, cost: 33 },
   matrix: { id: 4137, cost: 87 }, doorlamp: { id: 4092, cost: 14 },
   fireplace: { id: 3966, cost: 40 }, band: { id: 3879, cost: 72 }, magholder: { id: 2947, cost: 31 },
+  cable240: { id: 2897, cost: 25 }, autoeject: { id: 2889, cost: 40 }, droneh31: { id: 2614, cost: 127 }, earbuds: { id: 2595, cost: 45 },
+  starlight: { id: 2554, cost: 14 }, powerbank: { id: 2518, cost: 49 }, carfridge: { id: 2462, cost: 67 }, sunshade: { id: 2456, cost: 24 },
+  retractcharger: { id: 2432, cost: 33 }, kettle: { id: 4207, cost: 104 }, carbed: { id: 4172, cost: 60 }, rayhong: { id: 4213, cost: 16 },
+  seatorg: { id: 4099, cost: 15 }, heliperfume: { id: 2450, cost: 21 },
 };
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
@@ -50,6 +54,11 @@ const PRODUCTS = {
   'bluetooth-car-fm-transmitter': ['fm'], 'hepu-vacuum-suction-phone-holder': ['hepu'],
   'led-matrix-panel': ['matrix'], 'car-door-welcome-light': ['doorlamp'],
   'portable-fireplace-heater': ['fireplace'], 'smart-bracelet-fitness-tracker': ['band'], 'foldable-magnetic-car-phone-holder': ['magholder'],
+  '240w-4-in-1-charging-cable': ['cable240'], 'usb-c-auto-eject-charging-adapter': ['autoeject'], 'h31-drone-lcd-screen': ['droneh31'],
+  'wireless-earbuds-touch-screen': ['earbuds'], 'car-roof-star-light': ['starlight'], 'airmez-30000mah-power-bank': ['powerbank'],
+  'car-fridge-7-5l': ['carfridge'], 'foldable-windshield-sunshade': ['sunshade'], 'retractable-car-charger': ['retractcharger'],
+  'car-electric-kettle': ['kettle'], 'car-bed-air-mattress': ['carbed'], 'rayhong-car-scratch-remover': ['rayhong'],
+  'car-seat-back-organizer': ['seatorg'], 'solar-helicopter-car-perfume': ['heliperfume'],
 };
 
 const args = new Set(process.argv.slice(2));
