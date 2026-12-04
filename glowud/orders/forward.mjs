@@ -211,6 +211,15 @@ if (args.has('--probe')) {
   const res = await dropifyFetch(`/product/${ITEMS.jelly.slug}/`);
   const html = await res.text();
   console.log(`Dropify status ${res.status}, product page found: ${html.includes('data-product-id')}`);
+  if (process.env.DROPIFY_PASSWORD) {
+    await dropifyLogin();
+    const cfg = await buyNowConfig();
+    console.log(`Dropify sign-in OK, order form ready: ${Boolean(cfg.nonce)}`);
+  }
+  if (process.env.SHOPIFY_CLIENT_SECRET) {
+    await token();
+    console.log('Shopify sign-in OK');
+  }
   process.exit(res.ok ? 0 : 1);
 }
 
