@@ -22,6 +22,11 @@ const ITEMS = {
   galaxy: { id: 2692, slug: 'planetarium-projector-night-light', cost: 72 },
   quran: { id: 2564, slug: 'smart-quran-speaker-sq-669', cost: 57 },
   zikr: { id: 2608, slug: 'smart-zikar-digital-counter', cost: 39 },
+  bakhoor: { id: 4164, cost: 23 },
+  vase: { id: 4585, cost: 37 },
+  starcar: { id: 4220, cost: 54 },
+  tasbeeh: { id: 2672, cost: 16 },
+  massager: { id: 4755, cost: 52 },
 };
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
@@ -30,6 +35,11 @@ const PRODUCTS = {
   'smart-quran-speaker': ['quran'],
   'smart-zikr-ring': ['zikr'],
   'ramadan-home-set': ['quran', 'zikr'],
+  'car-bakhoor-burner': ['bakhoor'],
+  'flower-vase-humidifier': ['vase'],
+  'starry-sky-car-diffuser': ['starcar'],
+  'digital-tasbeeh-beads': ['tasbeeh'],
+  'heated-neck-back-massager': ['massager'],
 };
 
 const args = new Set(process.argv.slice(2));
@@ -231,7 +241,7 @@ const orders = (await readyOrders()).map((o) => ({ id: o.id, ...toDropify(o) }))
 console.log(`${orders.length} order(s) to send`);
 if (args.has('--dry')) {
   for (const o of orders) {
-    const lines = o.parts.map((p) => `${p.item.slug} x${p.quantity} @ ${p.price}`).join(' + ');
+    const lines = o.parts.map((p) => `${p.key} x${p.quantity} @ ${p.price}`).join(' + ');
     console.log(`${o.ref}: cod=${o.cod} total=${o.total} -> ${lines}`);
   }
   process.exit(0);
