@@ -1,114 +1,229 @@
-// Forwards confirmed Glowud orders from Shopify to Dropify Gulf.
-// An order is ready when it is paid, or when the COD confirmation app tagged it
-// "Confirmed". Each sent order gets the tag "dropify-sent", so it is sent once.
-// Dropify Gulf has no API, so the order is entered in its dashboard with Playwright.
-// Selectors live in dropify.config.json. Without that file the script runs dry
-// and only lists the orders it would send.
-import fs from 'node:fs';
+// Sends new Glowud cash-on-delivery orders from Shopify to Dropify Gulf.
+// Dropify has no public API. The script signs in to the Dropify seller
+// account and calls the same request that its "Buy Now" form sends.
+// Each sent order gets the tags "dropify-sent" and the Dropify order number.
+// Logs show only order numbers, because the repository is public.
+//
+// Modes:
+//   node forward.mjs          send the ready orders
+//   node forward.mjs --dry    show what would be sent, send nothing
+//   node forward.mjs --probe  check that Dropify answers (no secrets needed)
 
-const STORE = process.env.SHOPIFY_STORE;
-const TOKEN = process.env.SHOPIFY_TOKEN;
+const DROPIFY = 'https://dropifygulf.com';
+const STORE = process.env.SHOPIFY_STORE || 'glowud.myshopify.com';
 const API = `https://${STORE}/admin/api/2026-10/graphql.json`;
-const CONFIG = new URL('./dropify.config.json', import.meta.url);
+const START_DATE = '2026-12-04'; // orders before this date were handled by hand
 
-// Shopify SKU -> Dropify product page slugs (the Gift Set is two Dropify items).
-const SKU_MAP = {
-  'GW-JELLY-01': ['jellyfish-aroma-diffuser'],
-  'GW-CLOUD-01': ['led-cloud-mist-aromatherapy-diffuser'],
-  'GW-GALAXY-01': ['planetarium-projector-night-light'],
-  'GW-QURAN-01': ['smart-quran-speaker-sq-669'],
-  'GW-ZIKR-01': ['smart-zikar-digital-counter'],
-  'GW-SET-RAMADAN': ['smart-quran-speaker-sq-669', 'smart-zikar-digital-counter'],
+// Shopify product handle -> Dropify items. Cost = Dropify product cost in AED.
+const DELIVERY = 20;
+const ITEMS = {
+  jelly: { id: 3971, slug: 'jellyfish-aroma-diffuser', cost: 73 },
+  cloud: { id: 2421, slug: 'led-cloud-mist-aromatherapy-diffuser', cost: 49 },
+  galaxy: { id: 2692, slug: 'planetarium-projector-night-light', cost: 72 },
+  quran: { id: 2564, slug: 'smart-quran-speaker-sq-669', cost: 57 },
+  zikr: { id: 2608, slug: 'smart-zikar-digital-counter', cost: 39 },
+};
+const PRODUCTS = {
+  'jellyfish-aroma-diffuser': ['jelly'],
+  'cloud-mist-car-diffuser': ['cloud'],
+  'galaxy-planetarium-projector': ['galaxy'],
+  'smart-quran-speaker': ['quran'],
+  'smart-zikr-ring': ['zikr'],
+  'ramadan-home-set': ['quran', 'zikr'],
 };
 
+const args = new Set(process.argv.slice(2));
+
+// ---------------------------------------------------------------- cookies
+const jar = new Map();
+function keepCookies(res) {
+  for (const c of res.headers.getSetCookie?.() ?? []) {
+    const [pair] = c.split(';');
+    const i = pair.indexOf('=');
+    jar.set(pair.slice(0, i).trim(), pair.slice(i + 1));
+  }
+}
+const cookieHeader = () => [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
+
+async function dropifyFetch(path, init = {}) {
+  const res = await fetch(DROPIFY + path, {
+    ...init,
+    redirect: 'manual',
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36',
+      Cookie: cookieHeader(),
+      ...(init.headers ?? {}),
+    },
+  });
+  keepCookies(res);
+  if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+    const next = new URL(res.headers.get('location'), DROPIFY);
+    if (next.origin === DROPIFY) return dropifyFetch(next.pathname + next.search);
+  }
+  return res;
+}
+
+async function dropifyLogin() {
+  jar.set('wordpress_test_cookie', 'WP%20Cookie%20check');
+  const body = new URLSearchParams({
+    log: process.env.DROPIFY_EMAIL ?? '',
+    pwd: process.env.DROPIFY_PASSWORD ?? '',
+    rememberme: 'forever',
+    'wp-submit': 'Log In',
+    redirect_to: `${DROPIFY}/seller-dashboard/`,
+    testcookie: '1',
+  });
+  await dropifyFetch('/wp-login.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+  });
+  if (![...jar.keys()].some((k) => k.startsWith('wordpress_logged_in'))) {
+    throw new Error('Dropify sign-in failed. Check DROPIFY_EMAIL and DROPIFY_PASSWORD.');
+  }
+}
+
+// The Buy Now form reads its settings from window.dropifyBuyNow on a product page.
+async function buyNowConfig() {
+  const html = await (await dropifyFetch(`/product/${ITEMS.jelly.slug}/`)).text();
+  const m = html.match(/dropifyBuyNow\s*=\s*(\{.*?\});/s);
+  if (!m) throw new Error('Dropify page changed: Buy Now settings not found.');
+  const cfg = JSON.parse(m[1]);
+  return { ajaxUrl: cfg.ajaxUrl || `${DROPIFY}/wp-admin/admin-ajax.php`, nonce: cfg.nonce };
+}
+
+async function createDropifyOrder(cfg, o, part) {
+  const body = new URLSearchParams({
+    action: 'dropify_buy_now_create',
+    nonce: cfg.nonce,
+    product_id: String(part.item.id),
+    country_code: 'AE',
+    recipient_name: o.name,
+    recipient_phone: o.phone,
+    recipient_city: o.city,
+    recipient_province: o.emirate,
+    recipient_address: o.address,
+    recipient_email: o.email,
+    notes: `Glowud ${o.ref}${o.note ? ` - ${o.note}` : ''}`.slice(0, 250),
+    selling_price: part.price.toFixed(2),
+    quantity: String(part.quantity),
+  });
+  const res = await fetch(cfg.ajaxUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Cookie: cookieHeader() },
+    body,
+  });
+  const json = await res.json().catch(() => null);
+  if (!json?.success) throw new Error(json?.data?.message || `Dropify answered ${res.status}`);
+  return json.data?.message?.match(/DFY-\d+/)?.[0] ?? 'DFY-?';
+}
+
+// ---------------------------------------------------------------- Shopify
 async function gql(query, variables = {}) {
   const res = await fetch(API, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': TOKEN },
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': process.env.SHOPIFY_TOKEN },
     body: JSON.stringify({ query, variables }),
   });
   const json = await res.json();
-  if (json.errors) throw new Error(JSON.stringify(json.errors));
+  if (json.errors) throw new Error(`Shopify: ${JSON.stringify(json.errors).slice(0, 300)}`);
   return json.data;
 }
 
 async function readyOrders() {
-  const q = `query($q: String!) { orders(first: 50, query: $q) { nodes {
-    id name tags displayFinancialStatus note
+  const q = `query($q: String!) { orders(first: 50, query: $q, sortKey: CREATED_AT) { nodes {
+    id name note email paymentGatewayNames cancelledAt
     totalOutstandingSet { shopMoney { amount } }
-    shippingAddress { name phone address1 address2 city province zip }
+    shippingAddress { name phone address1 address2 city province }
     customer { phone }
-    lineItems(first: 20) { nodes { sku quantity title } } } } }`;
-  const base = 'status:open fulfillment_status:unfulfilled -tag:dropify-sent';
-  const confirmed = await gql(q, { q: `${base} tag:Confirmed` });
-  const paid = await gql(q, { q: `${base} financial_status:paid` });
-  const all = [...confirmed.orders.nodes, ...paid.orders.nodes];
-  return [...new Map(all.map((o) => [o.id, o])).values()];
+    lineItems(first: 20) { nodes { quantity product { handle } } } } } }`;
+  const search = `status:open fulfillment_status:unfulfilled -tag:dropify-sent -tag:dropify-skip created_at:>=${START_DATE}`;
+  return (await gql(q, { q: search })).orders.nodes.filter((o) => !o.cancelledAt);
 }
 
-function toDropify(order) {
+// Split one Shopify order into Dropify orders, so that the courier collects
+// exactly what the customer owes. Extra Dropify orders get their break-even
+// price, and the first one gets the rest.
+export function toDropify(order) {
   const a = order.shippingAddress ?? {};
-  const items = order.lineItems.nodes.flatMap((li) =>
-    (SKU_MAP[li.sku] ?? []).map((slug) => ({ slug, quantity: li.quantity })),
-  );
+  const parts = [];
+  for (const li of order.lineItems.nodes) {
+    for (const key of PRODUCTS[li.product?.handle] ?? []) {
+      const found = parts.find((p) => p.key === key);
+      if (found) found.quantity += li.quantity;
+      else parts.push({ key, item: ITEMS[key], quantity: li.quantity });
+    }
+  }
+  const total = Number(order.totalOutstandingSet.shopMoney.amount);
+  let rest = total;
+  for (const p of parts.slice(1)) {
+    p.price = p.item.cost + DELIVERY / p.quantity;
+    rest -= p.price * p.quantity;
+  }
+  if (parts[0]) parts[0].price = Math.round((rest / parts[0].quantity) * 100) / 100;
   return {
     ref: order.name,
-    name: a.name,
-    phone: a.phone || order.customer?.phone,
+    name: a.name ?? '',
+    phone: a.phone || order.customer?.phone || '',
+    email: order.email ?? '',
     address: [a.address1, a.address2].filter(Boolean).join(', '),
-    city: a.city,
-    emirate: a.province,
-    codAmount: Number(order.totalOutstandingSet.shopMoney.amount),
-    items,
+    city: a.city ?? '',
+    emirate: a.province ?? '',
+    note: (order.note ?? '').replace(/\s+/g, ' '),
+    cod: order.paymentGatewayNames.some((g) => /cash on delivery|cod/i.test(g)),
+    total,
+    parts,
+    unknown: order.lineItems.nodes.filter((li) => !PRODUCTS[li.product?.handle]).length,
   };
 }
 
-async function submit(orders, cfg) {
-  const { chromium } = await import('playwright');
-  const browser = await chromium.launch();
-  const page = await browser.newPage();
-  await page.goto(cfg.loginUrl);
-  await page.fill(cfg.selectors.email, process.env.DROPIFY_EMAIL);
-  await page.fill(cfg.selectors.password, process.env.DROPIFY_PASSWORD);
-  await Promise.all([page.waitForLoadState('networkidle'), page.click(cfg.selectors.loginButton)]);
-  const done = [];
-  for (const o of orders) {
-    for (const item of o.items) {
-      await page.goto(cfg.submitUrl.replace('{slug}', item.slug));
-      const s = cfg.selectors;
-      await page.fill(s.customerName, o.name ?? '');
-      await page.fill(s.phone, o.phone ?? '');
-      await page.fill(s.address, `${o.address}, ${o.city ?? ''}`);
-      if (s.emirate) await page.selectOption(s.emirate, { label: o.emirate ?? 'Dubai' }).catch(() => {});
-      if (s.quantity) await page.fill(s.quantity, String(item.quantity));
-      // Collect the full COD amount on the first Dropify order of a Gift Set, 0 on the rest.
-      const amount = item === o.items[0] ? o.codAmount : 0;
-      await page.fill(s.codAmount, String(amount));
-      if (s.note) await page.fill(s.note, `Glowud ${o.ref}`);
-      await page.click(s.submitButton);
-      await page.waitForSelector(s.successMessage, { timeout: 20000 });
-    }
-    done.push(o.ref);
-  }
-  await browser.close();
-  return done;
-}
-
-async function tagSent(order) {
-  await gql(
-    `mutation($id: ID!) { tagsAdd(id: $id, tags: ["dropify-sent"]) { userErrors { message } } }`,
-    { id: order.id },
+async function addTags(id, tags) {
+  const d = await gql(
+    `mutation($id: ID!, $tags: [String!]!) { tagsAdd(id: $id, tags: $tags) { userErrors { message } } }`,
+    { id, tags },
   );
+  const err = d.tagsAdd.userErrors[0];
+  if (err) throw new Error(`Shopify tag: ${err.message}`);
 }
 
-const orders = await readyOrders();
-console.log(`${orders.length} order(s) ready`);
-if (!fs.existsSync(CONFIG)) {
-  for (const o of orders) console.log('DRY RUN', JSON.stringify(toDropify(o)));
+// ---------------------------------------------------------------- main
+if (args.has('--probe')) {
+  const res = await dropifyFetch(`/product/${ITEMS.jelly.slug}/`);
+  const html = await res.text();
+  console.log(`Dropify status ${res.status}, Buy Now settings found: ${/dropifyBuyNow\s*=/.test(html)}`);
+  process.exit(res.ok ? 0 : 1);
+}
+
+const orders = (await readyOrders()).map((o) => ({ id: o.id, ...toDropify(o) }));
+console.log(`${orders.length} order(s) to send`);
+if (args.has('--dry')) {
+  for (const o of orders) {
+    const lines = o.parts.map((p) => `${p.item.slug} x${p.quantity} @ ${p.price}`).join(' + ');
+    console.log(`${o.ref}: cod=${o.cod} total=${o.total} -> ${lines}`);
+  }
   process.exit(0);
 }
-const cfg = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
-const mapped = orders.map((o) => ({ src: o, ...toDropify(o) }));
-const sent = await submit(mapped, cfg);
-for (const m of mapped) if (sent.includes(m.ref)) await tagSent(m.src);
-console.log('sent', sent.join(', ') || 'none');
+if (!orders.length) process.exit(0);
+
+await dropifyLogin();
+const cfg = await buyNowConfig();
+let failed = 0;
+for (const o of orders) {
+  try {
+    if (!o.cod) throw new Error('not a cash on delivery order, send it by hand');
+    if (o.unknown || !o.parts.length) throw new Error('has a product that is not on Dropify');
+    if (!o.phone || !o.address) throw new Error('missing phone or address');
+    const numbers = [];
+    for (const part of o.parts) numbers.push(await createDropifyOrder(cfg, o, part));
+    await addTags(o.id, ['dropify-sent', ...numbers]);
+    console.log(`${o.ref} sent as ${numbers.join(', ')}`);
+  } catch (e) {
+    failed++;
+    await addTags(o.id, ['dropify-skip', 'dropify-error']).catch(() => {});
+    console.log(`${o.ref} NOT sent: ${e.message}`);
+  }
+}
+if (failed) {
+  console.log(`${failed} order(s) need you: send them by hand, then remove the tag dropify-error.`);
+  process.exit(1);
+}
