@@ -190,12 +190,12 @@ def build_scenes(spec, imgdir):
 def music_args(dur, on):
     if not on:
         return ["-f", "lavfi", "-t", f"{dur}", "-i", "anullsrc=r=44100:cl=stereo"]
-    # Soft synth pad (A minor add9) so the video is never silent; swap for a
-    # trending Commercial Music Library sound inside TikTok when posting by hand.
-    expr = ("0.05*sin(2*PI*220*t)+0.04*sin(2*PI*261.63*t)+0.035*sin(2*PI*329.63*t)"
-            "+0.03*sin(2*PI*493.88*t)+0.02*sin(2*PI*110*t)")
-    expr = f"({expr})*(0.75+0.25*sin(2*PI*0.25*t))"
-    return ["-f", "lavfi", "-t", f"{dur}", "-i", f"aevalsrc='{expr}|{expr}':s=44100"]
+    # Warm major-key piano loop from music/gen.py (the old minor drone sounded eerie).
+    wav = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music", "warm.wav")
+    if not os.path.exists(wav):
+        gen = os.path.join(os.path.dirname(wav), "gen.py")
+        subprocess.run([sys.executable, gen, wav, "40"], check=True)
+    return ["-t", f"{dur}", "-i", wav]
 
 
 def render_video(code, imgdir, outdir):
@@ -205,7 +205,7 @@ def render_video(code, imgdir, outdir):
     total = sum(s.dur for s in scenes) + END_S
     path = os.path.join(outdir, "videos", f"glowud-{code}.mp4")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    afade = f"afade=t=in:d=0.6,afade=t=out:st={total - 1.2:.2f}:d=1.2"
+    afade = f"volume=0.8,afade=t=in:d=0.5,afade=t=out:st={total - 1.5:.2f}:d=1.5"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"] + music_args(total, spec["music"]) + [
            "-af", afade, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
