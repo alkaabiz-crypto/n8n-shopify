@@ -63,23 +63,27 @@ async function dropifyFetch(path, init = {}) {
   return res;
 }
 
+// Sign in through the seller login form, the same way the website does.
 async function dropifyLogin() {
-  jar.set('wordpress_test_cookie', 'WP%20Cookie%20check');
+  const page = await (await dropifyFetch('/seller-login/')).text();
+  const nonce = page.match(/name="dropify_login_nonce"\s+value="([^"]+)"/)?.[1] ?? '';
   const body = new URLSearchParams({
+    dropify_login_nonce: nonce,
+    _wp_http_referer: '/seller-login/',
     log: process.env.DROPIFY_EMAIL ?? '',
     pwd: process.env.DROPIFY_PASSWORD ?? '',
     rememberme: 'forever',
-    'wp-submit': 'Log In',
-    redirect_to: `${DROPIFY}/seller-dashboard/`,
-    testcookie: '1',
+    dropify_login_seller: '',
   });
-  await dropifyFetch('/wp-login.php', {
+  const res = await dropifyFetch('/seller-login/', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Referer: `${DROPIFY}/seller-login/` },
     body,
   });
   if (![...jar.keys()].some((k) => k.startsWith('wordpress_logged_in'))) {
-    throw new Error('Dropify sign-in failed. Check DROPIFY_EMAIL and DROPIFY_PASSWORD.');
+    const html = await res.text();
+    const hint = html.match(/(incorrect|invalid|not registered|wrong|error)[^<]{0,80}/i)?.[0] ?? 'no message';
+    throw new Error(`Dropify sign-in failed (form nonce found: ${Boolean(nonce)}, page says: ${hint}).`);
   }
 }
 
