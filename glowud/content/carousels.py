@@ -151,4 +151,10 @@ CAROUSELS = {
         hook=("It spins in the sun", "يدور مع الشمس"),
         lines=[("Solar powered, no charging", "يعمل بالطاقة الشمسية بدون شحن"),
                ("Spreads a fresh scent as it turns", "ينشر ريحة منعشة وهو يدور")]),
+    "starry-sky-car-diffuser": dict(
+        en="Starry Sky Car Diffuser", ar="معطر السيارة بإضاءة النجوم", price=149, was=189,
+        imgs=[G + "gikej1gikej1gike-scaled.jpg", G + "aylj2laylj2laylj-scaled.jpg", G + "hh00aohh00aohh00-scaled.jpg"],
+        hook=("A starry sky on every drive", "سماء نجوم في كل مشوار"),
+        lines=[("Starry light in 7 colours with a light scented mist", "إضاءة نجوم بـ 7 ألوان مع رذاذ معطر خفيف"),
+               ("Fits your cup holder", "يناسب حامل الأكواب")]),
 }
