@@ -29,28 +29,27 @@ FAINT = (170, 163, 154)
 # (fractions x0, y0, x1, y1) applied before the cutout, to drop people or text.
 PICK = {
     "hot-air-styler": [(0, (0.0, 0.3, 0.42, 1.0))],
-    "curling-wand": [(1, None), (0, (0.0, 0.0, 0.55, 1.0))],
+    "curling-wand": [(1, None)],
     "charging-station": [(1, None), (0, None)],
-    "fm-transmitter": [(1, None), (0, (0.0, 0.25, 1.0, 1.0))],
-    "hepu-holder": [(0, None), (1, (0.0, 0.3, 1.0, 1.0))],
-    "led-matrix": [(0, (0.0, 0.25, 0.6, 0.75))],
-    "door-light": [(1, None), (2, None)],
-    "fireplace-heater": [(0, (0.2, 0.2, 0.8, 1.0)), (2, (0.3, 0.3, 0.75, 0.75))],
-    "fitness-band": [(0, None), (2, None)],
-    "magnetic-holder": [(0, None), (2, (0.0, 0.3, 1.0, 1.0))],
-    "cable-240w": [(0, None), (1, (0.0, 0.25, 1.0, 1.0))],
-    "auto-eject": [(2, (0.0, 0.0, 1.0, 0.62)), (1, (0.1, 0.25, 0.9, 0.85))],
+    "fm-transmitter": [(1, None), (0, None)],
+    "hepu-holder": [(1, None)],
+    "led-matrix": [(1, (0.0, 0.35, 1.0, 1.0))],
+    "door-light": [(1, None)],
+    "fireplace-heater": [(0, None)],
+    "fitness-band": [(0, None)],
+    "magnetic-holder": [(0, None), (1, None)],
+    "cable-240w": [(1, None)],
+    "auto-eject": [(2, None)],
     "drone-h31": [(0, None), (1, None)],
     "earbuds": [(2, None), (0, None)],
     "roof-star-light": [(2, None)],
     "power-bank": [(0, None), (1, None)],
-    "car-fridge": [(2, None), (0, None)],
-    "sunshade": [(0, None), (2, None)],
-    "retractable-charger": [(0, None), (1, (0.0, 0.25, 1.0, 1.0))],
-    "car-kettle": [(2, (0.25, 0.0, 1.0, 1.0)), (0, None)],
+    "car-fridge": [(2, None)],
+    "sunshade": [(0, None)],
+    "retractable-charger": [(0, None)],
+    "car-kettle": [(1, None)],
     "car-bed": [(0, None)],
-    "scratch-remover": [(0, (0.0, 0.0, 1.0, 0.5))],
-    "seat-organizer": [(2, None), (1, None)],
+    "seat-organizer": [(1, None), (0, None)],
     "heli-perfume": [(2, None), (0, None)],
     "starry-sky-car-diffuser": [(0, None)],
 }
@@ -197,8 +196,8 @@ def slides(key, spec):
         return []
     serif = font("Cormorant[wght].ttf", 56, 600)
     ar = font("Tajawal-Medium.ttf", 36)
-    small_en = font("Jost[wght].ttf", 27, 400)
-    small_ar = font("Tajawal-Medium.ttf", 28)
+    small_en = font("Jost[wght].ttf", 33, 400)
+    small_ar = font("Tajawal-Medium.ttf", 33)
     out = []
 
     s = background(W, H)
@@ -225,11 +224,11 @@ def slides(key, spec):
     y = 720
     for en, a in spec["lines"]:
         center(d, y, en, small_en, INK)
-        center(d, y + 46, a, small_ar, SOFT, rtl=True)
-        y += 140
+        center(d, y + 52, a, small_ar, SOFT, rtl=True)
+        y += 150
     d.line([(W / 2 - 40, y + 10), (W / 2 + 40, y + 10)], fill=FAINT, width=2)
-    center(d, y + 50, "Delivered in 1-3 days across the UAE. Cash on delivery.", font("Jost[wght].ttf", 24, 400), SOFT)
-    center(d, y + 92, "توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام.", font("Tajawal-Medium.ttf", 25), SOFT, rtl=True)
+    center(d, y + 50, "Delivered in 1-3 days across the UAE. Cash on delivery.", font("Jost[wght].ttf", 27, 400), SOFT)
+    center(d, y + 92, "توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام.", font("Tajawal-Medium.ttf", 28), SOFT, rtl=True)
     price_line(d, y + 160, spec)
     out.append(s)
     return out
@@ -257,6 +256,8 @@ def sheet(items, path, cols=6, tw=300):
 
 
 def compose():
+    import shutil
+    shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT, exist_ok=True)
     review, firsts = [], []
     for key, spec in carousels.CAROUSELS.items():
