@@ -1,0 +1,45 @@
+name: Glowud jacket photos
+
+# Cuts each jacket out of its supplier photo, upscales it and commits the
+# transparent images back, for the jacket catalogue PDF.
+on:
+  push:
+    branches:
+      - 'claude/**'
+    paths:
+      - 'glowud/jackets/photos.json'
+      - 'glowud/jackets/cut.py'
+      - '.github/workflows/glowud-jackets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: glowud-jackets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: |
+          pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "pillow==11.3.0" numpy spandrel "rembg[cpu]"
+          curl -sSL -o /tmp/RealESRGAN_x2plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
+      - name: Cut out and upscale
+        run: python glowud/jackets/cut.py
+      - name: Commit output
+        run: |
+          git config user.name "glowud-bot"
+          git config user.email "glowud-bot@users.noreply.github.com"
+          git add glowud/jackets/cut glowud/jackets/raw
+          git commit -m "chore(glowud): cut out jacket photos" || echo "no changes"
+          git pull --rebase --autostash || true
+          git push
