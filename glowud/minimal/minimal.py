@@ -15,9 +15,14 @@ sys.path.insert(0, os.path.join(ROOT, "content"))
 import carousels  # noqa: E402
 
 FONTS = os.path.join(ROOT, "fonts")
-CUT = os.path.join(HERE, "cut")
+CUT = os.path.join(HERE, "cut4")  # x4 Real-ESRGAN cutouts
 OUT = os.path.join(HERE, "out")
-W, H = 1080, 1350
+S = 2  # render at 2x (2160x2700); layout is defined in 1080x1350 units
+W, H = 1080 * S, 1350 * S
+
+
+def px(v):
+    return round(v * S)
 
 # Soft warm neutrals. Text is grey-brown, never pure black on white.
 BG_TOP, BG_BOT = (246, 243, 238), (234, 229, 221)
@@ -82,7 +87,7 @@ def cut_all(photos):
 
     torch.set_num_threads(os.cpu_count() or 4)
     session = new_session("isnet-general-use")
-    model = ModelLoader().load_from_file(os.environ.get("ESRGAN", "/tmp/RealESRGAN_x2plus.pth")).eval()
+    model = ModelLoader().load_from_file(os.environ.get("ESRGAN", "/tmp/RealESRGAN_x4plus.pth")).eval()
     os.makedirs(CUT, exist_ok=True)
 
     def upscale(rgb):
@@ -95,8 +100,6 @@ def cut_all(photos):
     for key, spec in carousels.CAROUSELS.items():
         for i, crop in PICK.get(key, []):
             jobs.add((key, i, crop))
-        for i in range(len(spec["imgs"])):  # every photo uncropped too, for the review sheet
-            jobs.add((key, i, None))
     for key, i, crop in sorted(jobs, key=str):
         dst = cut_name(key, i, crop)
         if os.path.exists(dst):
@@ -114,7 +117,7 @@ def cut_all(photos):
         pad = 8
         box = (max(box[0] - pad, 0), max(box[1] - pad, 0), min(box[2] + pad, img.width), min(box[3] + pad, img.height))
         rgb, a = img.crop(box), a.crop(box)
-        s = min(1.0, 760 / max(rgb.size))
+        s = min(1.0, 600 / max(rgb.size))
         if s < 1:
             rgb = rgb.resize((round(rgb.width * s), round(rgb.height * s)), Image.LANCZOS)
             a = a.resize(rgb.size, Image.LANCZOS)
@@ -145,10 +148,10 @@ def place(canvas, cut, cx, cy, maxw, maxh):
     a = p.getchannel("A")
     # Soft contact shadow under the product, plus a faint drop shadow of its shape.
     sh = Image.new("L", canvas.size, 0)
-    ImageDraw.Draw(sh).ellipse((x + p.width * 0.12, y + p.height - 22, x + p.width * 0.88, y + p.height + 22), fill=70)
+    ImageDraw.Draw(sh).ellipse((x + p.width * 0.12, y + p.height - px(22), x + p.width * 0.88, y + p.height + px(22)), fill=70)
     drop = Image.new("L", canvas.size, 0)
-    drop.paste(a.point(lambda v: v * 0.16), (x, y + 18))
-    total = ImageChops.lighter(sh.filter(ImageFilter.GaussianBlur(26)), drop.filter(ImageFilter.GaussianBlur(22)))
+    drop.paste(a.point(lambda v: v * 0.16), (x, y + px(18)))
+    total = ImageChops.lighter(sh.filter(ImageFilter.GaussianBlur(px(26))), drop.filter(ImageFilter.GaussianBlur(px(22))))
     canvas.paste(Image.new("RGB", canvas.size, (120, 108, 96)), (0, 0), total)
     canvas.paste(p, (x, y), p)
     return (x, y, x + p.width, y + p.height)
@@ -170,19 +173,19 @@ def center(d, y, text, f, fill, rtl=False):
 
 
 def brand(d):
-    tracked(d, (W / 2, 70), "GLOWUD", font("Jost[wght].ttf", 24, 500), SOFT, 9)
+    tracked(d, (W / 2, px(70)), "GLOWUD", font("Jost[wght].ttf", px(24), 500), SOFT, px(9))
 
 
 def price_line(d, y, spec):
-    f = font("Jost[wght].ttf", 30, 500)
-    fw = font("Jost[wght].ttf", 26, 400)
+    f = font("Jost[wght].ttf", px(30), 500)
+    fw = font("Jost[wght].ttf", px(26), 400)
     a, b = f"AED {spec['price']}", f"{spec['was']}"
     wa, wb = d.textlength(a, font=f), d.textlength(b, font=fw)
-    x = (W - wa - 18 - wb) / 2
+    x = (W - wa - px(18) - wb) / 2
     d.text((x, y), a, font=f, fill=INK)
-    bx = x + wa + 18
-    d.text((bx, y + 3), b, font=fw, fill=FAINT)
-    d.line([(bx - 2, y + 20), (bx + wb + 2, y + 20)], fill=FAINT, width=2)
+    bx = x + wa + px(18)
+    d.text((bx, y + px(3)), b, font=fw, fill=FAINT)
+    d.line([(bx - px(2), y + px(20)), (bx + wb + px(2), y + px(20))], fill=FAINT, width=px(2))
 
 
 def load_cut(key, i, crop):
@@ -194,42 +197,42 @@ def slides(key, spec):
     cuts = [c for c in (load_cut(key, i, crop) for i, crop in PICK.get(key, [])) if c]
     if not cuts:
         return []
-    serif = font("Cormorant[wght].ttf", 56, 600)
-    ar = font("Tajawal-Medium.ttf", 36)
-    small_en = font("Jost[wght].ttf", 33, 400)
-    small_ar = font("Tajawal-Medium.ttf", 33)
+    serif = font("Cormorant[wght].ttf", px(56), 600)
+    ar = font("Tajawal-Medium.ttf", px(36))
+    small_en = font("Jost[wght].ttf", px(33), 400)
+    small_ar = font("Tajawal-Medium.ttf", px(33))
     out = []
 
     s = background(W, H)
     d = ImageDraw.Draw(s)
-    place(s, cuts[0], W / 2, 560, 760, 700)
+    place(s, cuts[0], W / 2, px(560), px(760), px(700))
     brand(d)
-    center(d, 1000, spec["en"], serif, INK)
-    center(d, 1082, spec["ar"], ar, SOFT, rtl=True)
-    price_line(d, 1160, spec)
+    center(d, px(1000), spec["en"], serif, INK)
+    center(d, px(1082), spec["ar"], ar, SOFT, rtl=True)
+    price_line(d, px(1160), spec)
     out.append(s)
 
     s = background(W, H)
     d = ImageDraw.Draw(s)
-    place(s, cuts[1] if len(cuts) > 1 else cuts[0].transpose(Image.FLIP_LEFT_RIGHT), W / 2, 580, 820, 760)
+    place(s, cuts[1] if len(cuts) > 1 else cuts[0].transpose(Image.FLIP_LEFT_RIGHT), W / 2, px(580), px(820), px(760))
     brand(d)
-    center(d, 1060, spec["hook"][0], font("Cormorant[wght].ttf", 50, 600), INK)
-    center(d, 1136, spec["hook"][1], ar, SOFT, rtl=True)
+    center(d, px(1060), spec["hook"][0], font("Cormorant[wght].ttf", px(50), 600), INK)
+    center(d, px(1136), spec["hook"][1], ar, SOFT, rtl=True)
     out.append(s)
 
     s = background(W, H)
     d = ImageDraw.Draw(s)
-    place(s, cuts[0], W / 2, 380, 460, 420)
+    place(s, cuts[0], W / 2, px(380), px(460), px(420))
     brand(d)
-    y = 720
+    y = px(720)
     for en, a in spec["lines"]:
         center(d, y, en, small_en, INK)
-        center(d, y + 52, a, small_ar, SOFT, rtl=True)
-        y += 150
-    d.line([(W / 2 - 40, y + 10), (W / 2 + 40, y + 10)], fill=FAINT, width=2)
-    center(d, y + 50, "Delivered in 1-3 days across the UAE. Cash on delivery.", font("Jost[wght].ttf", 27, 400), SOFT)
-    center(d, y + 92, "توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام.", font("Tajawal-Medium.ttf", 28), SOFT, rtl=True)
-    price_line(d, y + 160, spec)
+        center(d, y + px(52), a, small_ar, SOFT, rtl=True)
+        y += px(150)
+    d.line([(W / 2 - px(40), y + px(10)), (W / 2 + px(40), y + px(10))], fill=FAINT, width=px(2))
+    center(d, y + px(50), "Delivered in 1-3 days across the UAE. Cash on delivery.", font("Jost[wght].ttf", px(27), 400), SOFT)
+    center(d, y + px(92), "توصيل خلال 1-3 أيام لكل الإمارات. الدفع عند الاستلام.", font("Tajawal-Medium.ttf", px(28)), SOFT, rtl=True)
+    price_line(d, y + px(160), spec)
     out.append(s)
     return out
 
