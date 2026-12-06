@@ -19,6 +19,9 @@ PHOTO = "Gemini_Generated_Image_jxm7pcjxm7pcjxm7-scaled.jpg"
 CROP = (0.6, 0.08, 0.9, 0.92)
 
 photos = sys.argv[1]
+src = os.path.join(HERE, "src")
+os.makedirs(src, exist_ok=True)
+Image.open(os.path.join(photos, PHOTO)).convert("RGB").save(os.path.join(src, "scratch-remover.jpg"), quality=95)
 spec = m.carousels.CAROUSELS[KEY]
 spec["imgs"] = spec["imgs"] + [PHOTO]
 idx = len(spec["imgs"]) - 1
