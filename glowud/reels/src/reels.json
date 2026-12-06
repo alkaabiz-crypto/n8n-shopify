@@ -1,0 +1,188 @@
+{
+ "starry": {
+  "cut": "starry-sky-car-diffuser-0",
+  "price": "149",
+  "p": [
+   "yawn.mov",
+   0.5,
+   0.5
+  ],
+  "s": [
+   "dreamy.raw",
+   0.0,
+   0.42
+  ],
+  "hook": [
+   "مشوار المساء طويل ومتعب؟",
+   "Long, tiring drive home?"
+  ],
+  "b1": [
+   "نجوم بسبعة ألوان وعطر خفيف",
+   "A 7-colour starry glow and a light scent"
+  ],
+  "b2": [
+   "يناسب حامل الأكواب في سيارتك",
+   "Fits right in your cup holder"
+  ],
+  "name": [
+   "معطر السيارة بإضاءة النجوم",
+   "Starry Sky Car Diffuser"
+  ]
+ },
+ "roofstar": {
+  "cut": "roof-star-light-2",
+  "price": "49",
+  "p": [
+   "traffic.raw",
+   6.0,
+   0.5
+  ],
+  "s": [
+   "stars.raw",
+   0.0,
+   0.5
+  ],
+  "hook": [
+   "سقف سيارتك مظلم وممل بالليل؟",
+   "Dark, dull car roof at night?"
+  ],
+  "b1": [
+   "سماء نجوم على سقف سيارتك",
+   "A starry sky on your car ceiling"
+  ],
+  "b2": [
+   "بدون أسلاك، يركب في منفذ USB",
+   "No wiring, it plugs into USB"
+  ],
+  "name": [
+   "إضاءة نجوم لسقف السيارة",
+   "Car Roof Star Light"
+  ],
+  "music": "m_elegant.raw",
+  "mss": 4
+ },
+ "heater": {
+  "cut": "fireplace-heater-0",
+  "price": "119",
+  "p": [
+   "blanket.raw",
+   1.0,
+   0.5
+  ],
+  "s": [
+   "fireplace.raw",
+   0.0,
+   0.53
+  ],
+  "hook": [
+   "ليالي الشتاء صارت باردة؟",
+   "Winter nights getting cold?"
+  ],
+  "b1": [
+   "دفء سريع بشكل نار ثلاثي الأبعاد",
+   "Fast warmth with a 3D flame look"
+  ],
+  "b2": [
+   "صغير، مع مؤقت وتحكم باللمس",
+   "Compact, with a timer and touch controls"
+  ],
+  "name": [
+   "دفاية بشكل مدفأة",
+   "Portable Fireplace Heater"
+  ]
+ },
+ "curler": {
+  "cut": "curling-wand-1",
+  "price": "149",
+  "p": [
+   "hairtips.raw",
+   1.0,
+   0.6
+  ],
+  "s": [
+   "curly.raw",
+   0.0,
+   0.45
+  ],
+  "hook": [
+   "شعرك مسطح وبدون حيوية؟",
+   "Flat hair with no life?"
+  ],
+  "b1": [
+   "يلف الشعر تلقائياً بدلاً عنك",
+   "The barrel wraps your hair for you"
+  ],
+  "b2": [
+   "تموجات ناعمة ومتساوية في البيت",
+   "Smooth, even curls at home"
+  ],
+  "name": [
+   "مكواة تجعيد تلقائية",
+   "Automatic Curling Wand"
+  ],
+  "music": "m_elegant.raw",
+  "mss": 4
+ },
+ "drone": {
+  "cut": "drone-h31-0",
+  "price": "249",
+  "p": [
+   "phoneview.raw",
+   0.0,
+   0.5
+  ],
+  "s": [
+   "dubai.raw",
+   2.0,
+   0.5
+  ],
+  "hook": [
+   "صور رحلتك ما توصل جمال المكان؟",
+   "Your trip photos miss the real view?"
+  ],
+  "b1": [
+   "بث مباشر على شاشة جهاز التحكم",
+   "Live view on the screen in the remote"
+  ],
+  "b2": [
+   "إقلاع وهبوط بزر واحد",
+   "One-button take-off and landing"
+  ],
+  "name": [
+   "درون H31 بشاشة تحكم",
+   "H31 Drone with LCD Screen Remote"
+  ]
+ },
+ "heli": {
+  "cut": "heli-perfume-0",
+  "price": "59",
+  "p": [
+   "sweaty.raw",
+   2.0,
+   0.5
+  ],
+  "s": [
+   "roadtrip.raw",
+   1.0,
+   0.6
+  ],
+  "hook": [
+   "سيارتك كاتمة في الحر؟",
+   "Stuffy car in the heat?"
+  ],
+  "b1": [
+   "مروحته تدور بالطاقة الشمسية",
+   "Its propeller spins on solar power"
+  ],
+  "b2": [
+   "وينشر عطر منعش، بدون شحن",
+   "Fresh scent on every drive, no charging"
+  ],
+  "name": [
+   "معطر هليكوبتر بالطاقة الشمسية",
+   "Solar Helicopter Car Perfume"
+  ],
+  "music": "m_elegant.raw",
+  "mss": 4
+ }
+}
