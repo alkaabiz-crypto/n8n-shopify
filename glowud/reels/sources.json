@@ -1,0 +1,22 @@
+{
+ "products": {
+  "sunshade": ["sunshade.jpg", "Gemini_Generated_Image_fz1sltfz1sltfz1s.jpg", "Gemini_Generated_Image_6a06a06a06a06a06.jpg", "Gemini_Generated_Image_boz9czboz9czboz9.jpg", "Gemini_Generated_Image_g9mqd4g9mqd4g9mq.jpg"],
+  "car-fridge": ["car-fridge.jpg", "Gemini_Generated_Image_2mu35p2mu35p2mu3.jpg", "Gemini_Generated_Image_f8pk90f8pk90f8pk.jpg", "Gemini_Generated_Image_firdn8firdn8fird.jpg", "Gemini_Generated_Image_uzrhyhuzrhyhuzrh.jpg"],
+  "car-kettle": ["car-kettle.jpg", "Gemini_Generated_Image_iwmyheiwmyheiwmy-scaled.jpg", "Gemini_Generated_Image_o0jxbpo0jxbpo0jx-scaled.jpg", "Gemini_Generated_Image_bw66fkbw66fkbw66-scaled.jpg", "Gemini_Generated_Image_n7qfgkn7qfgkn7qf-scaled.jpg"],
+  "car-bed": ["car-bed.jpg", "Gemini_Generated_Image_bqkpeybqkpeybqkp-scaled.jpg", "Gemini_Generated_Image_w14k4mw14k4mw14k-scaled.jpg", "Gemini_Generated_Image_xw49suxw49suxw49-scaled.jpg", "Gemini_Generated_Image_cedw84cedw84cedw-scaled.jpg"],
+  "seat-organizer": ["seat-organizer.jpg", "Gemini_Generated_Image_vv5dmnvv5dmnvv5d.jpg", "Gemini_Generated_Image_4g3bsi4g3bsi4g3b.jpg", "Gemini_Generated_Image_56mxiw56mxiw56mx.jpg", "Gemini_Generated_Image_1inr2n1inr2n1inr.jpg"],
+  "power-bank": ["power-bank.jpg", "Gemini_Generated_Image_dr67kndr67kndr67.jpg", "Gemini_Generated_Image_ivmnv0ivmnv0ivmn.jpg", "Gemini_Generated_Image_nky4upnky4upnky4.jpg"],
+  "scratch-remover": ["scratch-remover.jpg", "Gemini_Generated_Image_jxm7pcjxm7pcjxm7-scaled.jpg", "Gemini_Generated_Image_75obda75obda75ob-scaled.jpg", "Gemini_Generated_Image_two88itwo88itwo8-scaled.jpg"],
+  "hot-air-styler": ["hot-air-styler.jpg", "Gemini_Generated_Image_1aie061aie061aie-scaled.jpg", "Gemini_Generated_Image_uybaz7uybaz7uyba-scaled.jpg", "Gemini_Generated_Image_b8dk5rb8dk5rb8dk-scaled.jpg", "Gemini_Generated_Image_k0vuq9k0vuq9k0vu-scaled.jpg"]
+ },
+ "problems": {
+  "sunshade": ["car dashboard sunlight", "hot car interior", "steering wheel sun", "car parked desert sun"],
+  "car-fridge": ["desert road trip car", "water bottle car seat", "dunes car"],
+  "car-kettle": ["desert camping night", "tea desert", "camping car desert"],
+  "car-bed": ["back seat car interior", "tired child car", "long road trip"],
+  "seat-organizer": ["messy car back seat", "car back seat clutter", "toys car seat"],
+  "power-bank": ["phone low battery", "dead phone battery", "smartphone charging"],
+  "scratch-remover": ["car paint scratch", "scratched car door", "car door scuff"],
+  "hot-air-styler": ["frizzy hair", "hair dryer", "messy hair morning"]
+ }
+}
