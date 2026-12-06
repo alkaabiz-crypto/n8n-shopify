@@ -16,7 +16,7 @@ import minimal as m  # noqa: E402
 KEY = "scratch-remover"
 PHOTO = "Gemini_Generated_Image_jxm7pcjxm7pcjxm7-scaled.jpg"
 # Keep only the tube on the right side of the supplier photo.
-CROP = (0.6, 0.08, 0.9, 0.92)
+CROP = (0.645, 0.0, 0.995, 1.0)
 
 photos = sys.argv[1]
 src = os.path.join(HERE, "src")
