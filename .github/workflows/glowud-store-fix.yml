@@ -32,12 +32,14 @@ jobs:
           pip install --quiet "pillow==11.3.0" numpy spandrel "rembg[cpu]"
           curl -sSL -o /tmp/RealESRGAN_x4plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
       - name: Render
-        run: python glowud/minimal/store_fix.py glowud/minimal/fix
+        env:
+          HANDLES: sleeping-cat-plush heartbeat-glow-bear
+        run: python glowud/minimal/store_fix.py glowud/minimal/fix2
       - name: Commit output
         run: |
           git config user.name "glowud-bot"
           git config user.email "glowud-bot@users.noreply.github.com"
-          git add glowud/minimal/fix
+          git add glowud/minimal/fix glowud/minimal/fix2
           git commit -m "chore(glowud): render minimal store fixes" || echo "no changes"
           git pull --rebase --autostash || true
           git push

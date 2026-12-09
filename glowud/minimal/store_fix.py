@@ -99,6 +99,9 @@ def main(out):
                 audit.append((f"{p['handle'][:24]} {n}", Image.open(io.BytesIO(get(u + "?width=400")))))
             except Exception as e:  # noqa: BLE001
                 print("audit fail", u, e)
+        only = os.environ.get("HANDLES", "").split()
+        if only and p["handle"] not in only:
+            continue
         if imgs and os.path.basename(imgs[0]).startswith(MINIMAL_PREFIXES):
             todo[p["handle"]] = imgs
     print("needs minimal first image:", list(todo))
