@@ -108,6 +108,10 @@ def main(out):
     for handle, imgs in todo.items():
         for n, u in enumerate(imgs):
             img = Image.open(io.BytesIO(get(u))).convert("RGB")
+            crop = json.loads(os.environ.get("CROPS", "{}")).get(f"{handle}-{n}")
+            if crop:  # fractions x0, y0, x1, y1: drop people around the product
+                w, h = img.size
+                img = img.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
             rgba = remove(img, session=session, post_process_mask=True)
             a = rgba.getchannel("A").point(lambda v: 0 if v < 12 else v)
             box = a.getbbox()
