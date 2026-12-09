@@ -1,8 +1,11 @@
 name: Glowud orders
 
-# Every 10 minutes: send new Glowud cash-on-delivery orders to Dropify Gulf.
+# Send new Glowud cash-on-delivery orders to Dropify Gulf.
+# GitHub often skips scheduled runs for hours, so each run checks for orders
+# every 5 minutes for about 5.5 hours and then starts the next run itself.
+# The schedule only restarts the chain if it stops.
 # Scheduled runs work only when this file is on the default branch.
-# A push to the Glowud branch only checks that Dropify answers.
+# A push to a Glowud branch only checks that Dropify and Shopify answer.
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -13,11 +16,12 @@ on:
         type: boolean
         default: false
   push:
-    branches: [claude/project-thread-nq8loi]
+    branches: [claude/project-thread-nq8loi, claude/project-thread-u4g03t]
     paths: [glowud/orders/**, .github/workflows/glowud-orders.yml]
 
 permissions:
   contents: read
+  actions: write # to start the next run
 
 concurrency:
   group: glowud-orders
@@ -26,7 +30,7 @@ concurrency:
 jobs:
   forward:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     env:
       SHOPIFY_STORE: glowud.myshopify.com
       SHOPIFY_CLIENT_ID: d199bdb9503b53f2be6522cd6c99170c # public app ID, not a secret
@@ -45,4 +49,19 @@ jobs:
         run: node glowud/orders/forward.mjs --probe
       - name: Send orders
         if: github.event_name != 'push' && env.SHOPIFY_CLIENT_SECRET != ''
-        run: node glowud/orders/forward.mjs ${{ inputs.dry_run && '--dry' || '' }}
+        env:
+          WATCH_MINUTES: ${{ inputs.dry_run && '0' || '330' }}
+        run: |
+          end=$((SECONDS + WATCH_MINUTES * 60))
+          failed=0
+          while :; do
+            node glowud/orders/forward.mjs ${{ inputs.dry_run && '--dry' || '' }} || failed=1
+            [ "$SECONDS" -ge "$end" ] && break
+            sleep 300
+          done
+          exit "$failed"
+      - name: Start the next run
+        if: always() && github.event_name != 'push' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run glowud-orders.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.event.repository.default_branch }}"
