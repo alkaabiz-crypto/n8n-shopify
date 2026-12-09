@@ -34,13 +34,13 @@ jobs:
       - name: Render
         env:
           HANDLES: sleeping-cat-plush heartbeat-glow-bear
-          CROPS: '{"heartbeat-glow-bear-0": [0.12, 0.45, 0.5, 1.0], "sleeping-cat-plush-0": [0.08, 0.58, 0.7, 0.99]}'
-        run: python glowud/minimal/store_fix.py glowud/minimal/fix3
+          CROPS: '{"heartbeat-glow-bear-0": [0.0, 0.36, 0.62, 1.0], "sleeping-cat-plush-0": [0.05, 0.6, 0.9, 0.99]}'
+        run: python glowud/minimal/store_fix.py glowud/minimal/fix4
       - name: Commit output
         run: |
           git config user.name "glowud-bot"
           git config user.email "glowud-bot@users.noreply.github.com"
-          git add glowud/minimal/fix glowud/minimal/fix2 glowud/minimal/fix3
+          git add glowud/minimal/fix glowud/minimal/fix2 glowud/minimal/fix3 glowud/minimal/fix4
           git commit -m "chore(glowud): render minimal store fixes" || echo "no changes"
           git pull --rebase --autostash || true
           git push
