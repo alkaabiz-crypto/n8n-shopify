@@ -1,0 +1,43 @@
+name: Glowud store minimal fix
+
+# Renders minimal store images for products that still show supplier photos.
+on:
+  push:
+    branches:
+      - 'claude/**'
+    paths:
+      - 'glowud/minimal/store_fix.py'
+      - '.github/workflows/glowud-store-fix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: glowud-store-fix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: |
+          pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "pillow==11.3.0" numpy spandrel "rembg[cpu]"
+          curl -sSL -o /tmp/RealESRGAN_x4plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+      - name: Render
+        run: python glowud/minimal/store_fix.py glowud/minimal/fix
+      - name: Commit output
+        run: |
+          git config user.name "glowud-bot"
+          git config user.email "glowud-bot@users.noreply.github.com"
+          git add glowud/minimal/fix
+          git commit -m "chore(glowud): render minimal store fixes" || echo "no changes"
+          git pull --rebase --autostash || true
+          git push
