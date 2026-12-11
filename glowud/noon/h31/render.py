@@ -121,7 +121,7 @@ save(im, 'h31-4-features.jpg')
 # 5: in the box
 im = canvas(); d = ImageDraw.Draw(im)
 header(d, 'Ready to fly, ready to gift', 'جاهزة للطيران وجاهزة كهدية',
-       'Drone  ·  Screen remote  ·  Carry case')
+       'One-key take-off. Live view on the remote.')
 big = fit(cut0, 1300, 1250)
 shadow_paste(im, big, ((S - big.width) // 2, 650))
 save(im, 'h31-5-inbox.jpg')
