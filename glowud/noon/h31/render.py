@@ -6,11 +6,11 @@ D = '/tmp/dr/'
 OUT = '/tmp/dr/out/'
 os.makedirs(OUT, exist_ok=True)
 S = 2000
-BG = (250, 248, 245)
+BG = (255, 255, 255)
 INK = (38, 38, 40)
 SUB = (120, 116, 110)
 ACC = (226, 112, 52)  # drone's orange stripe
-CARD = (241, 237, 231)
+CARD = (246, 243, 239)
 
 INTER_B = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 INTER_M = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
@@ -126,15 +126,6 @@ big = fit(cut0, 1300, 1250)
 shadow_paste(im, big, ((S - big.width) // 2, 650))
 save(im, 'h31-5-inbox.jpg')
 
-# 6: camera close-up (front camera of cut0)
-im = canvas(); d = ImageDraw.Draw(im)
-header(d, 'Tilt the camera 90°', 'كاميرا تميل 90 درجة',
-       'Shoot straight ahead or look down from above.')
-cam = fade(cut0.crop((0, 0, cut0.width, int(cut0.height * 0.30))), bottom=70)
-cam = fit(cam, 1600, 1150)
-shadow_paste(im, cam, ((S - cam.width) // 2, 680))
-save(im, 'h31-6-camera.jpg')
-
 # 7: gift / who it's for
 im = canvas(); d = ImageDraw.Draw(im)
 header(d, 'A gift they will actually use', 'هدية يستخدمونها فعلاً',
@@ -143,4 +134,24 @@ dr = fit(cut1, 1250, 1150)
 shadow_paste(im, dr, ((S - dr.width) // 2, 700))
 ctext(d, 1880, 'Please fly safely and follow UAE drone rules.', f(INTER_R, 36), SUB)
 save(im, 'h31-7-gift.jpg')
+
+
+# 1: main, no text, same look
+im = canvas()
+big = fit(cut0, 1500, 1600)
+shadow_paste(im, big, ((S - big.width) // 2, (S - big.height) // 2 - 30))
+save(im, 'h31-1-main.jpg')
+
+def simple(name, cut, en, a, sub, w=1400, h=1150, rot=0):
+    im = canvas(); d = ImageDraw.Draw(im)
+    header(d, en, a, sub)
+    c = cut.rotate(rot, resample=Image.BICUBIC, expand=True) if rot else cut
+    c = fit(c, w, h)
+    shadow_paste(im, c, ((S - c.width) // 2, 650 + (1250 - c.height) // 2))
+    save(im, name)
+
+simple('h31-2-top.jpg', cut1, 'Compact and travel-ready', 'صغيرة وسهلة الحمل في رحلاتك', 'Packs into its case for beach days and desert trips.')
+simple('h31-8-flips.jpg', cut1, 'Smooth 360° flips', 'حركات 360 درجة بضغطة زر', 'One button for an instant flip in the air.', rot=-14, w=1300)
+simple('h31-9-hover.jpg', cut0, 'Steady hover', 'ثبات عالي في الجو', 'Optical-flow sensor keeps it in place for calm shots.', w=1250)
+simple('h31-10-speeds.jpg', cut1, '3 speeds for every pilot', '3 سرعات تناسب الجميع', 'Slow for filming, medium for fun, fast for racing.', rot=12, w=1300)
 print(sorted(os.listdir(OUT)))
