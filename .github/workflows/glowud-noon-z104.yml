@@ -1,0 +1,38 @@
+name: Glowud noon Z104 images
+
+# Cuts out and upscales the Z104 drone supplier photos. Commits the results back.
+on:
+  push:
+    branches:
+      - 'claude/**'
+    paths:
+      - 'glowud/noon/z104/cut.py'
+      - '.github/workflows/glowud-noon-z104.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: |
+          pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "pillow==11.3.0" numpy spandrel "rembg[cpu]"
+          curl -sSL -o /tmp/RealESRGAN_x4plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+      - name: Cut out and upscale
+        run: python glowud/noon/z104/cut.py
+      - name: Commit output
+        run: |
+          git config user.name "glowud-bot"
+          git config user.email "glowud-bot@users.noreply.github.com"
+          git add glowud/noon/z104/cut
+          git commit -m "chore: add Z104 noon cutouts" || exit 0
+          git push
