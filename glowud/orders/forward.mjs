@@ -41,7 +41,8 @@ const ITEMS = {
 // Zambeel ships these itself: its Shopify app reads the order by SKU.
 const ZAMBEEL = new Set([
   'electric-foot-callus-remover', 'rolling-knife-sharpener', 'spray-air-cushion-comb',
-  'self-heating-waist-belt',
+  'self-heating-waist-belt', 'head-up-display-speedometer', 'speedometer-display-headphones',
+  'mini-thumb-camera', 'tulip-flower-lamp', 'wall-climbing-rc-car',
 ]);
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
