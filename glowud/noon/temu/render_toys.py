@@ -27,10 +27,13 @@ ITEMS = {
               [('4K', 'Ultra HD video'), ('Clip', 'Hands-free POV'), ('Case', 'Waterproof shell')]),
     'kw': ('Video Calls From Their Wrist', 'مكالمات فيديو من معصم طفلك', 'Kids smart watch with SIM card, camera and GPS location',
            [('Video', 'Two-way calls'), ('GPS', 'Location check'), ('SIM', 'Nano SIM card')]),
+    'gps': ('GPS Drone That Avoids Obstacles', 'درون GPS يتفادى العوائق', 'Brushless motors, dual camera and auto return home',
+            [('GPS', 'Return to home'), ('Brushless', 'Strong, quiet motors'), ('Avoid', 'Obstacle sensing')]),
 }
 import os
 for k, (en, a, sub, cs) in ITEMS.items():
     p = f'{C}/{k}-full.jpg'
+    if not os.path.exists(p): p = p[:-4] + '.webp'
     if not os.path.exists(p): print('missing', k); continue
     full = Image.open(p).convert('RGBA')
     c = canvas(); im = fit(full, 1840, 1840); c.alpha_composite(im, ((S - im.width) // 2, (S - im.height) // 2)); save(c, f'{k}-1')
