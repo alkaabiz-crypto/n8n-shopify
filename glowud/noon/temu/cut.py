@@ -10,7 +10,11 @@ OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
     # 10 inch mirror dash cam (Temu UAE local). Clean white-bg supplier photo.
-    'mr-full': ('21674a08dc/755793d9-15f4-47f3-9778-39079a98cb64_984x984.jpeg.format.jpg', False, None),
+    # Batch 1 order-on-demand toys (Temu UAE local).
+    'e88-full': ('a263b387/d9b9c4f0-2375-4702-b354-e7a29728908f.jpeg', False, None),
+    'kb-full': ('21f0663a20/e39ce321-a305-45d0-ba71-903351b01bac_1254x1254.png', False, None),
+    'rb-full': ('https://img.kwcdn.com/product/fancy/cc8c4e05-9573-49d2-892c-2cd8d59dc15f.jpg', False, None),
+    'rb-full2': ('https://img.kwcdn.com/product/fancy/5dda0d13-f7f9-498b-9d1c-037d3b7ad433.jpg', False, None),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
@@ -27,7 +31,7 @@ def upscale(rgb):
 
 for name, (path, cut, box0) in JOBS.items():
     src = f'/tmp/{name}.jpg'
-    req = urllib.request.Request(B + path, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://www.temu.com/'})
+    req = urllib.request.Request(path if path.startswith('http') else B + path, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://www.temu.com/'})
     with urllib.request.urlopen(req) as r, open(src, 'wb') as f:
         f.write(r.read())
     img = Image.open(src).convert('RGB')
