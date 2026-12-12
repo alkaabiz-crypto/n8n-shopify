@@ -29,6 +29,8 @@ ITEMS = {
            [('Video', 'Two-way calls'), ('GPS', 'Location check'), ('SIM', 'Nano SIM card')]),
     'gps': ('GPS Drone That Avoids Obstacles', 'درون GPS يتفادى العوائق', 'Brushless motors, dual camera and auto return home',
             [('GPS', 'Return to home'), ('Brushless', 'Strong, quiet motors'), ('Avoid', 'Obstacle sensing')]),
+    'c88': ('See the Sky on the Remote Screen', 'شاهد التصوير على شاشة جهاز التحكم', 'Foldable dual camera drone, no phone needed to fly',
+            [('Screen', 'Live view remote'), ('Dual', 'Two cameras'), ('Fold', 'Pocket size')]),
 }
 import os
 for k, (en, a, sub, cs) in ITEMS.items():
