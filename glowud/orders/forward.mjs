@@ -36,6 +36,7 @@ const ITEMS = {
   retractcharger: { id: 2432, cost: 33 }, kettle: { id: 4207, cost: 104 }, carbed: { id: 4172, cost: 60 }, rayhong: { id: 4213, cost: 16 },
   seatorg: { id: 4099, cost: 15 }, heliperfume: { id: 2450, cost: 21 },
   sleepcat: { id: 4338, cost: 22 }, glowbear: { id: 4310, cost: 47 },
+  warmmat: { id: 3945, cost: 71 }, camplight: { id: 4563, cost: 45 }, robotdog: { id: 4464, cost: 71 },
 };
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
@@ -61,6 +62,7 @@ const PRODUCTS = {
   'car-electric-kettle': ['kettle'], 'car-bed-air-mattress': ['carbed'], 'rayhong-car-scratch-remover': ['rayhong'],
   'car-seat-back-organizer': ['seatorg'], 'solar-helicopter-car-perfume': ['heliperfume'],
   'sleeping-cat-plush': ['sleepcat'], 'heartbeat-glow-bear': ['glowbear'],
+  'food-warming-tray': ['warmmat'], 'camping-telescopic-light': ['camplight'], 'robot-dog': ['robotdog'],
 };
 
 const args = new Set(process.argv.slice(2));
