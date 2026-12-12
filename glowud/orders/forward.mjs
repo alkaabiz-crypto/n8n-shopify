@@ -36,8 +36,10 @@ const ITEMS = {
   retractcharger: { id: 2432, cost: 33 }, kettle: { id: 4207, cost: 104 }, carbed: { id: 4172, cost: 60 }, rayhong: { id: 4213, cost: 16 },
   seatorg: { id: 4099, cost: 15 }, heliperfume: { id: 2450, cost: 21 },
   sleepcat: { id: 4338, cost: 22 }, glowbear: { id: 4310, cost: 47 },
-  camplight: { id: 4563, cost: 45 }, shoedryer: { id: 2710, cost: 30 }, footfile: { id: 4550, cost: 28 }, threading: { id: 2776, cost: 37 },
+  camplight: { id: 4563, cost: 45 }, shoedryer: { id: 2710, cost: 30 }, threading: { id: 2776, cost: 37 },
 };
+// Zambeel ships these itself: its Shopify app reads the order by SKU.
+const ZAMBEEL = new Set(['electric-foot-callus-remover']);
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
   'cloud-mist-car-diffuser': ['cloud'],
@@ -63,7 +65,7 @@ const PRODUCTS = {
   'car-seat-back-organizer': ['seatorg'], 'solar-helicopter-car-perfume': ['heliperfume'],
   'sleeping-cat-plush': ['sleepcat'], 'heartbeat-glow-bear': ['glowbear'],
   'camping-telescopic-light': ['camplight'], 'electric-shoe-dryer': ['shoedryer'],
-  'electric-foot-callus-remover': ['footfile'], 'electric-threading-hair-remover': ['threading'],
+  'electric-threading-hair-remover': ['threading'],
 };
 
 const args = new Set(process.argv.slice(2));
@@ -234,7 +236,8 @@ export function toDropify(order) {
     cod: order.paymentGatewayNames.some((g) => /cash on delivery|cod/i.test(g)),
     total,
     parts,
-    unknown: order.lineItems.nodes.filter((li) => !PRODUCTS[li.product?.handle]).length,
+    zambeel: order.lineItems.nodes.filter((li) => ZAMBEEL.has(li.product?.handle)).length,
+    unknown: order.lineItems.nodes.filter((li) => !PRODUCTS[li.product?.handle] && !ZAMBEEL.has(li.product?.handle)).length,
   };
 }
 
@@ -280,6 +283,12 @@ const cfg = await buyNowConfig();
 let failed = 0;
 for (const o of orders) {
   try {
+    if (o.zambeel && !o.parts.length && !o.unknown) {
+      await addTags(o.id, ['dropify-skip', 'zambeel']);
+      console.log(`${o.ref} is a Zambeel order: Zambeel ships it`);
+      continue;
+    }
+    if (o.zambeel) throw new Error('mixes Zambeel and Dropify items, send the Dropify part by hand');
     if (!o.cod) throw new Error('not a cash on delivery order, send it by hand');
     if (o.unknown || !o.parts.length) throw new Error('has a product that is not on Dropify');
     if (!o.phone || !o.address) throw new Error('missing phone or address');
