@@ -9,16 +9,8 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    'dv19-main': ('21674a0654/a25294d9-bd38-4974-8985-06237c98404b_673x673.jpeg.format.jpg', True),
-    'dv19-life1': ('21674a0654/2bcdb2bf-8f9f-414f-8f67-808b0cfe2d9c_632x632.jpeg.format.jpg', False),
-    'dv19-life2': ('21674a0654/c0d251ca-bad4-4fe9-b6ad-5f94b0037483_634x634.jpeg.format.jpg', False),
-    'dv19-life3': ('21674a0654/f0e06fc9-9f00-46b5-9cba-248710fc8a55_633x633.jpeg.format.jpg', False),
-    'dv11-main': ('21674a0654/53597df6-60dc-410c-a2c9-8b3fb1c68f30_623x623.jpeg.format.jpg', True),
-    'dv11-front': ('21674a0654/8c775351-2cf5-49e3-b3d8-83119a0328ef_756x756.jpeg.format.jpg', True),
-    'dv11-life1': ('21674a0654/814e97ef-5add-490a-9461-31cb0a6d7c34_1024x1024.jpeg.format.jpg', False),
-    'kids-blue': ('21f06629e0/feda8a74-e86f-41ea-ae80-93725002e187_800x800.jpeg.format.jpg', True),
-    'kids-pink': ('21f06629e0/74a5daf5-718a-4be8-adc1-c4e529b6a446_800x800.jpeg.format.jpg', True),
-    'kids-life1': ('21f06629e0/74bd782b-3225-4e24-8167-78a70e1f75d6_800x800.jpeg.format.jpg', False),
+    'kids-blue-full': ('21f06629e0/feda8a74-e86f-41ea-ae80-93725002e187_800x800.jpeg.format.jpg', False),
+    'kids-pink-full': ('21f06629e0/74a5daf5-718a-4be8-adc1-c4e529b6a446_800x800.jpeg.format.jpg', False),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
