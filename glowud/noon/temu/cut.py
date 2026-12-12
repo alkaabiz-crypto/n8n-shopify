@@ -9,8 +9,8 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # 4K thumb action camera (Temu UAE local). Clean white-bg supplier photo.
-    'thumb-full': ('21f06642e0/86190df4-9517-47e1-b73e-54b155943ee7_1449x1449.jpeg.format.jpg', False, None),
+    # Kids SIM video-call smart watch (Temu UAE local). Clean white-bg supplier photo.
+    'kw-full': ('21196c23d08/439b6cb2-ec57-41f9-9e6d-2bf7288163c8_1600x1600.jpeg.format.jpg', False, None),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
