@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "glowud-bot"
           git config user.email "glowud-bot@users.noreply.github.com"
-          git add glowud/minimal/fix glowud/minimal/fix2 glowud/minimal/fix3 glowud/minimal/fix7
+          git add glowud/minimal/fix7
           git commit -m "chore(glowud): render minimal store fixes" || echo "no changes"
           git pull --rebase --autostash || true
           git push
