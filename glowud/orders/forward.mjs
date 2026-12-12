@@ -39,7 +39,10 @@ const ITEMS = {
   camplight: { id: 4563, cost: 45 }, shoedryer: { id: 2710, cost: 30 }, threading: { id: 2776, cost: 37 },
 };
 // Zambeel ships these itself: its Shopify app reads the order by SKU.
-const ZAMBEEL = new Set(['electric-foot-callus-remover']);
+const ZAMBEEL = new Set([
+  'electric-foot-callus-remover', 'rolling-knife-sharpener', 'spray-air-cushion-comb',
+  'self-heating-waist-belt',
+]);
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
   'cloud-mist-car-diffuser': ['cloud'],
