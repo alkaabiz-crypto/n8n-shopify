@@ -9,11 +9,8 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # 4-channel dash cam (Temu UAE local). One supplier photo, cropped into parts.
-    'dc-full': ('40b0aa90/ecf88a9f-cb99-440b-93f9-4fa1b37974d3.jpeg', False, None),
-    'dc-unit': ('40b0aa90/ecf88a9f-cb99-440b-93f9-4fa1b37974d3.jpeg', True, (262, 125, 636, 283)),
-    'dc-rear': ('40b0aa90/ecf88a9f-cb99-440b-93f9-4fa1b37974d3.jpeg', True, (520, 280, 644, 390)),
-    'dc-phone': ('40b0aa90/ecf88a9f-cb99-440b-93f9-4fa1b37974d3.jpeg', True, (28, 80, 260, 630)),
+    # 10 inch mirror dash cam (Temu UAE local). Clean white-bg supplier photo.
+    'mr-full': ('21674a08dc/755793d9-15f4-47f3-9778-39079a98cb64_984x984.jpeg.format.jpg', False, None),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
