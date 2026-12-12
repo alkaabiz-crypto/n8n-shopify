@@ -9,8 +9,11 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    'kids-blue-full': ('21f06629e0/feda8a74-e86f-41ea-ae80-93725002e187_800x800.jpeg.format.jpg', False),
-    'kids-pink-full': ('21f06629e0/74a5daf5-718a-4be8-adc1-c4e529b6a446_800x800.jpeg.format.jpg', False),
+    # 4-channel dash cam (Temu UAE local). One supplier photo, cropped into parts.
+    'dc-full': ('40b0aa90/ecf88a9f-cb99-440b-93f9-4fa1b37974d3.jpeg', False, None),
+    'dc-unit': ('40b0aa90/ecf88a9f-cb99-440b-93f9-4fa1b37974d3.jpeg', True, (262, 125, 636, 283)),
+    'dc-rear': ('40b0aa90/ecf88a9f-cb99-440b-93f9-4fa1b37974d3.jpeg', True, (520, 280, 644, 390)),
+    'dc-phone': ('40b0aa90/ecf88a9f-cb99-440b-93f9-4fa1b37974d3.jpeg', True, (28, 80, 260, 630)),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
@@ -25,12 +28,14 @@ def upscale(rgb):
     return Image.fromarray((o * 255.0 + 0.5).astype('uint8'))
 
 
-for name, (path, cut) in JOBS.items():
+for name, (path, cut, box0) in JOBS.items():
     src = f'/tmp/{name}.jpg'
     req = urllib.request.Request(B + path, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://www.temu.com/'})
     with urllib.request.urlopen(req) as r, open(src, 'wb') as f:
         f.write(r.read())
     img = Image.open(src).convert('RGB')
+    if box0:
+        img = img.crop(box0)
     if not cut:
         big = upscale(img)
         big.thumbnail((2000, 2000), Image.LANCZOS)
