@@ -9,8 +9,9 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # GPS brushless drone (Temu UAE local). Sky background, so cut it out.
-    'gps-full': ('217a7c4f4a/b583f798-0b05-414a-8f6d-abea1b8fac42_1402x1402.jpeg.format.jpg', True, None),
+    # Screen-remote drone (Temu UAE local). Sky background: cut drone and remote apart.
+    'c88-drone': ('21f06623a0/0fca70a2-dc66-4682-9a9d-76c49e0ca377_1254x1254.png', True, (150, 140, 1254, 880)),
+    'c88-remote': ('21f06623a0/0fca70a2-dc66-4682-9a9d-76c49e0ca377_1254x1254.png', True, (60, 860, 480, 1110)),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
