@@ -25,6 +25,8 @@ ITEMS = {
            [('Dance', 'Spinning moves'), ('Music', 'Sound effects'), ('Lights', 'Colourful LEDs')]),
     'thumb': ('4K Camera That Clips Anywhere', 'كاميرا 4K تُثبَّت في أي مكان', 'Tiny action camera with clip, lanyard and waterproof case',
               [('4K', 'Ultra HD video'), ('Clip', 'Hands-free POV'), ('Case', 'Waterproof shell')]),
+    'kw': ('Video Calls From Their Wrist', 'مكالمات فيديو من معصم طفلك', 'Kids smart watch with SIM card, camera and GPS location',
+           [('Video', 'Two-way calls'), ('GPS', 'Location check'), ('SIM', 'Nano SIM card')]),
 }
 import os
 for k, (en, a, sub, cs) in ITEMS.items():
