@@ -9,16 +9,8 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # 10 inch mirror dash cam (Temu UAE local). Clean white-bg supplier photo.
-    # Batch 1 order-on-demand toys (Temu UAE local).
-    'e88-full': ('a263b387/d9b9c4f0-2375-4702-b354-e7a29728908f.jpeg', False, None),
-    'kb-full': ('21f0663a20/e39ce321-a305-45d0-ba71-903351b01bac_1254x1254.png', False, None),
-    'rb-full': ('https://img.kwcdn.com/product/fancy/cc8c4e05-9573-49d2-892c-2cd8d59dc15f.jpg', False, None),
-    'amph-full': ('21137b205b4/e80bb742-36f3-4b98-ae80-9e0c5fc7bc88_1254x1254.png', False, None),
-    'gest-full': ('21137b205b4/bfacc18f-59b2-4b74-b834-7b646fd8d452_1254x1254.png', False, None),
-    'climb-full': ('21137b205b4/6146f714-8c51-4fc0-b75a-22a9550fda31_1254x1254.png', False, None),
-    'cas-full': ('21ae960516/6bbfce6b-972f-447c-92ad-31ecbb287077_1792x1792.jpeg.format.jpg', False, None),
-    'rb-full2': ('https://img.kwcdn.com/product/fancy/5dda0d13-f7f9-498b-9d1c-037d3b7ad433.jpg', False, None),
+    # 4K thumb action camera (Temu UAE local). Clean white-bg supplier photo.
+    'thumb-full': ('21f06642e0/86190df4-9517-47e1-b73e-54b155943ee7_1449x1449.jpeg.format.jpg', False, None),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
