@@ -44,6 +44,9 @@ const ZAMBEEL = new Set([
   'self-heating-waist-belt', 'head-up-display-speedometer', 'speedometer-display-headphones',
   'mini-thumb-camera', 'tulip-flower-lamp', 'wall-climbing-rc-car',
 ]);
+// Temu UAE local stock: Claude orders these by hand (Temu ships to Glowud,
+// then a courier collects the cash), so the sender only tags them.
+const TEMU = new Set(['mini-pocket-vlog-camera']);
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
   'cloud-mist-car-diffuser': ['cloud'],
@@ -241,7 +244,10 @@ export function toDropify(order) {
     total,
     parts,
     zambeel: order.lineItems.nodes.filter((li) => ZAMBEEL.has(li.product?.handle)).length,
-    unknown: order.lineItems.nodes.filter((li) => !PRODUCTS[li.product?.handle] && !ZAMBEEL.has(li.product?.handle)).length,
+    temu: order.lineItems.nodes.filter((li) => TEMU.has(li.product?.handle)).length,
+    unknown: order.lineItems.nodes.filter(
+      (li) => !PRODUCTS[li.product?.handle] && !ZAMBEEL.has(li.product?.handle) && !TEMU.has(li.product?.handle),
+    ).length,
   };
 }
 
@@ -292,7 +298,13 @@ for (const o of orders) {
       console.log(`${o.ref} is a Zambeel order: Zambeel ships it`);
       continue;
     }
+    if (o.temu && !o.parts.length && !o.zambeel && !o.unknown) {
+      await addTags(o.id, ['dropify-skip', 'temu']);
+      console.log(`${o.ref} is a Temu order: order it by hand`);
+      continue;
+    }
     if (o.zambeel) throw new Error('mixes Zambeel and Dropify items, send the Dropify part by hand');
+    if (o.temu) throw new Error('mixes Temu and Dropify items, send the Dropify part by hand');
     if (!o.cod) throw new Error('not a cash on delivery order, send it by hand');
     if (o.unknown || !o.parts.length) throw new Error('has a product that is not on Dropify');
     if (!o.phone || !o.address) throw new Error('missing phone or address');
