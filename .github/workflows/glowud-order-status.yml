@@ -1,0 +1,27 @@
+name: Glowud order status
+
+# One-off check of a Dropify order status. Logs show status words only.
+on:
+  push:
+    branches: [claude/project-thread-heqe5f]
+    paths: [glowud/oneoff/order-status.mjs, .github/workflows/glowud-order-status.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DROPIFY_EMAIL: ${{ secrets.DROPIFY_EMAIL }}
+      DROPIFY_PASSWORD: ${{ secrets.DROPIFY_PASSWORD }}
+      ORDER_REF: DFY-5604
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: glowud/oneoff
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node glowud/oneoff/order-status.mjs
