@@ -67,3 +67,15 @@ if (link) {
   const d = strip(await (await get(u.pathname + u.search)).text());
   console.log('detail status words:', [...new Set(d.match(WORDS) ?? [])].slice(0, 25).join(' | '));
 }
+
+// Probe: what the DFY-5604 row holds (labels and lengths only, no values).
+const hi = html.indexOf(REF);
+const rowStart = html.lastIndexOf('<tr', hi);
+const rowEnd = html.indexOf('</tr>', hi);
+const row = rowStart >= 0 && rowEnd > hi ? html.slice(rowStart, rowEnd) : html.slice(Math.max(0, hi - 1500), hi + 1500);
+console.log('row tag:', rowStart >= 0, 'len', row.length);
+console.log('buttons:', [...row.matchAll(/<(?:button|a)[^>]*>([^<]{0,40})</g)].map((m) => m[1].trim()).filter(Boolean).join(' | '));
+console.log('data attrs:', [...new Set([...row.matchAll(/\s(data-[\w-]+)=/g)].map((m) => m[1]))].join(','));
+console.log('cell sizes:', [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => strip(m[1]).trim().length).join(','));
+const ajax = [...new Set([...html.matchAll(/action['"]?\s*[:=]\s*['"](dropify_[\w]+)['"]/g)].map((m) => m[1]))];
+console.log('ajax actions on page:', ajax.join(','));
