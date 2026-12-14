@@ -35,7 +35,7 @@ const WORDS =
 
 const page = await (await get('/seller-login/')).text();
 const nonce = page.match(/name="dropify_login_nonce"\s+value="([^"]+)"/)?.[1] ?? '';
-await get('/seller-login/', {
+const lr = await get('/seller-login/', {
   method: 'POST',
   headers: { 'Content-Type': 'application/x-www-form-urlencoded', Referer: `${DROPIFY}/seller-login/` },
   body: new URLSearchParams({
@@ -47,6 +47,7 @@ await get('/seller-login/', {
     dropify_login_seller: '',
   }),
 });
+{ const lh = strip(await lr.text()); console.log('login debug: nonce', Boolean(nonce), 'status', lr.status, 'cookies', [...jar.keys()].map((k) => k.replace(/_[0-9a-f]{20,}$/, '')).join(','), 'hint', (lh.match(/(incorrect|invalid|not registered|wrong|error|captcha|too many|locked|verify|blocked)[^.]{0,80}/i) ?? ['none'])[0]); }
 console.log('signed in:', [...jar.keys()].some((k) => k.startsWith('wordpress_logged_in')));
 const html = await (await get('/seller-dashboard/?tab=orders')).text();
 const text = strip(html);
