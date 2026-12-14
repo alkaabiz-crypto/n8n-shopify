@@ -80,3 +80,4 @@ console.log('data attrs:', [...new Set([...row.matchAll(/\s(data-[\w-]+)=/g)].ma
 console.log('cell sizes:', [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => strip(m[1]).trim().length).join(','));
 const ajax = [...new Set([...html.matchAll(/action['"]?\s*[:=]\s*['"](dropify_[\w]+)['"]/g)].map((m) => m[1]))];
 console.log('ajax actions on page:', ajax.join(','));
+// retry 1544
