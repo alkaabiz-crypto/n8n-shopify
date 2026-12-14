@@ -46,7 +46,7 @@ const ZAMBEEL = new Set([
 ]);
 // Temu UAE local stock: Claude orders these by hand (Temu ships to Glowud,
 // then a courier collects the cash), so the sender only tags them.
-const TEMU = new Set(['mini-pocket-vlog-camera']);
+const TEMU = new Set(['mini-pocket-vlog-camera', 'screen-remote-drone']);
 const PRODUCTS = {
   'jellyfish-aroma-diffuser': ['jelly'],
   'cloud-mist-car-diffuser': ['cloud'],
