@@ -16,7 +16,7 @@ jobs:
     env:
       DROPIFY_EMAIL: ${{ secrets.DROPIFY_EMAIL }}
       DROPIFY_PASSWORD: ${{ secrets.DROPIFY_PASSWORD }}
-      ORDER_REF: DFY-5604
+      ORDER_REF: DFY-5637
     steps:
       - uses: actions/checkout@v4
         with:
