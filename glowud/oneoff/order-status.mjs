@@ -53,8 +53,12 @@ const text = strip(html);
 const i = text.indexOf(REF);
 console.log('order found:', i >= 0);
 if (i >= 0) {
-  const seg = text.slice(i, i + 700);
-  console.log('status words near order:', [...new Set(seg.match(WORDS) ?? [])].join(' | '));
+  const end = text.indexOf('DFY-', i + REF.length);
+  const seg = text.slice(i, end > i ? end : i + 700);
+  console.log('row status words:', [...new Set(seg.match(WORDS) ?? [])].join(' | '));
+  const before = text.slice(Math.max(0, i - 300), i);
+  console.log('words just before ref:', [...new Set(before.slice(before.lastIndexOf('DFY-') + 1).match(WORDS) ?? [])].join(' | '));
+  console.log('all order refs:', (text.match(/DFY-\d+/g) ?? []).join(','));
 }
 const link = html.match(new RegExp(`href="([^"]*${REF}[^"]*)"`))?.[1];
 console.log('detail link found:', Boolean(link));
