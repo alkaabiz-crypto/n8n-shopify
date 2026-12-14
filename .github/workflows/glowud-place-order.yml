@@ -1,0 +1,30 @@
+name: Glowud place relay order
+
+# One-off Dropify order. Logs show the order number only.
+on:
+  push:
+    branches: [claude/project-thread-heqe5f]
+    paths: [glowud/oneoff/place-order.mjs, glowud/oneoff/relay.enc]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: glowud-place-order
+  cancel-in-progress: false
+
+jobs:
+  order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DROPIFY_EMAIL: ${{ secrets.DROPIFY_EMAIL }}
+      DROPIFY_PASSWORD: ${{ secrets.DROPIFY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: glowud/oneoff
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: if [ -f glowud/oneoff/place-order.mjs ]; then node glowud/oneoff/place-order.mjs; else echo "Nothing to run."; fi
