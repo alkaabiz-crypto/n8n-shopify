@@ -40,7 +40,7 @@ for lab,yy,fo,col in (('1 key',cy+280,BIG(90),INK),):
     w=d.textlength(lab,font=fo); d.text((cx-w/2,yy),lab,font=fo,fill=col)
 save(im,'h31-2-takeoff.jpg')
 # 3 screen remote (landscape crop)
-im=canvas(); d=ImageDraw.Draw(im); header(d,'Live view on the remote. No phone.','التصوير مباشر على شاشة الريموت بدون جوال','The remote has its own LCD screen.')
+im=canvas(); d=ImageDraw.Draw(im); header(d,'Live view on the remote screen','بث مباشر على شاشة الريموت','The remote has its own LCD screen.')
 photo(im,fr(4),1640,1250,box=(0,330,1088,1500))
 save(im,'h31-3-screen.jpg')
 # 4 stable hover

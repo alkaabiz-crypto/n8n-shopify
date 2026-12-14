@@ -4,7 +4,7 @@ IN='/usr/share/fonts/opentype/inter/'
 fe=ImageFont.truetype(IN+'Inter-SemiBold.otf',70)
 fa=ImageFont.truetype('/tmp/dr/Tajawal-Bold.ttf',56)
 hooks=[("One button. It takes off.","زر واحد ويطير"),
-("Live view on the remote. No phone.","تشوف التصوير على شاشة الريموت بدون جوال"),
+("Live view on the remote screen","بث مباشر على شاشة الريموت"),
 ("Holds steady in the air","ثابت في الجو"),
 ("Wave your hand. It takes the photo.","لوّح بيدك ويصوّر"),
 ("3 speeds. Easy for first flights.","3 سرعات. سهل لأول طيران"),
