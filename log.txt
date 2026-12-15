@@ -1,8 +1,8 @@
 zambeel uae items: 9457
 dropify items: 236
-allowed supplier items: 2161
+allowed supplier items: 2077
 trends rss: 10
-trends rising: 41
+trends rising: 44
 store 123techworld.com 30
 store 16by2.com 60
 store 360gcc.store 90

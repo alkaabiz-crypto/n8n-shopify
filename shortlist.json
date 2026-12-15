@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15T01:55+00:00",
+ "date": "2026-12-15T02:04+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
  "candidates": [
   {
@@ -303,6 +303,265 @@
    "score": 2.5,
    "min_noon_price": 115,
    "signal_count": 3,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "LED Digital Display Fan",
+   "cost": 29.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/led-digital-display-fan-348542.jpg?v=1754906354",
+   "url": "https://9039b4.myshopify.com/products/mini-portable-fan",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "smart-boards.com best-seller #4",
+     "text": "Acer DV5K Series 4K UHD Digital Signage Display",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "smart-boards.com best-seller #6",
+     "text": "Acer DX Series Window-Facing Digital Signage Display",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "smartscreens.ae best-seller #7",
+     "text": "Acer DV Series 65-inch Digital Signage Display",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "smartscreens.ae best-seller #8",
+     "text": "Acer DV5K Series 4K UHD Commercial Digital Signage Display",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "smartscreens.ae best-seller #10",
+     "text": "Acer DX Series Window-Facing Digital Signage Display",
+     "store_price": 0.0,
+     "match": 0.61
+    }
+   ],
+   "score": 3.05,
+   "min_noon_price": 70,
+   "signal_count": 2,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "USB Charging Hub ©",
+   "cost": 129.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/usb-charging-hub-924944.jpg?v=1738855340",
+   "url": "https://9039b4.myshopify.com/products/usb-charging-hub",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "promate.net best-seller #18",
+     "text": "10Gbps Ultra-Fast USB 3.2 Hub",
+     "store_price": 52.99,
+     "match": 0.65
+    },
+    {
+     "source": "promate.net new item",
+     "text": "Ultra-Slim 4-in-1 All-USB-C Hub",
+     "store_price": 159.2,
+     "match": 0.55
+    },
+    {
+     "source": "promate.net new item",
+     "text": "Ultra-Slim 5-in-1 USB-C Multiport Hub",
+     "store_price": 135.2,
+     "match": 0.63
+    },
+    {
+     "source": "Zambeel best-seller #51",
+     "text": "10 Port USB Power Hub",
+     "match": 0.66
+    }
+   ],
+   "score": 2.49,
+   "min_noon_price": 188,
+   "signal_count": 2,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Magnetic Blocks For Kids ©",
+   "cost": 121.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/magnetic-blocks-for-kids-c-761753.jpg?v=1745476973",
+   "url": "https://9039b4.myshopify.com/products/magnetic-blocks-for-kids",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "emirationlinehub.com best-seller #16",
+     "text": "STEM - Magnetic Building Blocks Set",
+     "store_price": 70.0,
+     "match": 0.77
+    },
+    {
+     "source": "plumotoys.com best-seller #17",
+     "text": "Magnetic Tiles 120 Pcs – STEM Building Blocks Set | Ages 3+",
+     "match": 0.77
+    },
+    {
+     "source": "plumotoys.com best-seller #18",
+     "text": "Magnetic Tiles 62 Pcs – STEM Building Blocks Set | Ages 3+",
+     "match": 0.77
+    }
+   ],
+   "score": 2.31,
+   "min_noon_price": 178,
+   "signal_count": 2,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "BT Wireless Kids Headphones",
+   "cost": 60.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/bt-wireless-kids-headphones-7641238.jpg?v=1752507481",
+   "url": "https://9039b4.myshopify.com/products/bt-wireless-kids-headphones",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "360gcc.store best-seller #19",
+     "text": "Echo wave P9 Wireless Headphones",
+     "store_price": 120.0,
+     "match": 0.6
+    },
+    {
+     "source": "smartixtech.com best-seller #20",
+     "text": "Immerse Pro Premium ANC Wireless  Headphone",
+     "store_price": 299.0,
+     "match": 0.67
+    },
+    {
+     "source": "smartixtech.com best-seller #21",
+     "text": "Immerse Wireless Headphone",
+     "store_price": 199.0,
+     "match": 1.0
+    }
+   ],
+   "score": 2.27,
+   "min_noon_price": 106,
+   "signal_count": 2,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Dropify Gulf",
+   "title": "Portable Mini Pocket Thermal Printer",
+   "cost": 42.0,
+   "photo": "https://dropifygulf.com/wp-content/uploads/2026/10/Gemini_Generated_Image_2pfrqd2pfrqd2pfr.jpg",
+   "url": "https://dropifygulf.com/product/portable-mini-pocket-thermal-printer/",
+   "delivery_days": "1-3 days (Dropify UAE stock)",
+   "signals": [
+    {
+     "source": "emirationlinehub.com best-seller #12",
+     "text": "Portable Mini Pocket Printer BT Thermal Printer",
+     "store_price": 80.0,
+     "match": 1.0
+    },
+    {
+     "source": "smarttoyshub.com best-seller #8",
+     "text": "Portable Mini Pocket Printer BT Thermal Printer",
+     "store_price": 95.0,
+     "match": 1.0
+    }
+   ],
+   "score": 2.0,
+   "min_noon_price": 85,
+   "signal_count": 2,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Gold Ultra Watch",
+   "cost": 48.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/gold-ultra-watch-9188383.jpg?v=1775647391",
+   "url": "https://9039b4.myshopify.com/products/pioneering-ergonomic-seat-cushions",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "luminamart.shop best-seller #28",
+     "text": "Gold Ultra Watch",
+     "store_price": 104.0,
+     "match": 1.0
+    },
+    {
+     "source": "royalgadget.shop best-seller #16",
+     "text": "Gold Ultra Watch",
+     "store_price": 100.0,
+     "match": 1.0
+    }
+   ],
+   "score": 2.0,
+   "min_noon_price": 92,
+   "signal_count": 2,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Limited Edition Wireless Game Controller",
+   "cost": 60.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/limited-edition-wireless-game-controller-6247268.png?v=1768465316",
+   "url": "https://9039b4.myshopify.com/products/limited-edition-wireless-game-controller",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "monawatch.com new item",
+     "text": "Citizen Eco-Drive 50th Anniversary Limited Edition BJ6569-59X Men's Watch",
+     "store_price": 1266.0,
+     "match": 0.67
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Orient Contemporary Flusso Limited Edition (4500 Pcs) RA-BB0205R Men's Watch",
+     "store_price": 455.0,
+     "match": 0.65
+    },
+    {
+     "source": "wideliteofficial.com best-seller #30",
+     "text": "🎉Limited Edition - Hand-Painted Cat Vase Collection",
+     "store_price": 14.99,
+     "match": 0.62
+    }
+   ],
+   "score": 1.94,
+   "min_noon_price": 106,
+   "signal_count": 2,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "5-in-1 Wireless Charging Station ©",
+   "cost": 126.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/5-in-1-wireless-charging-station-c-6451372.png?v=1766919789",
+   "url": "https://9039b4.myshopify.com/products/5-in-1-wireless-charging-station-©",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "promate.net best-seller #14",
+     "text": "105W GaNFast™ Multi-Port Wireless Charging Station with Dual Retractable Cables",
+     "store_price": 144.99,
+     "match": 0.57
+    },
+    {
+     "source": "promate.net best-seller #25",
+     "text": "1200W/1008Wh LiFePO4 Portable Smart Power Station With Intelligent Display & Solar Charging",
+     "store_price": 2791.0,
+     "match": 0.57
+    },
+    {
+     "source": "seeken.com best-seller #11",
+     "text": "3-IN-1 Magpower Charging Station with RGB Light",
+     "store_price": 150.0,
+     "match": 0.77
+    }
+   ],
+   "score": 1.91,
+   "min_noon_price": 184,
+   "signal_count": 2,
    "found": "2026-12-15"
   }
  ]
