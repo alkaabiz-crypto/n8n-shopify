@@ -22,6 +22,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -44,21 +45,21 @@ def log(*a):
     print(msg, flush=True)
 
 
-def get(url, timeout=25, tries=2):
+def get(url, timeout=25, tries=2, quiet=False):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001 - network errors are expected
-            if i == tries - 1:
+            if i == tries - 1 and not quiet:
                 log('fetch failed', url[:90], repr(e)[:80])
             time.sleep(2)
     return None
 
 
-def get_json(url):
-    raw = get(url)
+def get_json(url, **kw):
+    raw = get(url, **kw)
     if raw is None:
         return None
     try:
@@ -158,7 +159,7 @@ def shopify_items(domain, sort=None, pages=1):
 def shopify_price(p):
     try:
         return min(float(v['price']) for v in p['variants'] if v.get('available', True))
-    except ValueError:
+    except (ValueError, KeyError, TypeError):
         return None
 
 
@@ -185,17 +186,19 @@ def discover_stores(cache):
             doms |= found
             time.sleep(1)
     log('storecensus domains:', len(doms))
-    keep = []
-    for dom in sorted(doms):
-        data = get_json(f'https://{dom}/products.json?limit=250')
+    def looks_like_gadget_store(dom):
+        data = get_json(f'https://{dom}/products.json?limit=250', tries=1, timeout=12, quiet=True)
         ps = (data or {}).get('products') or []
         if len(ps) < 8:
-            continue
+            return None
         prices = [x for x in (shopify_price(p) for p in ps) if x]
         avg = sum(prices) / max(1, len(prices))
         wow = sum(1 for p in ps if allowed(p['title'])) / len(ps)
-        if avg <= CFG['store_max_avg_price'] and wow >= CFG['store_min_wow_share']:
-            keep.append(dom)
+        ok = avg <= CFG['store_max_avg_price'] and wow >= CFG['store_min_wow_share']
+        return dom if ok else None
+
+    with ThreadPoolExecutor(16) as ex:
+        keep = [d for d in ex.map(looks_like_gadget_store, sorted(doms)) if d]
     keep = sorted(set(keep) | set(CFG['competitor_stores']))
     if keep:
         cache.write_text(json.dumps({'date': NOW.isoformat(), 'stores': keep}, indent=0))
