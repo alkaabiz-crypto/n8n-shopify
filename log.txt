@@ -1,25 +1,9 @@
-fetch failed https://9039b4.myshopify.com/products.json?limit=250&page=61 <HTTPError 429: 'Too Many Requests'>
-zambeel uae items: 7159
-fetch failed https://dropifygulf.com/wp-json/wc/store/v1/products?per_page=100&page=1 URLError(OSError(101, 'Network is unreachable'))
-dropify items: 0
-allowed supplier items: 1579
-fetch failed https://www.storecensus.com/stores/country/united-arab-emirates/category/electronics-and-g <HTTPError 404: 'Not Found'>
-fetch failed https://www.storecensus.com/stores/country/united-arab-emirates/category/toys-and-games?pa <HTTPError 404: 'Not Found'>
-fetch failed https://www.storecensus.com/stores/country/united-arab-emirates/category/automotive?page=1 <HTTPError 404: 'Not Found'>
-fetch failed https://www.storecensus.com/stores/country/united-arab-emirates/category/gifts?page=1 <HTTPError 404: 'Not Found'>
-storecensus domains: 1107
-competitor stores: 87
+zambeel uae items: 9457
+dropify items: 236
+allowed supplier items: 2203
 trends rss: 10
 trends seed failed gift ideas TooManyRequestsError('The request failed: Google returned a response with code 4
-trends seed failed car accessories TooManyRequestsError('The request failed: Google returned a response with code 4
-trends seed failed gadgets TooManyRequestsError('The request failed: Google returned a response with code 4
-trends seed failed led lights TooManyRequestsError('The request failed: Google returned a response with code 4
-trends seed failed projector TooManyRequestsError('The request failed: Google returned a response with code 4
-trends seed failed phone accessories TooManyRequestsError('The request failed: Google returned a response with code 4
-trends seed failed room decor TooManyRequestsError('The request failed: Google returned a response with code 4
-trends seed failed هدايا TooManyRequestsError('The request failed: Google returned a response with code 4
-trends seed failed اكسسوارات سيارات TooManyRequestsError('The request failed: Google returned a response with code 4
-trends rising: 20
+trends rising: 17
 store 123techworld.com 30
 store 16by2.com 60
 store 360gcc.store 90
@@ -107,5 +91,4 @@ store yatyhub.com 2417
 store yaxso.com 2455
 store yellowtaguae.com 2485
 store zomiezone.com 2497
-fetch failed https://dropifygulf.com/wp-json/wc/store/v1/products?per_page=50&orderby=popularity URLError(OSError(101, 'Network is unreachable'))
-supplier best-sellers: 14
+supplier best-sellers: 64
