@@ -1,0 +1,11 @@
+name: Glowud trends probe
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['glowud/trends/probe.sh']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash glowud/trends/probe.sh
