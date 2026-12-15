@@ -1,0 +1,111 @@
+fetch failed https://9039b4.myshopify.com/products.json?limit=250&page=61 <HTTPError 429: 'Too Many Requests'>
+zambeel uae items: 7159
+fetch failed https://dropifygulf.com/wp-json/wc/store/v1/products?per_page=100&page=1 URLError(OSError(101, 'Network is unreachable'))
+dropify items: 0
+allowed supplier items: 1579
+fetch failed https://www.storecensus.com/stores/country/united-arab-emirates/category/electronics-and-g <HTTPError 404: 'Not Found'>
+fetch failed https://www.storecensus.com/stores/country/united-arab-emirates/category/toys-and-games?pa <HTTPError 404: 'Not Found'>
+fetch failed https://www.storecensus.com/stores/country/united-arab-emirates/category/automotive?page=1 <HTTPError 404: 'Not Found'>
+fetch failed https://www.storecensus.com/stores/country/united-arab-emirates/category/gifts?page=1 <HTTPError 404: 'Not Found'>
+storecensus domains: 1107
+competitor stores: 87
+trends rss: 10
+trends seed failed gift ideas TooManyRequestsError('The request failed: Google returned a response with code 4
+trends seed failed car accessories TooManyRequestsError('The request failed: Google returned a response with code 4
+trends seed failed gadgets TooManyRequestsError('The request failed: Google returned a response with code 4
+trends seed failed led lights TooManyRequestsError('The request failed: Google returned a response with code 4
+trends seed failed projector TooManyRequestsError('The request failed: Google returned a response with code 4
+trends seed failed phone accessories TooManyRequestsError('The request failed: Google returned a response with code 4
+trends seed failed room decor TooManyRequestsError('The request failed: Google returned a response with code 4
+trends seed failed هدايا TooManyRequestsError('The request failed: Google returned a response with code 4
+trends seed failed اكسسوارات سيارات TooManyRequestsError('The request failed: Google returned a response with code 4
+trends rising: 20
+store 123techworld.com 30
+store 16by2.com 60
+store 360gcc.store 90
+store 7hastore.com 120
+store abkeys.com 150
+store adoresand.com 180
+store ahstoreae.com 217
+store alaabta.com 247
+store alwaditoys.com 277
+store alzatecn.com 288
+store amgadgets.com 298
+store anchorcores.com 311
+store armfitstore.com 323
+store autojin.ae 353
+store babardewanelectronics.com 383
+store bayyahshop.com 413
+store blissvie.com 443
+store blue-pcb.com 473
+store citisouq.com 503
+store cronos4x4.com 533
+store cubuzzle.com 566
+store driveaurauae.store 592
+store dsmartworld.com 622
+store dubailocksmith4u.com 652
+store electrongy.com 682
+store emirationlinehub.com 702
+store esntools.com 733
+store fendatechnology.com 758
+store gameon.store 788
+store getphonery.com 818
+store giftfind.store 848
+store giftlingkheyaal.com 878
+store giftstoprint.com 908
+store global.gonoise.com 925
+store goodair.shop 933
+store hamzonemart.com 942
+store helixtechs.com 970
+store hezire.com 1003
+store hocotech.ae 1033
+store houseofchandelle.com 1063
+store jddgeneraltradingllc.com 1093
+store klugtoys.com 1124
+store kodak-uae.com 1138
+store lazal.shop 1150
+store lensers.store 1167
+store lumicouae.store 1197
+store luminamart.shop 1227
+store maxmart.ae 1257
+store melissasmadness.com 1287
+store mforbit.com 1317
+store minidore.com 1347
+store monawatch.com 1523
+store neatlystore.com 1542
+store no-commonscents.com 1574
+store nohaselections.com 1604
+store notyourtypical.shop 1634
+store orrohomedubai.com 1664
+store plumotoys.com 1694
+store promate.net 1734
+store proone.hk 1764
+store robotgcc.com 1794
+store royalgadget.shop 1824
+store saska.ae 1859
+store seeken.com 1889
+store shop.reviewai.studio 1921
+store smart-boards.com 1951
+store smartixtech.com 1981
+store smartscreens.ae 2011
+store smarttoyshub.com 2020
+store snapgad.com 2050
+store thecartalogue.net 2068
+store thecrowncart.shop 2100
+store thedynalite.com 2130
+store thra.ae 2159
+store tiptop360.com 2183
+store touchmate.net 2213
+store trendssouk.com 2246
+store urbantrolley.store 2276
+store v8chrono.com 2288
+store vsgravity.com 2297
+store wideliteofficial.com 2327
+store xaston.store 2357
+store xremotes.com 2387
+store yatyhub.com 2417
+store yaxso.com 2455
+store yellowtaguae.com 2485
+store zomiezone.com 2497
+fetch failed https://dropifygulf.com/wp-json/wc/store/v1/products?per_page=50&orderby=popularity URLError(OSError(101, 'Network is unreachable'))
+supplier best-sellers: 14

@@ -1,0 +1,567 @@
+{
+ "date": "2026-12-15T01:34+00:00",
+ "note": "Candidates need a noon price and seller check before they become picks.",
+ "candidates": [
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "G-Shock Lide Watch",
+   "cost": 44.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/g-shock-lide-watch-4324559.jpg?v=1761831918",
+   "url": "https://9039b4.myshopify.com/products/g-shock-lide-watch",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-P2110B-5ADR Women's Watch",
+     "store_price": 123.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-P2110-7ADR Women's Watch",
+     "store_price": 128.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMD-S5610BB-1DR Women's Watch",
+     "store_price": 88.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-P2110SC-4ADR Women's Watch",
+     "store_price": 124.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GBM-2100A-2BDR Men's Watch",
+     "store_price": 227.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-P2110-1ADR Women's Watch",
+     "store_price": 123.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock \"CasiOak\" GA-2100AH-6A Men's Watch",
+     "store_price": 82.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMS-S5600RT-7DR Women's Watch",
+     "store_price": 89.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GA-110CD-1A2DR Men's Watch",
+     "store_price": 99.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-S2100-1ADR Women's Watch",
+     "store_price": 94.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-S2100-7ADR Women's Watch",
+     "store_price": 94.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GM-5600UG-9ADR Men's Watch",
+     "store_price": 194.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GA-2100-4ADR Men's Watch",
+     "store_price": 92.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GD-010-1A1DR Men's Watch",
+     "store_price": 89.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GD-010-1DR Men's Watch",
+     "store_price": 89.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-P2100SR-1ADR Women's Watch",
+     "store_price": 188.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock DW-5600E-1DR Men's Watch",
+     "store_price": 84.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock DW-6900U-1DR Men's Watch",
+     "store_price": 87.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock G-5600UE-1DR Men's Watch",
+     "store_price": 92.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-S140PG-1ADR Women's Watch",
+     "store_price": 109.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-S140-7ADR Women's Watch",
+     "store_price": 100.0
+    },
+    {
+     "source": "monawatch.com new item",
+     "text": "Casio G-Shock GMA-P2100SR-7ADR Women's Watch",
+     "store_price": 107.0
+    }
+   ],
+   "score": 10.97,
+   "min_noon_price": 88,
+   "signal_count": 22
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "3-in-1 Smart Watch Set",
+   "cost": 65.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/3-in-1-smart-watch-set-1719371.png?v=1768095428",
+   "url": "https://9039b4.myshopify.com/products/3-in-1-smart-watch-set",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "armfitstore.com best-seller #1",
+     "text": "ArmFit AiPro Smart Watch"
+    },
+    {
+     "source": "armfitstore.com best-seller #2",
+     "text": "ArmFit CODE20Pro Smart Watch"
+    },
+    {
+     "source": "armfitstore.com best-seller #3",
+     "text": "ArmFit CODE26 Smart Watch"
+    },
+    {
+     "source": "armfitstore.com best-seller #6",
+     "text": "ArmFit DOME Smart Watch"
+    },
+    {
+     "source": "armfitstore.com best-seller #7",
+     "text": "ArmFit DOME2 Smart Watch"
+    },
+    {
+     "source": "armfitstore.com best-seller #8",
+     "text": "Armfit HULK Smart Watch",
+     "store_price": 149.0
+    },
+    {
+     "source": "armfitstore.com best-seller #9",
+     "text": "ArmFit HULK3 Smart Watch",
+     "store_price": 149.0
+    },
+    {
+     "source": "armfitstore.com best-seller #10",
+     "text": "ArmFit KTPro Smart Watch"
+    },
+    {
+     "source": "armfitstore.com best-seller #11",
+     "text": "Armfit Queen Smart Watch"
+    },
+    {
+     "source": "armfitstore.com best-seller #12",
+     "text": "ArmFit RUNEX GPS smart watch",
+     "store_price": 179.0
+    },
+    {
+     "source": "electrongy.com best-seller #12",
+     "text": "HiFuture AURA Smart Watch for Women’s (1.04 inch AMOLED Screen) - HSF12"
+    },
+    {
+     "source": "electrongy.com best-seller #16",
+     "text": "HiFuture EV02 Bluetooth Smart Calling Watch (1.47 Inch IPS Display) - HSSW6"
+    },
+    {
+     "source": "global.gonoise.com best-seller #9",
+     "text": "Noise ColorFit Pro 6 Smart Watch"
+    },
+    {
+     "source": "hezire.com best-seller #11",
+     "text": "H Watch Curve AMOLED Smart Watch",
+     "store_price": 199.0
+    },
+    {
+     "source": "orrohomedubai.com best-seller #20",
+     "text": "Amazfit Active Smart Watch  - Pink"
+    },
+    {
+     "source": "orrohomedubai.com best-seller #21",
+     "text": "Amazfit GTR Mini Smart Watch - Blue"
+    },
+    {
+     "source": "orrohomedubai.com best-seller #22",
+     "text": "Amazfit GTR Mini Smart Watch - Pink"
+    },
+    {
+     "source": "orrohomedubai.com best-seller #23",
+     "text": "Amazfit GTS 4 Smart Watch - Pink"
+    },
+    {
+     "source": "orrohomedubai.com best-seller #28",
+     "text": "Black Shark A3 Smart Watch 1.53 Inch Display,14 Days Regular Use Battery Life - Black"
+    },
+    {
+     "source": "royalgadget.shop best-seller #26",
+     "text": "Men Smart Watch",
+     "store_price": 80.0
+    }
+   ],
+   "score": 13.540000000000003,
+   "min_noon_price": 112,
+   "signal_count": 20
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Magnetic Car Phone Holder",
+   "cost": 35.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/image_2_00e37d52-ce9b-4236-9d52-a2c313cc9e94.jpg?v=1782820121",
+   "url": "https://9039b4.myshopify.com/products/magnetic-car-phone-holder",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "citisouq.com best-seller #9",
+     "text": "360° Rotatable Car Phone Holder",
+     "store_price": 49.99
+    },
+    {
+     "source": "driveaurauae.store best-seller #1",
+     "text": "Car Phone Holder Magnetic Cell Phone Holder DriveAura"
+    },
+    {
+     "source": "driveaurauae.store best-seller #16",
+     "text": "Magnetic Car Phone Holder, Powerful Air Vent Mount for Smartphones, Drive Aura"
+    },
+    {
+     "source": "driveaurauae.store best-seller #17",
+     "text": "Magnetic Car Phone Holder, Wireless Charger for iPhone & Samsung, Drive Aura"
+    },
+    {
+     "source": "driveaurauae.store best-seller #18",
+     "text": "Magnetic Wireless Car Charger Mount, Air Vent Phone Holder, Drive Aura"
+    },
+    {
+     "source": "driveaurauae.store best-seller #22",
+     "text": "Strongest Magnet Air Vent Mount, MagSafe Car Phone Holder, Drive Aura"
+    },
+    {
+     "source": "hocotech.ae best-seller #12",
+     "text": "CA201 Smart Electric Car Phone Holder",
+     "store_price": 55.0
+    },
+    {
+     "source": "hocotech.ae best-seller #16",
+     "text": "CA74 Universe Air Outlet Magnetic Car Holder",
+     "store_price": 25.0
+    },
+    {
+     "source": "hocotech.ae best-seller #17",
+     "text": "CA79 Central Console Magnetic Car Holder",
+     "store_price": 15.0
+    },
+    {
+     "source": "hocotech.ae best-seller #18",
+     "text": "CA81 Air Vent Magnetic Car Holder",
+     "store_price": 15.0
+    },
+    {
+     "source": "thecartalogue.net best-seller #2",
+     "text": "360° Rotatable Car Phone Holder",
+     "store_price": 65.0
+    },
+    {
+     "source": "thecartalogue.net best-seller #6",
+     "text": "Car Drink Expander Holder",
+     "store_price": 20.0
+    },
+    {
+     "source": "yaxso.com best-seller #5",
+     "text": "15W Wireless Charging Magnetic Car Phone Mount",
+     "store_price": 114.99
+    }
+   ],
+   "score": 8.07,
+   "min_noon_price": 77,
+   "signal_count": 13
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "F1 LED Rear Light",
+   "cost": 7820.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/1934249.jpg?v=1793275051",
+   "url": "https://9039b4.myshopify.com/products/f1-led-rear-light",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "alaabta.com best-seller #24",
+     "text": "LED Flat Panel Ceiling Light - Alaabta",
+     "store_price": 16.16
+    },
+    {
+     "source": "citisouq.com best-seller #28",
+     "text": "Citi Souq LED Light Therapy Mask",
+     "store_price": 149.99
+    },
+    {
+     "source": "cronos4x4.com best-seller #2",
+     "text": "2pcs LED Brake Light For Toyota FJ Cruiser",
+     "store_price": 28.0
+    },
+    {
+     "source": "lumicouae.store best-seller #7",
+     "text": "Dynamic rotating LED projector light",
+     "store_price": 99.98
+    },
+    {
+     "source": "thedynalite.com best-seller #1",
+     "text": "12W LED Wall Light (DL-2354)",
+     "store_price": 0.0
+    },
+    {
+     "source": "thedynalite.com best-seller #3",
+     "text": "18W Premium LED Panel Light",
+     "store_price": 0.0
+    },
+    {
+     "source": "thedynalite.com best-seller #4",
+     "text": "24W Premium Round LED Panel Light",
+     "store_price": 0.0
+    },
+    {
+     "source": "thedynalite.com best-seller #5",
+     "text": "30W Dyna-Glo LED Down Light",
+     "store_price": 0.0
+    },
+    {
+     "source": "thedynalite.com best-seller #17",
+     "text": "Dynalite T8 LED Tube Light (2FT & 4FT)",
+     "store_price": 0.0
+    },
+    {
+     "source": "yaxso.com best-seller #1",
+     "text": "10-inch LED Fill Light Desktop Multi-function Video Recording",
+     "store_price": 129.99
+    }
+   ],
+   "score": 5.02,
+   "min_noon_price": 9236,
+   "signal_count": 10
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Amp Dual USB Car Charger",
+   "cost": 29.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/amp-dual-usb-car-charger-277126.jpg?v=1730156886",
+   "url": "https://9039b4.myshopify.com/products/amp-dual-usb-car-charger",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "helixtechs.com best-seller #15",
+     "text": "HELIX Dual USB-C Ultra Fast Car Charger – Ultra Durable 66W PD Adapter for 12V/24V Vehicles - HELIDRIVE-66W",
+     "store_price": 129.99
+    },
+    {
+     "source": "promate.net new item",
+     "text": "240W High-Power Car Charger with Dual USB-C PD 3.1, USB-A & RGB LED",
+     "store_price": 119.2
+    },
+    {
+     "source": "seeken.com best-seller #2",
+     "text": "2.4A Dual USB Adapter",
+     "store_price": 29.0
+    },
+    {
+     "source": "seeken.com best-seller #3",
+     "text": "2.4A Dual USB-A Wall Charger With  USB-A to USB-C Cable",
+     "store_price": 35.0
+    },
+    {
+     "source": "seeken.com best-seller #4",
+     "text": "2.4A Dual USB-A Wall Charger With USB-A to Lightning Cable",
+     "store_price": 37.0
+    },
+    {
+     "source": "seeken.com best-seller #5",
+     "text": "20W Dual USB-C PD Charger",
+     "store_price": 38.0
+    },
+    {
+     "source": "seeken.com best-seller #12",
+     "text": "3.1A Dual USB-A Charger with 1meter USB-A to Lightning Cable",
+     "store_price": 35.0
+    },
+    {
+     "source": "seeken.com best-seller #13",
+     "text": "3.1A Dual USB-A Charger with 1meter USB-A to USB-C Cable",
+     "store_price": 32.0
+    },
+    {
+     "source": "seeken.com best-seller #20",
+     "text": "45W Dual USB-C (PD) Fast Charger",
+     "store_price": 79.0
+    }
+   ],
+   "score": 5.199999999999999,
+   "min_noon_price": 70,
+   "signal_count": 9
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Veyes - Reed Diffuser",
+   "cost": 42.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/veyes-reed-diffuser-original-875212.jpg?v=1744011271",
+   "url": "https://9039b4.myshopify.com/products/royal-secret-extranet-perfume-original-1",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "houseofchandelle.com best-seller #1",
+     "text": "Amber Oud Imperial – Oud Reed Diffuser",
+     "store_price": 149.0
+    },
+    {
+     "source": "houseofchandelle.com best-seller #2",
+     "text": "Amethyst Lavender Rose – Floral Reed Diffuser",
+     "store_price": 149.0
+    },
+    {
+     "source": "houseofchandelle.com best-seller #10",
+     "text": "Emerald Hammam – Spa Reed Diffuser",
+     "store_price": 149.0
+    },
+    {
+     "source": "houseofchandelle.com best-seller #23",
+     "text": "Jade Verbena – Citrus Reed Diffuser",
+     "store_price": 149.0
+    },
+    {
+     "source": "houseofchandelle.com best-seller #24",
+     "text": "Jasper Patchouli Rose – Wood Reed Diffuser",
+     "store_price": 149.0
+    },
+    {
+     "source": "no-commonscents.com best-seller #5",
+     "text": "Disruptive Aunty Reed Diffuser Refill - 200ml",
+     "store_price": 135.0
+    },
+    {
+     "source": "no-commonscents.com best-seller #17",
+     "text": "Jewel of The Night Reed Diffuser Refill - 200ml"
+    },
+    {
+     "source": "no-commonscents.com best-seller #25",
+     "text": "Ruh Al Ward Reed Diffuser Refill - 200ml"
+    }
+   ],
+   "score": 3.9099999999999993,
+   "min_noon_price": 85,
+   "signal_count": 8
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Smart Home Sensor",
+   "cost": 82.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/smart-home-sensor-6516275.jpg?v=1768656801",
+   "url": "https://9039b4.myshopify.com/products/smart-home-sensor",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "lumicouae.store best-seller #9",
+     "text": "Free Smart+ Door Sensor",
+     "store_price": 88.0
+    },
+    {
+     "source": "lumicouae.store best-seller #10",
+     "text": "Free Smart+ Hand Sensor",
+     "store_price": 88.0
+    },
+    {
+     "source": "lumicouae.store best-seller #11",
+     "text": "Free Smart+ Motion Sensor",
+     "store_price": 88.0
+    },
+    {
+     "source": "lumicouae.store best-seller #12",
+     "text": "Free Smart+ Sensor",
+     "store_price": 88.0
+    },
+    {
+     "source": "lumicouae.store best-seller #19",
+     "text": "Lumico Smart+ Sensor",
+     "store_price": 14.99
+    },
+    {
+     "source": "lumicouae.store best-seller #23",
+     "text": "Smart+ Door Sensor",
+     "store_price": 78.0
+    },
+    {
+     "source": "lumicouae.store best-seller #30",
+     "text": "Smart+ Hand Sensor",
+     "store_price": 89.0
+    }
+   ],
+   "score": 5.41,
+   "min_noon_price": 132,
+   "signal_count": 7
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Dashboard Phone Holder for Car",
+   "cost": 76.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/71SoJSLd_JL._AC_SL1500.jpg?v=1778762703",
+   "url": "https://9039b4.myshopify.com/products/dashboard-phone-holder-for-car",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "7hastore.com best-seller #6",
+     "text": "Car Phone Holder Car Mount, [Upgraded 4-in-1 Dashboard/Air Vent/Windscreen"
+    },
+    {
+     "source": "anchorcores.com best-seller #4",
+     "text": "Anchor Cores™ Car Dashboard Tablet Holder Mounts.",
+     "store_price": 115.9
+    },
+    {
+     "source": "autojin.ae best-seller #22",
+     "text": "Car Phone Holder, Car Mount Long Arm Mobile Holder For Dashboard & Windshield - Compatible With All Smartphones",
+     "store_price": 24.99
+    },
+    {
+     "source": "autojin.ae best-seller #23",
+     "text": "Car Phone Holder, Car Mount Mobile Holder For Dashboard & Windshield - Compatible With All Smartphones - Style-2",
+     "store_price": 19.99
+    },
+    {
+     "source": "hocotech.ae best-seller #14",
+     "text": "CA53 Intelligent Dashboard in-car Holder",
+     "store_price": 25.0
+    },
+    {
+     "source": "yaxso.com best-seller #20",
+     "text": "360° Car Dashboard Phone Holder for 4–6.7 Inch Phones",
+     "store_price": 69.99
+    },
+    {
+     "source": "yaxso.com best-seller #22",
+     "text": "360° Rotating Non-Slip Dashboard Phone Holder",
+     "store_price": 64.99
+    }
+   ],
+   "score": 4.62,
+   "min_noon_price": 125,
+   "signal_count": 7
+  }
+ ]
+}
