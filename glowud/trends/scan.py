@@ -371,7 +371,7 @@ def main():
     signals = trends_rss() + trends_rising() + competitor_signals(stores) + supplier_bestsellers(index)
     cands = {}
     for sig in signals:
-        if has_any(sig['text'], BRANDS):
+        if has_any(sig['text'], BRANDS) or has_any(sig['text'], BLOCK):
             continue
         m = matcher.match(sig['text'])
         if not m:
@@ -395,7 +395,18 @@ def main():
     rows = rows[: CFG['max_candidates']]
     for r in rows:
         seen[r['url']] = NOW.date().isoformat()
-    (OUT / 'shortlist.json').write_text(json.dumps({
+        r['found'] = NOW.date().isoformat()
+    # Keep unchecked candidates for a week, so a missed noon check is not lost.
+    # The noon check writes checked.json on the data branch.
+    checked_path = OUT / 'checked.json'
+    checked = json.loads(checked_path.read_text()) if checked_path.exists() else {}
+    old_path = OUT / 'shortlist.json'
+    old = json.loads(old_path.read_text()).get('candidates', []) if old_path.exists() else []
+    cutoff = (NOW - timedelta(days=7)).date().isoformat()
+    keep = [c for c in old if c.get('found', '') >= cutoff and c['url'] not in checked
+            and c['url'] not in {r['url'] for r in rows}]
+    rows = keep + rows
+    old_path.write_text(json.dumps({
         'date': NOW.isoformat(timespec='minutes'),
         'note': 'Candidates need a noon price and seller check before they become picks.',
         'candidates': rows,
