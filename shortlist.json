@@ -1,410 +1,309 @@
 {
- "date": "2026-12-15T01:46+00:00",
+ "date": "2026-12-15T01:55+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
  "candidates": [
   {
-   "supplier": "Zambeel (UAE stock)",
-   "title": "Compact Fast Charging Power Bank",
-   "cost": 33.0,
-   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/compact-fast-charging-power-bank-266187.jpg?v=1733398640",
-   "url": "https://9039b4.myshopify.com/products/compact-fast-charging-power-bank",
-   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "supplier": "Dropify Gulf",
+   "title": "Electric Portable Water Dispenser Pump",
+   "cost": 15.0,
+   "photo": "https://dropifygulf.com/wp-content/uploads/2026/11/Gemini_Generated_Image_e1zi74e1zi74e1zi.jpg",
+   "url": "https://dropifygulf.com/product/electric-portable-water-dispenser-pump/",
+   "delivery_days": "1-3 days (Dropify UAE stock)",
    "signals": [
     {
-     "source": "bayyahshop.com best-seller #5",
-     "text": "240W 4-in-1 Fast Charging Cable",
-     "store_price": 65.99,
-     "match": 0.73
-    },
-    {
-     "source": "hocotech.ae best-seller #19",
-     "text": "CA85 Ultra-fast Magnetic Wireless Charging Car Holder",
-     "store_price": 65.0,
-     "match": 0.5
-    },
-    {
-     "source": "minidore.com best-seller #9",
-     "text": "4-in-1 USB Fast Charging Cable - 240W",
+     "source": "ahstoreae.com best-seller #8",
+     "text": "Automatic Water Dispenser Water Pump",
      "store_price": 79.99,
-     "match": 0.65
+     "match": 0.82
     },
     {
-     "source": "saska.ae best-seller #7",
-     "text": "10000mAh Power Bank – 22.5W Fast Charging Compact Portable Charger with Built-in Safety Features by Powerology",
-     "store_price": 69.0,
-     "match": 0.64
-    },
-    {
-     "source": "touchmate.net best-seller #14",
-     "text": "<i>BATMAN</i> Type-C Fast Charging Cable | SKU : BM-USB1C",
-     "store_price": 20.0,
-     "match": 0.73
-    },
-    {
-     "source": "touchmate.net best-seller #15",
-     "text": "<i>BATMAN</i> Type-C Fast Charging Cable | SKU : BM-USB2C",
-     "store_price": 30.0,
-     "match": 0.73
-    },
-    {
-     "source": "touchmate.net best-seller #17",
-     "text": "<i>BATMAN</i> Type-C to Type-C PD Fast Charging Cable  | SKU : BM-USB100C",
-     "store_price": 45.0,
-     "match": 0.73
-    },
-    {
-     "source": "touchmate.net best-seller #18",
-     "text": "<i>BATMAN</i> Type-C to Type-C PD Fast Charging Cable | SKU : BM-USB60C",
-     "store_price": 35.0,
-     "match": 0.73
-    }
-   ],
-   "score": 5.4399999999999995,
-   "min_noon_price": 75,
-   "signal_count": 5
-  },
-  {
-   "supplier": "Zambeel (UAE stock)",
-   "title": "Dual Lens Camera ©",
-   "cost": 129.0,
-   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/dual-lens-camera-112337.png?v=1762179175",
-   "url": "https://9039b4.myshopify.com/products/dual-lens-camera",
-   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
-   "signals": [
-    {
-     "source": "360gcc.store best-seller #4",
-     "text": "4k HD Dual Camera Drone",
-     "match": 0.73
-    },
-    {
-     "source": "hocotech.ae best-seller #29",
-     "text": "DV200 Dual Lens Children Printing Camera (Pink, Orange Color)",
-     "store_price": 260.0,
-     "match": 0.76
-    },
-    {
-     "source": "smart-boards.com best-seller #15",
-     "text": "AISPEECH C60 AI Dual-Lens Tracking Camera – C60",
-     "store_price": 0.0,
-     "match": 0.75
-    },
-    {
-     "source": "smartscreens.ae best-seller #19",
-     "text": "AISPEECH C60 AI Dual-Lens Conference Camera",
-     "store_price": 0.0,
+     "source": "snapgad.com best-seller #22",
+     "text": "Electric Portable Water Dispenser Pump",
+     "store_price": 55.99,
      "match": 1.0
     },
     {
-     "source": "Dropify best-seller #14",
-     "text": "4k HD Dual Camera Drone",
-     "match": 0.73
-    }
-   ],
-   "score": 3.97,
-   "min_noon_price": 188,
-   "signal_count": 5
-  },
-  {
-   "supplier": "Zambeel (UAE stock)",
-   "title": "Mini Oud Incense Burner",
-   "cost": 38.0,
-   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/mini-oud-incense-burner-2702487.png?v=1760687056",
-   "url": "https://9039b4.myshopify.com/products/mini-oud-incense-burner",
-   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
-   "signals": [
-    {
-     "source": "7hastore.com best-seller #5",
-     "text": "Bakhoor Burner, Electric Oud Incense, Aroma Diffuser with long lasting battery, Usb Rechargeable",
-     "match": 0.6
-    },
-    {
-     "source": "7hastore.com best-seller #18",
-     "text": "Electric Bakhoor Burner With Comb, Portable Electric Oud Incense, Long Lasting Battery",
-     "match": 0.67
-    },
-    {
-     "source": "7hastore.com best-seller #20",
-     "text": "Generic Black Hanging Clothes Organizer with Hooks and Built-In Oud Incense Bakhoor Burner",
-     "match": 0.57
-    },
-    {
-     "source": "nohaselections.com best-seller #14",
-     "text": "Arabic Oud Burner",
-     "store_price": 159.0,
-     "match": 0.64
-    },
-    {
-     "source": "nohaselections.com best-seller #15",
-     "text": "Arabic Oud Burner",
-     "store_price": 320.0,
-     "match": 0.64
-    },
-    {
-     "source": "nohaselections.com best-seller #16",
-     "text": "Arabic oud burner set",
-     "store_price": 165.0,
-     "match": 0.64
-    },
-    {
-     "source": "saska.ae best-seller #28",
-     "text": "2-in-1 Electric Bakhoor Burner for Charcoal & Oud – Portable Electric Mabkhara Incense Burner (B39)",
-     "match": 0.8
-    },
-    {
-     "source": "thra.ae best-seller #15",
-     "text": "Mini Oud Cambodian Set",
-     "store_price": 35.0,
-     "match": 0.7
-    }
-   ],
-   "score": 5.260000000000001,
-   "min_noon_price": 80,
-   "signal_count": 4
-  },
-  {
-   "supplier": "Zambeel (UAE stock)",
-   "title": "Men Stainless Steel Smart Watch",
-   "cost": 63.0,
-   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/men-stainless-steel-smart-watch-334164.jpg?v=1724330514",
-   "url": "https://9039b4.myshopify.com/products/golden-watch-steel-band",
-   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
-   "signals": [
-    {
-     "source": "electrongy.com best-seller #22",
-     "text": "HiFuture FutureFit Aix Stainless Steel Smart Watch (Gorilla Glass) - HSSW2",
-     "match": 0.78
-    },
-    {
-     "source": "electrongy.com best-seller #23",
-     "text": "HiFuture FutureFit Apex Stainless Steel Smart Watch (2.04 Inch Display) - HSSW3",
-     "match": 0.87
-    },
-    {
-     "source": "monawatch.com best-seller #3",
-     "text": "Al Fajr Classic Lady WF-14RS  Digital Dial Stainless Steel Women Watch",
-     "store_price": 139.0,
-     "match": 0.59
-    },
-    {
-     "source": "monawatch.com best-seller #4",
-     "text": "Al Fajr Classic Lady WF-14S Digital Dial Stainless Steel Women's Watch",
-     "store_price": 139.0,
-     "match": 0.59
-    },
-    {
-     "source": "monawatch.com best-seller #5",
-     "text": "Al Fajr Classic WL-08S Digital Dial Stainless Steel Men's Watch",
-     "store_price": 109.0,
-     "match": 0.59
-    },
-    {
-     "source": "monawatch.com best-seller #6",
-     "text": "Al Fajr Classic WS-06 Digital Dial Stainless Steel Men's Watch",
-     "store_price": 129.0,
-     "match": 0.59
-    },
-    {
-     "source": "wideliteofficial.com best-seller #15",
-     "text": "Stainless Steel Chopping Board",
-     "store_price": 17.99,
-     "match": 0.65
-    },
-    {
-     "source": "yatyhub.com best-seller #3",
-     "text": "304 Stainless-Steel Cup Washer & Sink Drainer",
-     "store_price": 699.9,
-     "match": 0.6
-    }
-   ],
-   "score": 5.26,
-   "min_noon_price": 110,
-   "signal_count": 4
-  },
-  {
-   "supplier": "Zambeel (UAE stock)",
-   "title": "Portable Electric Callus Remover",
-   "cost": 58.0,
-   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/portable-electric-callus-remover-1814473.jpg?v=1761119254",
-   "url": "https://9039b4.myshopify.com/products/multifunctional-ultrasonic-skin-scrubber",
-   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
-   "signals": [
-    {
-     "source": "360gcc.store best-seller #20",
-     "text": "Electric Callus Remover",
-     "store_price": 70.0,
-     "match": 0.97
-    },
-    {
-     "source": "ahstoreae.com best-seller #14",
-     "text": "Electric Pedicure Foot File Callus Remover",
-     "store_price": 79.99,
-     "match": 0.68
-    },
-    {
-     "source": "mforbit.com best-seller #17",
-     "text": "Electric Pedicure Foot File & Callus Remover — Rechargeable 2-Speed Foot Care Device",
-     "store_price": 49.99,
-     "match": 0.55
-    },
-    {
-     "source": "Dropify best-seller #1",
-     "text": "Rechargeable Electric Pedi Foot Filer – Effective Callus Remover for Soft, Smooth Feet",
-     "match": 0.71
-    },
-    {
-     "source": "Dropify best-seller #8",
-     "text": "Electric Pedicure Foot File Callus Remover",
-     "match": 0.68
-    },
-    {
-     "source": "Dropify best-seller #12",
-     "text": "Electric Foot Callus Remover",
-     "match": 0.82
-    }
-   ],
-   "score": 4.41,
-   "min_noon_price": 104,
-   "signal_count": 4
-  },
-  {
-   "supplier": "Zambeel (UAE stock)",
-   "title": "South moon - Bee Venom",
-   "cost": 28.0,
-   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/south-moon-bee-venom-770118.jpg?v=1741205672",
-   "url": "https://9039b4.myshopify.com/products/south-moon-bee-venom",
-   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
-   "signals": [
-    {
-     "source": "ahstoreae.com best-seller #9",
-     "text": "Bee Venom Skin Treatment Cream",
-     "store_price": 79.99,
-     "match": 0.64
-    },
-    {
-     "source": "ahstoreae.com best-seller #10",
-     "text": "Botox Bee Venom Wrinkle Cream",
-     "store_price": 69.99,
-     "match": 0.85
-    },
-    {
-     "source": "bayyahshop.com best-seller #15",
-     "text": "Botox Bee Venom Cream",
-     "store_price": 58.99,
-     "match": 0.85
-    },
-    {
-     "source": "thecrowncart.shop best-seller #27",
-     "text": "OUHOE Bee Venom Botox Wrinkle Cream 20g - Nature's Anti-Aging Solution - Collagen-Boosting Face Cream UAE",
-     "store_price": 59.0,
-     "match": 0.5
-    },
-    {
-     "source": "trendssouk.com best-seller #3",
-     "text": "Bee Venom - Nasal Inhaler for Prostate Wellness",
-     "store_price": 59.0,
-     "match": 0.6
-    },
-    {
-     "source": "trendssouk.com new item",
-     "text": "Bee Venom - Nasal Inhaler for Prostate Wellness",
-     "store_price": 59.0,
-     "match": 0.6
-    }
-   ],
-   "score": 4.04,
-   "min_noon_price": 69,
-   "signal_count": 4
-  },
-  {
-   "supplier": "Zambeel (UAE stock)",
-   "title": "Car Seat Cushion",
-   "cost": 42.0,
-   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/car-seat-cushion-4895633.jpg?v=1764258489",
-   "url": "https://9039b4.myshopify.com/products/car-seat-cushion",
-   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
-   "signals": [
-    {
-     "source": "amgadgets.com best-seller #5",
-     "text": "Car Seat Gap Filler & Storage Organizer",
-     "store_price": 25.99,
-     "match": 0.7
-    },
-    {
-     "source": "driveaurauae.store best-seller #23",
-     "text": "Summer Cooling Seat Cushion, Drive Aura",
-     "match": 0.66
-    },
-    {
-     "source": "getphonery.com best-seller #4",
-     "text": "Foldable Heated Seat Cushion",
-     "store_price": 49.87,
-     "match": 0.62
-    },
-    {
-     "source": "getphonery.com best-seller #17",
-     "text": "Phonery Aero ® Inflatable Seat Cushions",
-     "store_price": 39.87,
-     "match": 0.69
-    },
-    {
-     "source": "getphonery.com best-seller #25",
-     "text": "Phonery AirGlide ® Cooling Car Seat Cover",
-     "store_price": 39.87,
-     "match": 0.54
-    },
-    {
-     "source": "lensers.store best-seller #4",
-     "text": "Car Seat Gap Filler",
-     "store_price": 59.0,
-     "match": 0.7
-    }
-   ],
-   "score": 3.91,
-   "min_noon_price": 85,
-   "signal_count": 4
-  },
-  {
-   "supplier": "Zambeel (UAE stock)",
-   "title": "USB Star Moon Projector",
-   "cost": 47.0,
-   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/81-csY_RmiL._AC_SL1500.jpg?v=1793880520",
-   "url": "https://9039b4.myshopify.com/products/usb-star-moon-projector",
-   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
-   "signals": [
-    {
-     "source": "ahstoreae.com best-seller #17",
-     "text": "HD Moon & Star Roof light projector",
-     "store_price": 109.99,
-     "match": 0.87
-    },
-    {
-     "source": "alzatecn.com best-seller #1",
-     "text": "2-in-1 USB Star Projector and Night Light",
-     "store_price": 6.8,
-     "match": 0.76
-    },
-    {
-     "source": "alzatecn.com best-seller #8",
-     "text": "USB Star Projector with Adjustable Light Pattern",
-     "store_price": 19.07,
+     "source": "urbantrolley.store best-seller #11",
+     "text": "Electric Nursing Pump",
+     "store_price": 110.0,
      "match": 0.58
     },
     {
-     "source": "lumicouae.store best-seller #13",
-     "text": "Galaxy Star Projector USB Night Light",
-     "store_price": 99.99,
-     "match": 0.61
-    },
-    {
-     "source": "trendssouk.com best-seller #10",
-     "text": "Galaxy Star Projector | USB Night Light",
-     "store_price": 89.99,
-     "match": 0.61
+     "source": "Dropify best-seller #16",
+     "text": "Electric Portable Water Dispenser Pump",
+     "match": 1.0
     }
    ],
-   "score": 3.4299999999999997,
+   "score": 3.4,
+   "min_noon_price": 53,
+   "signal_count": 4,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Electric Mini Water Gun Toy",
+   "cost": 47.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/Electric_Water_Gun_Toy-10.jpg?v=1790770268",
+   "url": "https://9039b4.myshopify.com/products/electric-water-gun-toy-1",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "360gcc.store best-seller #23",
+     "text": "Electric Water Gun",
+     "store_price": 96.0,
+     "match": 0.87
+    },
+    {
+     "source": "emirationlinehub.com best-seller #18",
+     "text": "Tiger Shark Electric Water Gun",
+     "store_price": 110.0,
+     "match": 0.52
+    },
+    {
+     "source": "smarttoyshub.com best-seller #2",
+     "text": "Electric Water Gun for Kids & Adults",
+     "store_price": 75.0,
+     "match": 0.66
+    },
+    {
+     "source": "snapgad.com best-seller #23",
+     "text": "Electric Water Gun for Kids & Adults",
+     "store_price": 99.99,
+     "match": 0.66
+    }
+   ],
+   "score": 2.7100000000000004,
    "min_noon_price": 91,
-   "signal_count": 4
+   "signal_count": 4,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Portable Electric Coffee Grinder",
+   "cost": 79.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/41BfnhOUp1L._AC.jpg?v=1785404324",
+   "url": "https://9039b4.myshopify.com/products/portable-electric-coffee-grinder",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "ahstoreae.com best-seller #1",
+     "text": "4 In 1 Electric Wireless Grinder",
+     "store_price": 99.99,
+     "match": 0.75
+    },
+    {
+     "source": "bayyahshop.com best-seller #27",
+     "text": "Electric Mixer Silver Crest with Meat Grinder",
+     "store_price": 85.0,
+     "match": 0.78
+    },
+    {
+     "source": "snapgad.com best-seller #21",
+     "text": "Electric Nail Grinder",
+     "store_price": 65.5,
+     "match": 0.64
+    },
+    {
+     "source": "wideliteofficial.com best-seller #16",
+     "text": "Widelite Compact Smart Electric Food Grinder",
+     "match": 0.52
+    }
+   ],
+   "score": 2.69,
+   "min_noon_price": 129,
+   "signal_count": 4,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "True Wireless Earbuds",
+   "cost": 72.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/true-wireless-earbuds-772762.jpg?v=1730574749",
+   "url": "https://9039b4.myshopify.com/products/true-wireless-earbuds",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "electrongy.com best-seller #15",
+     "text": "HiFuture ColorBuds2 True Wireless Earbuds - HEC2",
+     "match": 1.0
+    },
+    {
+     "source": "electrongy.com best-seller #20",
+     "text": "HiFuture FlyBuds 3 True Wireless Earbuds - HEF3",
+     "match": 1.0
+    },
+    {
+     "source": "orrohomedubai.com best-seller #5",
+     "text": "1More EO007 Neo True Wireless Earbuds - White",
+     "match": 1.0
+    },
+    {
+     "source": "smartixtech.com best-seller #14",
+     "text": "Buds U - Slim Semi-In-Ear True Wireless Earbuds",
+     "store_price": 149.0,
+     "match": 0.68
+    }
+   ],
+   "score": 3.68,
+   "min_noon_price": 120,
+   "signal_count": 3,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Portable Multi-Function Car Jump Starter ©",
+   "cost": 237.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/portable-multi-function-car-jump-starter-c-7018528.jpg?v=1760598343",
+   "url": "https://9039b4.myshopify.com/products/portable-multi-function-car-jump-starter-©",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "esntools.com best-seller #17",
+     "text": "DEWALT 2000 Peak Amp Jump Starter & Portable Power Station – 500W Inverter + 120 PSI Air Compressor (DXAEPS14)",
+     "store_price": 199.99,
+     "match": 0.6
+    },
+    {
+     "source": "esntools.com best-seller #23",
+     "text": "DEWALT DXAEJ14 1600 Peak Amp Jump Starter with 120 PSI Air Inflator",
+     "store_price": 155.0,
+     "match": 0.71
+    },
+    {
+     "source": "esntools.com best-seller #24",
+     "text": "DeWALT DXAELJ16 1600 Peak Amp Lithium Jump Starter + USB Power Bank (12V Booster Pack)",
+     "store_price": 150.0,
+     "match": 0.55
+    },
+    {
+     "source": "esntools.com best-seller #25",
+     "text": "DeWALT DXAELJ25 2500 Peak Amp Lithium Jump Starter + USB-C Power Bank (60W PD Output)",
+     "store_price": 180.0,
+     "match": 0.54
+    },
+    {
+     "source": "promate.net best-seller #23",
+     "text": "1200A/12V High-Capacity Jump Starter 150PSI Air Compressor with 12000mAh Power bank & Flashlight",
+     "store_price": 219.99,
+     "match": 0.51
+    },
+    {
+     "source": "saska.ae best-seller #24",
+     "text": "2 in 1 Jump Starter with Tire Pump S03-L",
+     "store_price": 259.0,
+     "match": 0.71
+    }
+   ],
+   "score": 3.62,
+   "min_noon_price": 315,
+   "signal_count": 3,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Oraimo - ANC Wireless Earbuds (Original) ©",
+   "cost": 178.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/oraimo-anc-wireless-earbuds-original-624453.webp?v=1741205502",
+   "url": "https://9039b4.myshopify.com/products/oramio-anc-wireless-earbuds-original",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "orrohomedubai.com best-seller #8",
+     "text": "1MORE EVO EH902 ANC Wireless Earbuds - Black",
+     "match": 0.92
+    },
+    {
+     "source": "orrohomedubai.com best-seller #9",
+     "text": "1MORE EVO EH902 ANC Wireless Earbuds - White",
+     "match": 0.92
+    },
+    {
+     "source": "smartixtech.com best-seller #20",
+     "text": "Immerse Pro Premium ANC Wireless  Headphone",
+     "store_price": 299.0,
+     "match": 0.63
+    },
+    {
+     "source": "xaston.store best-seller #6",
+     "text": "XASTON ANC + ENC EARBUDS AITO NB70   (TDRA CERTIFIED)",
+     "store_price": 79.0,
+     "match": 0.89
+    }
+   ],
+   "score": 3.3600000000000003,
+   "min_noon_price": 245,
+   "signal_count": 3,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Car Windshield Sun Shade",
+   "cost": 31.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/car-windshield-sun-shade-826066.jpg?v=1717145552",
+   "url": "https://9039b4.myshopify.com/products/car-windshield-sun-shade",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "360gcc.store best-seller #13",
+     "text": "Car Windshield Sun Shade",
+     "store_price": 80.0,
+     "match": 1.0
+    },
+    {
+     "source": "minidore.com best-seller #24",
+     "text": "Car Windshield Sun Shade",
+     "store_price": 69.99,
+     "match": 1.0
+    },
+    {
+     "source": "thecartalogue.net best-seller #8",
+     "text": "Car Windshield Sun Shade",
+     "store_price": 69.99,
+     "match": 1.0
+    }
+   ],
+   "score": 3.0,
+   "min_noon_price": 72,
+   "signal_count": 3,
+   "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Rose Gift Box",
+   "cost": 67.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/rose-gift-box-2294275.jpg?v=1769641932",
+   "url": "https://9039b4.myshopify.com/products/rose-gift-box",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "ahstoreae.com best-seller #20",
+     "text": "Luxury Rose Gold & Matte Black Men's Wristwatch – Premium Silicone Strap, Date Display & Gift Box",
+     "store_price": 149.99,
+     "match": 0.6
+    },
+    {
+     "source": "ahstoreae.com new item",
+     "text": "Luxury Rose Gold & Matte Black Men's Wristwatch – Premium Silicone Strap, Date Display & Gift Box",
+     "store_price": 149.99,
+     "match": 0.6
+    },
+    {
+     "source": "cubuzzle.com best-seller #12",
+     "text": "Cubuzzle Gift Box",
+     "store_price": 150.0,
+     "match": 0.75
+    },
+    {
+     "source": "yellowtaguae.com best-seller #26",
+     "text": "Christmas Gift Box",
+     "store_price": 451.0,
+     "match": 0.55
+    }
+   ],
+   "score": 2.5,
+   "min_noon_price": 115,
+   "signal_count": 3,
+   "found": "2026-12-15"
   }
  ]
 }

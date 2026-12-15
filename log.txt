@@ -1,9 +1,8 @@
 zambeel uae items: 9457
 dropify items: 236
-allowed supplier items: 2203
+allowed supplier items: 2161
 trends rss: 10
-trends seed failed gift ideas TooManyRequestsError('The request failed: Google returned a response with code 4
-trends rising: 17
+trends rising: 41
 store 123techworld.com 30
 store 16by2.com 60
 store 360gcc.store 90
