@@ -52,7 +52,7 @@
  },
  "noon_fee": 0.15,
  "min_profit": 30,
- "min_match": 0.5,
+ "min_match": 0.55,
  "max_candidates": 8,
  "wow_words": [
   "led",
@@ -259,7 +259,17 @@
   "beauty",
   "slimming",
   "garbage",
-  "laundry"
+  "laundry",
+  "grinder",
+  "pump",
+  "dispenser",
+  "jump starter",
+  "mixer",
+  "nail",
+  "nursing",
+  "sun shade",
+  "sunshade",
+  "windshield"
  ],
  "brand_words": [
   "apple",
@@ -335,7 +345,15 @@
   "citi souq",
   "anchor cores",
   "kodak",
-  "noise"
+  "noise",
+  "dewalt",
+  "oraimo",
+  "1more",
+  "hifuture",
+  "widelite",
+  "xaston",
+  "silver crest",
+  "silvercrest"
  ],
  "stopwords": [
   "the",
