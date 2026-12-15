@@ -27,8 +27,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: glowud/trends
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,17 +34,18 @@ jobs:
         run: pip install --quiet pytrends pandas
       - name: Load previous results
         run: |
-          git fetch --depth 1 origin glowud-trends-data && \
-            git worktree add data FETCH_HEAD || mkdir -p data
+          if git fetch --depth 1 origin glowud-trends-data; then
+            git worktree add -B glowud-trends-data data FETCH_HEAD
+          else
+            git worktree add --orphan -b glowud-trends-data data
+          fi
       - name: Scan
         run: python glowud/trends/scan.py data
       - name: Save results
         run: |
           cd data
-          [ -d .git ] || [ -f .git ] || { git init -q -b glowud-trends-data; git remote add origin "$(git -C .. remote get-url origin)"; }
           git config user.name "glowud-bot"
           git config user.email "glowud-bot@users.noreply.github.com"
-          git checkout -q -B glowud-trends-data
           git add -A
           git commit -qm "chore: trend scan $(date -u +%F)" || exit 0
           git push -q origin HEAD:glowud-trends-data
