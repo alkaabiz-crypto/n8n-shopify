@@ -9,14 +9,11 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # Yellow Vibes handheld camera (Temu UAE local 609632940602002). Raw upscales to review, plus a cutout of the main shot.
-    'yv-1-up': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', False, None),
-    'yv-2-up': ('21196c2a890/02f02460-a919-48a6-a5b7-591127f1d4ff_1254x1254.jpeg.format.jpg', False, None),
-    'yv-3-up': ('21196c2a890/ea1910b1-fd2f-424f-b5ad-9faccf72f4b6_1300x1300.jpeg.format.jpg', False, None),
-    'yv-4-up': ('21196c2a890/7c782f14-8988-41ca-b066-911f15f790cf_1300x1300.jpeg.format.jpg', False, None),
-    'yv-5-up': ('21196c2a890/6efe09da-2dfd-4efe-b29f-b805a5fc2415_1300x1300.jpeg.format.jpg', False, None),
-    'yv-6-up': ('21196c2a890/6359bc4b-2385-4630-91fe-0101edfcb016_1300x1300.jpeg.format.jpg', False, None),
-    'yv-cam': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (100, 0, 600, 1150)),
+    # Star-seller handheld camera (Temu 606538567676052), product on a light background.
+    'hc-cam': ('https://img.kwcdn.com/product/fancy/2c70cf13-65a2-44c4-a835-519200cf5412.jpg', True, None),
+    'hc-2-up': ('https://img.kwcdn.com/product/fancy/494bdffa-1784-4467-b063-96a1e84a2b18.jpg', False, None),
+    'hc-3-up': ('https://img.kwcdn.com/product/fancy/e69abead-cd8c-48fc-9ed8-1017e1419d16.jpg', False, None),
+    'hc-4-up': ('https://img.kwcdn.com/product/fancy/b0e5ec57-339a-496d-810a-816048f115ea.jpg', False, None),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
