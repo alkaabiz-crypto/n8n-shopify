@@ -9,11 +9,13 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # Star-seller handheld camera (Temu 606538567676052), product on a light background.
-    'hc-cam': ('https://img.kwcdn.com/product/fancy/2c70cf13-65a2-44c4-a835-519200cf5412.jpg', True, None),
-    'hc-2-up': ('https://img.kwcdn.com/product/fancy/494bdffa-1784-4467-b063-96a1e84a2b18.jpg', False, None),
-    'hc-3-up': ('https://img.kwcdn.com/product/fancy/e69abead-cd8c-48fc-9ed8-1017e1419d16.jpg', False, None),
-    'hc-4-up': ('https://img.kwcdn.com/product/fancy/b0e5ec57-339a-496d-810a-816048f115ea.jpg', False, None),
+    # Yellow Vibes handheld camera (Temu 609632940602002).
+    'yv-cam': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (100, 0, 600, 1150)),
+    'yv-2-up': ('21196c2a890/02f02460-a919-48a6-a5b7-591127f1d4ff_1254x1254.jpeg.format.jpg', False, None),
+    # MUTOK 330 degree tracking camera (Temu 605681050596659).
+    'mt-cam': ('https://img.kwcdn.com/product/fancy/b597055c-6ec1-434b-ab4f-7eaf2387def5.jpg', True, None),
+    'mt-2-up': ('https://img.kwcdn.com/product/fancy/53f0b280-d7ba-4570-a9b3-ed84044553e8.jpg', False, None),
+    'mt-3-up': ('https://img.kwcdn.com/product/fancy/1c007767-6f58-4321-99c1-6f0fb6c0a862.jpg', False, None),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
