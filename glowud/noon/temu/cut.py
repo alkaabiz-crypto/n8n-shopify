@@ -9,9 +9,14 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # Screen-remote drone (Temu UAE local). Sky background: cut drone and remote apart.
-    'c88-drone': ('21f06623a0/0fca70a2-dc66-4682-9a9d-76c49e0ca377_1254x1254.png', True, (150, 140, 1254, 880)),
-    'c88-remote': ('21f06623a0/0fca70a2-dc66-4682-9a9d-76c49e0ca377_1254x1254.png', True, (60, 860, 480, 1110)),
+    # Yellow Vibes handheld camera (Temu UAE local 609632940602002). Raw upscales to review, plus a cutout of the main shot.
+    'yv-1-up': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', False, None),
+    'yv-2-up': ('21196c2a890/02f02460-a919-48a6-a5b7-591127f1d4ff_1254x1254.jpeg.format.jpg', False, None),
+    'yv-3-up': ('21196c2a890/ea1910b1-fd2f-424f-b5ad-9faccf72f4b6_1300x1300.jpeg.format.jpg', False, None),
+    'yv-4-up': ('21196c2a890/7c782f14-8988-41ca-b066-911f15f790cf_1300x1300.jpeg.format.jpg', False, None),
+    'yv-5-up': ('21196c2a890/6efe09da-2dfd-4efe-b29f-b805a5fc2415_1300x1300.jpeg.format.jpg', False, None),
+    'yv-6-up': ('21196c2a890/6359bc4b-2385-4630-91fe-0101edfcb016_1300x1300.jpeg.format.jpg', False, None),
+    'yv-cam': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (100, 0, 600, 1150)),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
