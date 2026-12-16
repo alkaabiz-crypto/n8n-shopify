@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os, sys
-C = sys.argv[1]  # cut dir
+C = sys.argv[1] if len(sys.argv) > 1 else "cut"  # cut dir
 OUT = '/tmp/tr/out/'; os.makedirs(OUT, exist_ok=True)
 S = 2000; BG = (255, 255, 255); INK = (38, 38, 40); SUB = (120, 116, 110); CARD = (246, 243, 239)
 IB = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'; IR = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'
@@ -51,13 +51,14 @@ def specs(n, out, en, a, items):
         d.text((1170, y + 50), t, font=f(IB, 64), fill=INK); d.text((1170, y + 140), s, font=f(IR, 42), fill=SUB); y += 290
     save(c, out)
 
-main('dv19-main', 'dv19-1')
-hero('dv19-main', 'dv19-2', '180° Rotating Lens', 'عدسة تدور 180 درجة', 'Film yourself or the view in 4K')
-life('dv19-life1', 'dv19-3', 'Film Every Moment', 'صوّر كل لحظة', 'Built-in screen and WiFi to your phone')
-life('dv19-life2', 'dv19-4', 'Fits in Your Pocket', 'تدخل في جيبك', 'Light, handheld, ready in seconds')
-life('dv19-life3', 'dv19-5', 'A Gift They Will Use', 'هدية بيستخدمها كل يوم', 'For creators, travellers and students')
-specs('dv19-main', 'dv19-6', 'Pocket Vlog Camera', 'كاميرا جيب للفلوق', [('4K', 'Video resolution'), ('2 inch', 'Built-in screen'), ('1200 mAh', 'Rechargeable battery'), ('WiFi', 'Send clips to your phone')])
-main('dv11-main', 'dv11-1')
-hero('dv11-front', 'dv11-2', 'Turn the Lens, Not You', 'دوّر العدسة بدل الكاميرا', 'Rotating lens with a built-in screen')
-life('dv11-life1', 'dv11-3', 'Vlog Anywhere', 'صوّر في أي مكان', 'Small enough for one hand')
-specs('dv11-main', 'dv11-4', 'Mini Pocket Camera', 'كاميرا جيب صغيرة', [('1080P', 'Full HD video'), ('2 inch', 'Built-in screen'), ('1000 mAh', 'Rechargeable battery'), ('WiFi', 'Send clips to your phone')])
+if __name__ == '__main__':
+    main('dv19-main', 'dv19-1')
+    hero('dv19-main', 'dv19-2', '180° Rotating Lens', 'عدسة تدور 180 درجة', 'Film yourself or the view in 4K')
+    life('dv19-life1', 'dv19-3', 'Film Every Moment', 'صوّر كل لحظة', 'Built-in screen and WiFi to your phone')
+    life('dv19-life2', 'dv19-4', 'Fits in Your Pocket', 'تدخل في جيبك', 'Light, handheld, ready in seconds')
+    life('dv19-life3', 'dv19-5', 'A Gift They Will Use', 'هدية بيستخدمها كل يوم', 'For creators, travellers and students')
+    specs('dv19-main', 'dv19-6', 'Pocket Vlog Camera', 'كاميرا جيب للفلوق', [('4K', 'Video resolution'), ('2 inch', 'Built-in screen'), ('1200 mAh', 'Rechargeable battery'), ('WiFi', 'Send clips to your phone')])
+    main('dv11-main', 'dv11-1')
+    hero('dv11-front', 'dv11-2', 'Turn the Lens, Not You', 'دوّر العدسة بدل الكاميرا', 'Rotating lens with a built-in screen')
+    life('dv11-life1', 'dv11-3', 'Vlog Anywhere', 'صوّر في أي مكان', 'Small enough for one hand')
+    specs('dv11-main', 'dv11-4', 'Mini Pocket Camera', 'كاميرا جيب صغيرة', [('1080P', 'Full HD video'), ('2 inch', 'Built-in screen'), ('1000 mAh', 'Rechargeable battery'), ('WiFi', 'Send clips to your phone')])
