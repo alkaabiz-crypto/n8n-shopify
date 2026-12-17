@@ -10,9 +10,9 @@ OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
     # Yellow Vibes handheld camera (Temu 609632940602002): in-box accessories.
-    'yv-rope': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (430, 545, 555, 800)),
-    'yv-cable': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (555, 555, 705, 800)),
-    'yv-base': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (712, 545, 885, 800)),
+    'yv-rope': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (617, 782, 796, 1148)),
+    'yv-cable': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (796, 796, 1011, 1148)),
+    'yv-base': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (1021, 782, 1269, 1148)),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
