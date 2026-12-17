@@ -176,5 +176,6 @@ def p5():
     save(c, 'yv3-6')
 
 
-for fn in (p1, p2, p3, p4, p5):
-    fn()
+if __name__ == '__main__':
+    for fn in (p1, p2, p3, p4, p5):
+        fn()
