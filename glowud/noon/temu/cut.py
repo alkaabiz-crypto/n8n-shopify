@@ -9,13 +9,13 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # Yellow Vibes handheld camera (Temu 609632940602002).
-    'yv-cam': ('21196c2a890/8887113b-d86e-41d9-abdb-e3f99f0f3d8f_1254x1254.png', True, (100, 0, 600, 1150)),
-    'yv-2-up': ('21196c2a890/02f02460-a919-48a6-a5b7-591127f1d4ff_1254x1254.jpeg.format.jpg', False, None),
-    # MUTOK 330 degree tracking camera (Temu 605681050596659).
-    'mt-cam': ('https://img.kwcdn.com/product/fancy/b597055c-6ec1-434b-ab4f-7eaf2387def5.jpg', True, None),
-    'mt-2-up': ('https://img.kwcdn.com/product/fancy/53f0b280-d7ba-4570-a9b3-ed84044553e8.jpg', False, None),
-    'mt-3-up': ('https://img.kwcdn.com/product/fancy/1c007767-6f58-4321-99c1-6f0fb6c0a862.jpg', False, None),
+    # Yellow Vibes handheld camera (Temu 609632940602002), gallery photos 3-8.
+    'yv-g3': ('21196c2a890/ea1910b1-fd2f-424f-b5ad-9faccf72f4b6_1300x1300.jpeg.format.jpg', False, None),
+    'yv-g4': ('21196c2a890/7c782f14-8988-41ca-b066-911f15f790cf_1300x1300.jpeg.format.jpg', False, None),
+    'yv-g5': ('21196c2a890/6efe09da-2dfd-4efe-b29f-b805a5fc2415_1300x1300.jpeg.format.jpg', False, None),
+    'yv-g6': ('21196c2a890/d17ef960-70b7-4120-8063-aeca206b6538_1300x1300.jpeg.format.jpg', False, None),
+    'yv-g7': ('21196c2a890/d88034ee-f060-4261-84cb-30bc94cbcddb_1300x1300.jpeg.format.jpg', False, None),
+    'yv-g8': ('21196c2a890/274f09d6-9f38-4e8b-b597-7197d5c1f736_1300x1300.jpeg.format.jpg', False, None),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
