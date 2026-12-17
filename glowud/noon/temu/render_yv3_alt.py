@@ -59,3 +59,46 @@ def alt_b():
 
 alt_a()
 alt_b()
+
+
+BIKE = ('yv-reel-bike', (0, 400, 1536, 1520))
+RUN = ('yv-reel-run', (0, 500, 1536, 1700))
+SELFIE = ('yv-reel-selfie', (0, 500, 1536, 1800))
+
+
+def p1_new():
+    """Photo 2 without the skater: couple riding by the beach."""
+    c = Y.bg(1); d = ImageDraw.Draw(c)
+    Y.head(d, 'Stunning', '4K Video', 'Sharp detail. True-to-life colour.', 'فيديو 4K مذهل بتفاصيل واضحة')
+    Y.rcard(c, Y.ph(*BIKE), (110, 520, 1180, 1300))
+    d = ImageDraw.Draw(c)
+    d.rounded_rectangle((150, 560, 520, 650), 45, fill=(40, 110, 230))
+    d.text((190, 572), '4K VIDEO', font=f(IX, 56), fill=WHITE)
+    im = R.fit(Y.cam(), 820, 1250); R.shadow_paste(c, im, (1180 + (780 - im.width) // 2, 470), alpha=120)
+    d = ImageDraw.Draw(c)
+    for i, ((n, b), t) in enumerate(((RUN, 'Beach days'), (SELFIE, 'Selfies together'), (Y.MOUNT, 'Travel vlogs'))):
+        x = 110 + i * 370
+        Y.rcard(c, Y.ph(n, b), (x, 1340, x + 340, 1620), r=28)
+        Y.label(d, x + 170, 1640, t)
+    Y.icons(c, [('4K', 'Video'), ('180°', 'Turning head'), ('Steady', 'Anti-shake'), ('USB-C', 'Charging')], 1745, h=200)
+    Y.save(c, 'yv3-2b')
+
+
+def alt_b2():
+    """Anti-shake photo without the skater: three tall reel scenes."""
+    c = Y.bg(7); d = ImageDraw.Draw(c)
+    Y.head(d, 'Smooth &', 'Steady', 'Ride, run, laugh. Anti-shake keeps every moment smooth.', 'تصوير ثابت وسلس في كل حركة')
+    scenes = (('yv-reel-bike', (0, 0, 1536, 2688), 'Ride'), ('yv-reel-run', (0, 0, 1536, 2688), 'Run'),
+              ('yv-reel-selfie', (0, 0, 1536, 2688), 'Laugh'))
+    for i, (n, b, t) in enumerate(scenes):
+        x = 110 + i * 603
+        Y.rcard(c, Y.ph(n, b), (x, 520, x + 570, 1540), r=40)
+        Y.label(d, x + 285, 1580, t)
+    d = ImageDraw.Draw(c)
+    d.rounded_rectangle((150, 560, 650, 660), 50, fill=(40, 110, 230))
+    d.text((186, 574), 'ANTI-SHAKE', font=f(IX, 58), fill=WHITE)
+    Y.icons(c, [('Steady', 'Anti-shake'), ('4K', 'Video'), ('180°', 'Head turn'), ('Live', 'Front screen')], 1745)
+    Y.save(c, 'yv3-alt-b2')
+
+
+alt_b2()
