@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15T02:04+00:00",
+ "date": "2026-12-17T17:44+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
  "candidates": [
   {
@@ -563,6 +563,219 @@
    "min_noon_price": 184,
    "signal_count": 2,
    "found": "2026-12-15"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Wireless Selfie Stick Tripod",
+   "cost": 86.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/Screenshot_2026-07-13_051635.png?v=1784016297",
+   "url": "https://9039b4.myshopify.com/products/wireless-selfie-stick-tripod",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "getphonery.com best-seller #13",
+     "text": "Phonery 3Pod ® 3 in 1 Selfie Stick Tripod",
+     "store_price": 35.99,
+     "match": 0.97
+    },
+    {
+     "source": "hezire.com best-seller #1",
+     "text": "2-in-1 Smartphone Tripod Selfie Stick",
+     "store_price": 99.0,
+     "match": 0.77
+    }
+   ],
+   "score": 1.74,
+   "min_noon_price": 137,
+   "signal_count": 2,
+   "found": "2026-12-17"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "USB Car Air Purifier",
+   "cost": 105.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/usb-car-air-purifier-659546.jpg?v=1738855679",
+   "url": "https://9039b4.myshopify.com/products/usb-car-air-purifier",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "goodair.shop best-seller #1",
+     "text": "GOODAIR 2.0 Car Air Purifier | Special Royal Red",
+     "store_price": 279.0,
+     "match": 0.56
+    },
+    {
+     "source": "goodair.shop best-seller #3",
+     "text": "GOODAIR 2.0 Premium Non-electric Car Air Purifier | Forest Green",
+     "store_price": 138.0,
+     "match": 0.56
+    },
+    {
+     "source": "maxmart.ae best-seller #28",
+     "text": "Car Air Freshener",
+     "store_price": 59.9,
+     "match": 0.58
+    }
+   ],
+   "score": 1.7000000000000002,
+   "min_noon_price": 159,
+   "signal_count": 2,
+   "found": "2026-12-17"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Clip Fan USB Charging Type",
+   "cost": 60.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/clip-fan-usb-charging-type-1544242.jpg?v=1768832897",
+   "url": "https://9039b4.myshopify.com/products/clip-fan-usb-charging-type",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "trendssouk.com best-seller #16",
+     "text": "Mini Clip-On Fan",
+     "store_price": 119.0,
+     "match": 0.67
+    },
+    {
+     "source": "urbantrolley.store best-seller #4",
+     "text": "Clip Fan USB Charging Type",
+     "store_price": 67.0,
+     "match": 1.0
+    }
+   ],
+   "score": 1.67,
+   "min_noon_price": 106,
+   "signal_count": 2,
+   "found": "2026-12-17"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "K3 Portable Bluetooth Speaker",
+   "cost": 54.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/ChatGPT_Image_Sep_25_2026_04_22_03_AM.png?v=1790408315",
+   "url": "https://9039b4.myshopify.com/products/k3-portable-bluetooth-speaker",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "fendatechnology.com best-seller #21",
+     "text": "Fenda RW10 Retro Bluetooth Speaker | Mini Waterproof Portable",
+     "store_price": 42.99,
+     "match": 0.64
+    },
+    {
+     "source": "urbantrolley.store best-seller #12",
+     "text": "EWA – Portable Bluetooth Speaker",
+     "store_price": 98.0,
+     "match": 1.0
+    }
+   ],
+   "score": 1.6400000000000001,
+   "min_noon_price": 99,
+   "signal_count": 2,
+   "found": "2026-12-17"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Pro 2-in-1 Gaming Headset",
+   "cost": 67.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/pro-2-in-1-gaming-headset-2199736.jpg?v=1764249433",
+   "url": "https://9039b4.myshopify.com/products/pro-2-in-1-gaming-headset",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "hezire.com best-seller #27",
+     "text": "H-Talk Pro Type-C Mono Headset",
+     "store_price": 39.0,
+     "match": 0.87
+    },
+    {
+     "source": "royalgadget.shop best-seller #12",
+     "text": "Gaming Headset (E3000)",
+     "store_price": 220.0,
+     "match": 0.75
+    }
+   ],
+   "score": 1.62,
+   "min_noon_price": 115,
+   "signal_count": 2,
+   "found": "2026-12-17"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Wireless Headset",
+   "cost": 47.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/wireless-headset-900223.jpg?v=1729566510",
+   "url": "https://9039b4.myshopify.com/products/wireless-headset",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "royalgadget.shop best-seller #6",
+     "text": "Earbuds Wireless Bluetooth Headset",
+     "store_price": 150.0,
+     "match": 0.69
+    },
+    {
+     "source": "urbantrolley.store best-seller #22",
+     "text": "LED Wireless Headset",
+     "store_price": 73.0,
+     "match": 0.89
+    }
+   ],
+   "score": 1.58,
+   "min_noon_price": 91,
+   "signal_count": 2,
+   "found": "2026-12-17"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "RayHong - Car Scratch Remover  Cloth",
+   "cost": 34.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/rayhong-car-scratch-remover-cloth-7443052.jpg?v=1753770237",
+   "url": "https://9039b4.myshopify.com/products/rayhong-car-scratch-remover-cloth",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "autojin.ae best-seller #26",
+     "text": "Car Scratch Removal MCPP Body Compound + Multi Microfiber Cloth",
+     "store_price": 49.99,
+     "match": 0.55
+    },
+    {
+     "source": "trendssouk.com best-seller #22",
+     "text": "RayHong - Car Scratch Remover  Cloth",
+     "store_price": 70.0,
+     "match": 1.0
+    }
+   ],
+   "score": 1.55,
+   "min_noon_price": 76,
+   "signal_count": 2,
+   "found": "2026-12-17"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Solar Wall LED Lights",
+   "cost": 42.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/solar-wall-led-lights-7007252.jpg?v=1761125089",
+   "url": "https://9039b4.myshopify.com/products/solar-wall-led-lights",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "blissvie.com best-seller #14",
+     "text": "Abstract Wall Painting -  Light Curves (60x120 cm)",
+     "match": 0.7
+    },
+    {
+     "source": "thedynalite.com best-seller #1",
+     "text": "12W LED Wall Light (DL-2354)",
+     "store_price": 0.0,
+     "match": 0.81
+    }
+   ],
+   "score": 1.51,
+   "min_noon_price": 85,
+   "signal_count": 2,
+   "found": "2026-12-17"
   }
  ]
 }
