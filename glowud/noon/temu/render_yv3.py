@@ -1,7 +1,7 @@
 """Premium dark 'hook' photo set for the Yellow Vibes vlog camera (noon).
 
 Usage: python render_yv3.py <cutdir>
-Only true specs: Temu lists 2160p (4K), 180/90 head turn, 1800 mAh, front screen,
+Only true specs: Temu lists 2160p (4K), 180/90 head turn, handheld stabilizer, front screen,
 one-click photo button, TF card slot, USB-C, bottom tripod thread, portrait focus.
 """
 import random, sys
@@ -120,7 +120,7 @@ def p1():
         x = 110 + i * 370
         rcard(c, ph(n, b), (x, 1340, x + 340, 1620), r=28)
         label(d, x + 170, 1640, t)
-    icons(c, [('4K', 'Video'), ('180°', 'Turning head'), ('1800', 'mAh battery'), ('USB-C', 'Charging')], 1745, h=200)
+    icons(c, [('4K', 'Video'), ('180°', 'Turning head'), ('Steady', 'Anti-shake'), ('USB-C', 'Charging')], 1745, h=200)
     save(c, 'yv3-2')
 
 
@@ -139,12 +139,12 @@ def p2():
 
 def p3():
     c = bg(3); d = ImageDraw.Draw(c)
-    head(d, 'Shoot', 'All Day', 'Big 1800 mAh battery, about 2 hours of recording.', 'بطارية كبيرة 1800 ملي أمبير')
-    rcard(c, ph(*BATT), (110, 520, 1000, 1640))
+    head(d, 'Smooth &', 'Steady', 'Anti-shake handheld design for steadier video on the move.', 'تصوير ثابت وسلس وانت تتحرك')
+    rcard(c, ph(*SKATE), (110, 520, 1000, 1640))
     rcard(c, ph(*MOUNTP), (1040, 520, 1890, 1060))
     rcard(c, ph(*SCREEN), (1040, 1100, 1890, 1640))
     d.text((1080, 1000), 'Tripod screw + USB-C', font=f(IB, 44), fill=WHITE)
-    icons(c, [('1800', 'mAh battery'), ('~2 h', 'Recording'), ('USB-C', 'Charging'), ('Mount', 'Tripod thread')], 1745)
+    icons(c, [('Steady', 'Anti-shake'), ('~2 h', 'Recording'), ('USB-C', 'Charging'), ('Mount', 'Tripod thread')], 1745)
     save(c, 'yv3-4')
 
 
@@ -162,7 +162,7 @@ def p5():
     c = bg(5); d = ImageDraw.Draw(c)
     head(d, 'Made for', 'Creators', 'Everything you need to vlog, in one small camera.', 'كل اللي تحتاجه للفلوق في كاميرا صغيرة')
     im = R.fit(cam(), 640, 1180); R.shadow_paste(c, im, (110 + (640 - im.width) // 2, 520), alpha=120)
-    items = [('4K', 'Video recording'), ('180°', 'Turning camera head'), ('1800', 'mAh battery'),
+    items = [('4K', 'Video recording'), ('180°', 'Turning camera head'), ('Steady', 'Anti-shake handheld'),
              ('Live', 'Built-in front screen'), ('Face', 'Portrait focus'), ('Mount', 'Tripod thread + USB-C')]
     for i, (tok, t) in enumerate(items):
         x = 820 + (i % 2) * 545; y = 520 + (i // 2) * 400
