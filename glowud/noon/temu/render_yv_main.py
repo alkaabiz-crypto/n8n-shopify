@@ -33,9 +33,9 @@ def badge(d, x, y):
 def icon(d, kind, cx, cy):
     w = (255, 255, 255); lw = 9
     if kind == 'turn':
-        d.arc((cx - 46, cy - 46, cx + 46, cy + 46), 200, 520, fill=w, width=lw)
-        d.polygon([(cx + 40, cy - 34), (cx + 62, cy - 4), (cx + 22, cy - 6)], fill=w)
-        fo = f(IX, 30); t = '180°'; tw = d.textlength(t, font=fo); d.text((cx - tw / 2, cy - 18), t, font=fo, fill=w)
+        d.arc((cx - 50, cy - 50, cx + 50, cy + 50), 300, 600, fill=w, width=lw)
+        d.polygon([(cx + 28, cy - 54), (cx + 56, cy - 40), (cx + 30, cy - 22)], fill=w)
+        fo = f(IX, 28); t = '180°'; tw = d.textlength(t, font=fo); d.text((cx - tw / 2, cy - 18), t, font=fo, fill=w)
     elif kind == 'steady':
         for i, dy in enumerate((-26, 0, 26)):
             pts = [(cx - 52 + k * 8, cy + dy + 8 * math.sin(k / 2.0)) for k in range(14)]
@@ -59,12 +59,12 @@ def icon(d, kind, cx, cy):
 
 def grid(d, x, y):
     items = [('turn', '180° Turn'), ('steady', 'Anti-shake'), ('screen', 'Front screen'),
-             ('charge', 'USB-C charge'), ('tripod', 'Tripod mount'), ('card', 'TF card')]
+             ('charge', 'USB-C'), ('tripod', 'Tripod mount'), ('card', 'TF card')]
     for i, (k, t) in enumerate(items):
-        cx0 = x + (i % 3) * 140; cy0 = y + (i // 3) * 170
-        d.rounded_rectangle((cx0, cy0, cx0 + 124, cy0 + 124), 22, fill=INK)
-        icon(d, k, cx0 + 62, cy0 + 62)
-        fo = f(IB, 24); tw = d.textlength(t, font=fo); d.text((cx0 + 62 - tw / 2, cy0 + 132), t, font=fo, fill=GREY)
+        cx0 = x + (i % 3) * 172; cy0 = y + (i // 3) * 190
+        d.rounded_rectangle((cx0 + 10, cy0, cx0 + 134, cy0 + 124), 22, fill=INK)
+        icon(d, k, cx0 + 72, cy0 + 62)
+        fo = f(IB, 28); tw = d.textlength(t, font=fo); d.text((cx0 + 72 - tw / 2, cy0 + 134), t, font=fo, fill=GREY)
 
 
 def acc(c, d, n, box, label):
@@ -82,7 +82,7 @@ R.shadow_paste(c, side, (900 + (520 - side.width) // 2, 230), alpha=70)
 front = R.fit(cut('yv-cam'), 760, 1640)
 R.shadow_paste(c, front, (1220 + (760 - front.width) // 2, 250), alpha=80)
 d = ImageDraw.Draw(c)
-acc(c, d, 'yv-rope', (70, 790, 330, 1500), 'Hanging rope')
-acc(c, d, 'yv-cable', (330, 790, 620, 1500), 'USB-C cable')
+acc(c, d, 'yv-rope', (70, 830, 330, 1500), 'Hanging rope')
+acc(c, d, 'yv-cable', (330, 830, 620, 1500), 'USB-C cable')
 acc(c, d, 'yv-base', (90, 1500, 600, 1950), 'Mini tripod')
 R.save(c, 'yv5-1')
