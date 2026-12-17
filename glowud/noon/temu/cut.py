@@ -9,13 +9,10 @@ B = 'https://img-eu.kwcdn.com/local-image/s122/'
 OUT = os.path.join(os.path.dirname(__file__), 'cut')
 # name: (path, cut out?)
 JOBS = {
-    # Yellow Vibes handheld camera (Temu 609632940602002), gallery photos 3-8.
-    'yv-g3': ('21196c2a890/ea1910b1-fd2f-424f-b5ad-9faccf72f4b6_1300x1300.jpeg.format.jpg', False, None),
-    'yv-g4': ('21196c2a890/7c782f14-8988-41ca-b066-911f15f790cf_1300x1300.jpeg.format.jpg', False, None),
-    'yv-g5': ('21196c2a890/6efe09da-2dfd-4efe-b29f-b805a5fc2415_1300x1300.jpeg.format.jpg', False, None),
-    'yv-g6': ('21196c2a890/d17ef960-70b7-4120-8063-aeca206b6538_1300x1300.jpeg.format.jpg', False, None),
-    'yv-g7': ('21196c2a890/d88034ee-f060-4261-84cb-30bc94cbcddb_1300x1300.jpeg.format.jpg', False, None),
-    'yv-g8': ('21196c2a890/274f09d6-9f38-4e8b-b597-7197d5c1f736_1300x1300.jpeg.format.jpg', False, None),
+    # Yellow Vibes handheld camera (Temu 609632940602002): in-hand and side views.
+    'yv-hand': ('21196c2a890/ea1910b1-fd2f-424f-b5ad-9faccf72f4b6_1300x1300.jpeg.format.jpg', True, (0, 338, 650, 1300)),
+    'yv-hand2': ('21196c2a890/ea1910b1-fd2f-424f-b5ad-9faccf72f4b6_1300x1300.jpeg.format.jpg', True, (0, 338, 559, 1300)),
+    'yv-side': ('21196c2a890/274f09d6-9f38-4e8b-b597-7197d5c1f736_1300x1300.jpeg.format.jpg', True, (812, 377, 1014, 1164)),
 }
 os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count() or 4)
