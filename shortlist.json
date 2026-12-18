@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17T17:44+00:00",
+ "date": "2026-12-18T08:13+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
  "candidates": [
   {
@@ -776,6 +776,213 @@
    "min_noon_price": 85,
    "signal_count": 2,
    "found": "2026-12-17"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Jellyfish Aroma Diffuser",
+   "cost": 93.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/61qzTQZSj2L._AC_SL1500.jpg?v=1790153979",
+   "url": "https://9039b4.myshopify.com/products/jellyfish-aroma-diffuser",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "alaabta.com best-seller #22",
+     "text": "Jellyfish Flame Aroma Diffuser",
+     "store_price": 39.63,
+     "match": 0.86
+    },
+    {
+     "source": "bayyahshop.com best-seller #22",
+     "text": "Dynamic Jellyfish Air Humidifier and Aroma Diffuser",
+     "store_price": 135.0,
+     "match": 0.68
+    }
+   ],
+   "score": 1.54,
+   "min_noon_price": 145,
+   "signal_count": 2,
+   "found": "2026-12-18"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Stainless Steel Arabic Watch",
+   "cost": 23.51,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/stainless-steel-arabic-watch-886118.jpg?v=1761637616",
+   "url": "https://9039b4.myshopify.com/products/stainless-steel-arabic-watch-4",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "360gcc.store best-seller #6",
+     "text": "Arabic Black Aura Watch (Millionair Watch)",
+     "store_price": 89.0,
+     "match": 0.75
+    },
+    {
+     "source": "maxmart.ae best-seller #17",
+     "text": "Arabic Black Watch",
+     "store_price": 99.99,
+     "match": 0.75
+    }
+   ],
+   "score": 1.5,
+   "min_noon_price": 63,
+   "signal_count": 2,
+   "found": "2026-12-18"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Transforming Fidget Spinner",
+   "cost": 29.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/transforming-fidget-spinner-3338043.png?v=1770112568",
+   "url": "https://9039b4.myshopify.com/products/transforming-fidget-spinner",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "alaabta.com best-seller #25",
+     "text": "Magnetic Fidget Ring Spinner Set",
+     "store_price": 12.19,
+     "match": 0.67
+    },
+    {
+     "source": "touchmate.net best-seller #10",
+     "text": "9 LED Fidget Spinner",
+     "store_price": 5.0,
+     "match": 0.73
+    }
+   ],
+   "score": 1.4,
+   "min_noon_price": 70,
+   "signal_count": 2,
+   "found": "2026-12-18"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Car Scratch Repair Pen",
+   "cost": 32.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/H63cd76f9c6e04365a914727b260440cd2_jpg_220x220q75_jpg.avif?v=1791618396",
+   "url": "https://9039b4.myshopify.com/products/car-scratch-repair-pen",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "123techworld.com best-seller #14",
+     "text": "Car Scratch Repair",
+     "store_price": 49.9,
+     "match": 0.78
+    },
+    {
+     "source": "dubailocksmith4u.com best-seller #10",
+     "text": "Car Ignition Repair Services in Dubai",
+     "store_price": 0.0,
+     "match": 0.58
+    }
+   ],
+   "score": 1.3599999999999999,
+   "min_noon_price": 73,
+   "signal_count": 2,
+   "found": "2026-12-18"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "RGB E-Sport Gaming Headset",
+   "cost": 60.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/RGB_E-Sport_Gaming_Headset-1.jpg?v=1793882892",
+   "url": "https://9039b4.myshopify.com/products/rgb-e-sport-gaming-headset",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "gameon.store best-seller #22",
+     "text": "GAMEON Dominator Blaze Wireless RGB Gaming Soundbar - Black",
+     "match": 0.65
+    },
+    {
+     "source": "hezire.com best-seller #7",
+     "text": "GHS-250 Wired Gaming Headset with RGB Lights",
+     "store_price": 99.0,
+     "match": 0.71
+    }
+   ],
+   "score": 1.3599999999999999,
+   "min_noon_price": 106,
+   "signal_count": 2,
+   "found": "2026-12-18"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Anhydrous Car Essential Oil Diffuser",
+   "cost": 187.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/anhydrous-car-essential-oil-diffuser-854040.jpg?v=1736001985",
+   "url": "https://9039b4.myshopify.com/products/anhydrous-car-essential-oil-diffuser",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "ahstoreae.com best-seller #16",
+     "text": "Essential Oil Aroma Diffuser",
+     "store_price": 139.99,
+     "match": 0.63
+    },
+    {
+     "source": "snapgad.com best-seller #24",
+     "text": "Essential Oil Diffuser",
+     "store_price": 99.0,
+     "match": 0.71
+    }
+   ],
+   "score": 1.3399999999999999,
+   "min_noon_price": 256,
+   "signal_count": 2,
+   "found": "2026-12-18"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Phone Cooling Fan",
+   "cost": 54.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/phone-cooling-fan-114199.jpg?v=1729967628",
+   "url": "https://9039b4.myshopify.com/products/phone-cooling-fan",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "luminamart.shop best-seller #13",
+     "text": "Cooling Fan With Ice 2026",
+     "store_price": 49.0,
+     "match": 0.57
+    },
+    {
+     "source": "urbantrolley.store best-seller #5",
+     "text": "Cooling Fan With Ice",
+     "store_price": 80.0,
+     "match": 0.57
+    }
+   ],
+   "score": 1.14,
+   "min_noon_price": 99,
+   "signal_count": 2,
+   "found": "2026-12-18"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Video Calling Smart Network Camera ©",
+   "cost": 104.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/video-calling-smart-network-camera-4804905.webp?v=1771095428",
+   "url": "https://9039b4.myshopify.com/products/video-calling-smart-network-camera",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "smart-boards.com best-seller #13",
+     "text": "AISPEECH C40T 4K Video-Conferencing Camera",
+     "store_price": 0.0,
+     "match": 0.56
+    },
+    {
+     "source": "smartscreens.ae best-seller #17",
+     "text": "AISPEECH C40T 4K Video-Conferencing Camera",
+     "store_price": 0.0,
+     "match": 0.56
+    }
+   ],
+   "score": 1.12,
+   "min_noon_price": 158,
+   "signal_count": 2,
+   "found": "2026-12-18"
   }
  ]
 }
