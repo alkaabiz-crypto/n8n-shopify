@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18T08:13+00:00",
+ "date": "2026-12-19T07:53+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
  "candidates": [
   {
@@ -983,6 +983,37 @@
    "min_noon_price": 158,
    "signal_count": 2,
    "found": "2026-12-18"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "5-in-1 Wireless Power Bank ©",
+   "cost": 122.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/61UF89THzzL._AC_SL1000.jpg?v=1782824220",
+   "url": "https://9039b4.myshopify.com/products/5-in-1-wireless-power-bank",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "hezire.com best-seller #23",
+     "text": "H-Power Prime 10K Power Bank",
+     "store_price": 69.0,
+     "match": 0.9
+    },
+    {
+     "source": "hezire.com best-seller #24",
+     "text": "H-Power Prime 20K Power Bank",
+     "store_price": 89.0,
+     "match": 0.9
+    },
+    {
+     "source": "proone.hk new item",
+     "text": "ProOne POWER BANK PPB5501",
+     "match": 0.9
+    }
+   ],
+   "score": 2.7,
+   "min_noon_price": 179,
+   "signal_count": 2,
+   "found": "2026-12-19"
   }
  ]
 }
