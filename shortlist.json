@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20T08:08+00:00",
+ "date": "2026-12-21T08:52+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
  "candidates": [
   {
@@ -1014,6 +1014,49 @@
    "min_noon_price": 179,
    "signal_count": 2,
    "found": "2026-12-19"
+  },
+  {
+   "supplier": "Dropify Gulf",
+   "title": "USB Galaxy Star Projector Night Light",
+   "cost": 59.0,
+   "photo": "https://dropifygulf.com/wp-content/uploads/2026/12/usb-galaxy-star-projector-night-light-1.jpg",
+   "url": "https://dropifygulf.com/product/usb-galaxy-star-projector-night-light/",
+   "delivery_days": "1-3 days (Dropify UAE stock)",
+   "signals": [
+    {
+     "source": "360gcc.store best-seller #24",
+     "text": "Galaxy Projector with Bluetooth",
+     "store_price": 85.0,
+     "match": 0.67
+    },
+    {
+     "source": "bayyahshop.com best-seller #3",
+     "text": "2-in-1 Galaxy Projector Night Lamp",
+     "store_price": 99.0,
+     "match": 0.77
+    },
+    {
+     "source": "lumicouae.store best-seller #13",
+     "text": "Galaxy Star Projector USB Night Light",
+     "store_price": 99.99,
+     "match": 1.0
+    },
+    {
+     "source": "trendssouk.com best-seller #10",
+     "text": "Galaxy Star Projector | USB Night Light",
+     "store_price": 89.99,
+     "match": 1.0
+    },
+    {
+     "source": "Dropify best-seller #29",
+     "text": "USB Galaxy Star Projector Night Light",
+     "match": 1.0
+    }
+   ],
+   "score": 4.4399999999999995,
+   "min_noon_price": 105,
+   "signal_count": 5,
+   "found": "2026-12-21"
   }
  ]
 }
