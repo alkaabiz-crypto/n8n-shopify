@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21T08:52+00:00",
+ "date": "2026-12-22T08:52+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
  "candidates": [
   {
@@ -1057,6 +1057,199 @@
    "min_noon_price": 105,
    "signal_count": 5,
    "found": "2026-12-21"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Cordless LED Touch Lamp",
+   "cost": 67.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/ChatGPT_Image_Aug_12_2026_04_29_28_AM.png?v=1786622090",
+   "url": "https://9039b4.myshopify.com/products/cordless-led-touch-lamp",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "belyser-shop.com best-seller #29",
+     "text": "Cordless Rechargeable Linear LED Wall Light",
+     "store_price": 89.0,
+     "match": 0.58
+    },
+    {
+     "source": "cablesandswitches.com best-seller #9",
+     "text": "Alcatel-Lucent 3ML27520AA ALE-500 Dual-Gigabit Cordless DeskPhone – 5.5″ Touch, HD Audio, 2×USB-C, WLAN/Bluetooth Price in Dubai UAE",
+     "store_price": 0.0,
+     "match": 0.58
+    },
+    {
+     "source": "itcart.ae best-seller #5",
+     "text": "Alcatel 3ML27420AA ALE-400 Dual Gigabit Ethernet DeskPhone – Cordless, 4.3″ Touch, HD Audio, 2 USB-C, WLAN & Bluetooth Price in Dubai UAE",
+     "store_price": 0.0,
+     "match": 0.58
+    },
+    {
+     "source": "itcart.ae best-seller #11",
+     "text": "Alcatel-Lucent 3ML27520AA ALE-500 Dual-Gigabit Cordless DeskPhone – 5.5″ Touch, HD Audio, 2×USB-C, WLAN/Bluetooth Price in Dubai UAE",
+     "store_price": 0.0,
+     "match": 0.58
+    }
+   ],
+   "score": 2.32,
+   "min_noon_price": 115,
+   "signal_count": 3,
+   "found": "2026-12-22"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "LED - Ultra HD WiFi 6 Smart Projector ©",
+   "cost": 129.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/led-ultra-hd-wifi-6-smart-projector-c-857469.png?v=1762175719",
+   "url": "https://9039b4.myshopify.com/products/ultra-hd-wifi-6-smart-projector-©",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "cablesandswitches.com new item",
+     "text": "APC SRTL3KRM1UWNC Smart-UPS Ultra Price in Dubai, UAE",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "cablesandswitches.com new item",
+     "text": "APC SRTL3KRM1UWC Smart-UPS Ultra Price in Dubai, UAE",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "cablesandswitches.com new item",
+     "text": "APC SRTL2K2RM1UWNC Smart-UPS Ultra Price in Dubai, UAE",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "cablesandswitches.com new item",
+     "text": "APC SRTL2K2RM1UWC Smart-UPS Ultra Price in Dubai, UAE",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "itcart.ae new item",
+     "text": "APC SRTL3KRM1UWNC Smart-UPS Ultra Price in Dubai, UAE",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "itcart.ae new item",
+     "text": "APC SRTL3KRM1UWC Smart-UPS Ultra Price in Dubai, UAE",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "itcart.ae new item",
+     "text": "APC SRTL2K2RM1UWNC Smart-UPS Ultra Price in Dubai, UAE",
+     "store_price": 0.0,
+     "match": 0.61
+    },
+    {
+     "source": "itcart.ae new item",
+     "text": "APC SRTL2K2RM1UWC Smart-UPS Ultra Price in Dubai, UAE",
+     "store_price": 0.0,
+     "match": 0.61
+    }
+   ],
+   "score": 4.88,
+   "min_noon_price": 188,
+   "signal_count": 2,
+   "found": "2026-12-22"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Retro Handheld Game Console",
+   "cost": 158.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/retro-handheld-game-console-5660620.jpg?v=1767986829",
+   "url": "https://9039b4.myshopify.com/products/retro-handheld-game-console",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "wmart.ae best-seller #16",
+     "text": "ANBERNIC RG CubeXX Retro Handheld Console – 64GB",
+     "store_price": 390.0,
+     "match": 0.89
+    },
+    {
+     "source": "wmart.ae best-seller #19",
+     "text": "ANBERNIC RG353V Retro Handheld Console – 128GB",
+     "match": 0.89
+    },
+    {
+     "source": "wmart.ae best-seller #20",
+     "text": "ANBERNIC RG35XX Pro Retro Handheld Console",
+     "store_price": 359.0,
+     "match": 0.72
+    },
+    {
+     "source": "Dropify best-seller #27",
+     "text": "Retro Handheld Game Console",
+     "match": 1.0
+    }
+   ],
+   "score": 3.5,
+   "min_noon_price": 222,
+   "signal_count": 2,
+   "found": "2026-12-22"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Table Lamp",
+   "cost": 38.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/table-lamp-911135.jpg?v=1744011049",
+   "url": "https://9039b4.myshopify.com/products/table-lamp-1",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "lumicouae.store best-seller #20",
+     "text": "LumiTouch™ Rechargeable Table Lamp",
+     "store_price": 99.95,
+     "match": 0.79
+    },
+    {
+     "source": "premiumbrandfze.com new item",
+     "text": "EGAN Human Essence Cat Independence Table Lamp",
+     "store_price": 89.0,
+     "match": 0.76
+    },
+    {
+     "source": "premiumbrandfze.com new item",
+     "text": "EGAN Human Essence Elephant Wisdom Table Lamp",
+     "store_price": 89.0,
+     "match": 0.56
+    }
+   ],
+   "score": 2.1100000000000003,
+   "min_noon_price": 80,
+   "signal_count": 2,
+   "found": "2026-12-22"
+  },
+  {
+   "supplier": "Dropify Gulf",
+   "title": "HY300 Auto Portable Mini Projector",
+   "cost": 137.0,
+   "photo": "https://dropifygulf.com/wp-content/uploads/2026/10/Gemini_Generated_Image_dafb45dafb45dafb.jpg",
+   "url": "https://dropifygulf.com/product/hy300-auto-portable-mini-projector/",
+   "delivery_days": "1-3 days (Dropify UAE stock)",
+   "signals": [
+    {
+     "source": "Google Trends AE rising (\"projector\")",
+     "text": "hy300 projector",
+     "weight": "+41850%",
+     "match": 0.77
+    },
+    {
+     "source": "jddgeneraltradingllc.com best-seller #23",
+     "text": "AH - GEEK SPACE HY300 Mini Home Projector",
+     "match": 0.68
+    }
+   ],
+   "score": 1.4500000000000002,
+   "min_noon_price": 197,
+   "signal_count": 2,
+   "found": "2026-12-22"
   }
  ]
 }
