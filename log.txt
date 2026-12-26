@@ -1,8 +1,8 @@
-zambeel uae items: 9414
+zambeel uae items: 9417
 dropify items: 238
-allowed supplier items: 2052
+allowed supplier items: 2049
 trends rss: 10
-trends rising: 25
+trends rising: 43
 store 123techworld.com 30
 store 16by2.com 60
 store 360gcc.store 90
@@ -41,38 +41,38 @@ store maxmart.ae 1320
 store melissasmadness.com 1350
 store mforbit.com 1380
 store minidore.com 1410
-store monawatch.com 1461
-store neatlystore.com 1480
-store nohaselections.com 1510
-store notyourtypical.shop 1540
-store plumotoys.com 1570
-store premiumbrandfze.com 1779
-store promate.net 1815
-store proone.hk 1850
-store robotgcc.com 1880
+store monawatch.com 1459
+store neatlystore.com 1478
+store nohaselections.com 1508
+store notyourtypical.shop 1538
+store plumotoys.com 1568
+store premiumbrandfze.com 1777
+store promate.net 1813
+store proone.hk 1848
+store robotgcc.com 1878
 fetch failed https://royalgadget.shop/collections/all/products.json?limit=250&page=1&sort_by=best-selli <HTTPError 402: 'Payment Required'>
 fetch failed https://royalgadget.shop/products.json?limit=250&page=1 <HTTPError 402: 'Payment Required'>
-store royalgadget.shop 1880
-store saska.ae 1915
-store shop.reviewai.studio 1945
-store smart-boards.com 1975
-store smartscreens.ae 2005
-store smarttoyshub.com 2014
-store thedynalite.com 2044
-store thra.ae 2077
-store tiptop360.com 2101
-store touchmate.net 2131
-store trendssouk.com 2160
-store urbantrolley.store 2190
-store useddslr.com 2470
-store v8chrono.com 2482
+store royalgadget.shop 1878
+store saska.ae 1913
+store shop.reviewai.studio 1943
+store smart-boards.com 1973
+store smartscreens.ae 2003
+store smarttoyshub.com 2012
+store thedynalite.com 2042
+store thra.ae 2075
+store tiptop360.com 2099
+store touchmate.net 2129
+store trendssouk.com 2158
+store urbantrolley.store 2188
+store useddslr.com 2468
+store v8chrono.com 2480
 fetch failed https://wideliteofficial.com/collections/all/products.json?limit=250&page=1&sort_by=best-s <HTTPError 402: 'Payment Required'>
 fetch failed https://wideliteofficial.com/products.json?limit=250&page=1 <HTTPError 402: 'Payment Required'>
-store wideliteofficial.com 2482
-store wmart.ae 2512
-store xremotes.com 2542
-store yatyhub.com 2572
-store yaxso.com 2609
-store yellowtaguae.com 2639
-store zomiezone.com 2651
+store wideliteofficial.com 2480
+store wmart.ae 2510
+store xremotes.com 2540
+store yatyhub.com 2570
+store yaxso.com 2606
+store yellowtaguae.com 2636
+store zomiezone.com 2648
 supplier best-sellers: 64
