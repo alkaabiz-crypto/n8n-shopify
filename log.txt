@@ -1,8 +1,8 @@
-zambeel uae items: 9417
+zambeel uae items: 9386
 dropify items: 238
-allowed supplier items: 2049
+allowed supplier items: 2040
 trends rss: 10
-trends rising: 43
+trends rising: 38
 store 123techworld.com 30
 store 16by2.com 60
 store 360gcc.store 90
@@ -72,7 +72,7 @@ store wideliteofficial.com 2480
 store wmart.ae 2510
 store xremotes.com 2540
 store yatyhub.com 2570
-store yaxso.com 2606
-store yellowtaguae.com 2636
-store zomiezone.com 2648
+store yaxso.com 2604
+store yellowtaguae.com 2634
+store zomiezone.com 2646
 supplier best-sellers: 64
