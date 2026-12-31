@@ -1,5 +1,32 @@
 {
- "date": "2026-12-30T09:19+00:00",
+ "date": "2026-12-31T09:24+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
- "candidates": []
+ "candidates": [
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Fidget Spinner Phone Stand",
+   "cost": 27.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/img-5_08e0687d-1b04-44bf-95bc-044ce8d69db8.jpg?v=1798624795",
+   "url": "https://9039b4.myshopify.com/products/fidget-spinner-phone-stand",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "alaabta.com best-seller #25",
+     "text": "Magnetic Fidget Ring Spinner Set",
+     "store_price": 11.81,
+     "match": 0.69
+    },
+    {
+     "source": "touchmate.net best-seller #10",
+     "text": "9 LED Fidget Spinner",
+     "store_price": 5.0,
+     "match": 0.75
+    }
+   ],
+   "score": 1.44,
+   "min_noon_price": 68,
+   "signal_count": 2,
+   "found": "2026-12-31"
+  }
+ ]
 }
