@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31T09:24+00:00",
+ "date": "2027-01-01T09:45+00:00",
  "note": "Candidates need a noon price and seller check before they become picks.",
  "candidates": [
   {
@@ -27,6 +27,32 @@
    "min_noon_price": 68,
    "signal_count": 2,
    "found": "2026-12-31"
+  },
+  {
+   "supplier": "Zambeel (UAE stock)",
+   "title": "Illuminated Islamic Wall Art Lamp",
+   "cost": 49.0,
+   "photo": "https://cdn.shopify.com/s/files/1/0777/4122/8329/files/img-1_005bf5ce-d3c1-44ce-9fa9-8f0a302ec989.jpg?v=1798792126",
+   "url": "https://9039b4.myshopify.com/products/illuminated-islamic-wall-art-lamp",
+   "delivery_days": "1-3 days (UAE stock, confirm with Zambeel)",
+   "signals": [
+    {
+     "source": "jddgeneraltradingllc.com best-seller #8",
+     "text": "4 Quls with Bismillah acrylic islamic wall art",
+     "store_price": 210.0,
+     "match": 0.61
+    },
+    {
+     "source": "mforbit.com best-seller #26",
+     "text": "Islamic Calligraphy Wall Art Set — Gold Allah & Muhammad Wall Décor for Muslim Homes",
+     "store_price": 124.99,
+     "match": 0.61
+    }
+   ],
+   "score": 1.22,
+   "min_noon_price": 93,
+   "signal_count": 2,
+   "found": "2027-01-01"
   }
  ]
 }
